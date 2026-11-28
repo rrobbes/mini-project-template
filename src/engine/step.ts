@@ -2,6 +2,7 @@ import { GameState, Command } from './types';
 import { makeRng } from './rng';
 import { spawnProjectile, difficulty } from './spawner';
 import { hitPaddle, hitCore, reflect } from './collisions';
+import { BALANCE } from './balance';
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
 export function step(state: GameState, cmd: Command, dt: number): void {
@@ -35,12 +36,24 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     p.pos.y += p.vel.y * dt;
   }
 
-  // 4. Collisions
+  // 4. Invulnérabilité : décompte du bouclier du noyau après un dégât.
+  if (state.invulnerable > 0) {
+    state.invulnerable = Math.max(0, state.invulnerable - dt);
+  }
+
+  // 5. Collisions
   const survivors: typeof state.projectiles = [];
   for (const p of state.projectiles) {
     if (hitCore(state, p)) {
-      state.gameOver = true;
-      return;
+      // Le projectile atteint le noyau : absorbé, il disparaît.
+      if (state.invulnerable <= 0) {
+        // Un dégât = exactement une vie perdue, puis courte invulnérabilité
+        // pour éviter qu'une salve ne vide toutes les vies d'un coup.
+        state.lives -= 1;
+        state.invulnerable = BALANCE.invulnerability;
+        if (state.lives <= 0) state.gameOver = true;
+      }
+      continue; // projectile détruit dans tous les cas
     }
     if (hitPaddle(state, p)) {
       reflect(state, p);
@@ -55,6 +68,6 @@ export function step(state: GameState, cmd: Command, dt: number): void {
   }
   state.projectiles = survivors;
 
-  // 5. Temps
+  // 6. Temps
   state.elapsed += dt;
 }

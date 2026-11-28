@@ -79,17 +79,31 @@ describe('commande d\'angle cible', () => {
     expect(session.state.paddle.angle).toBeCloseTo(Math.PI, 10);
   });
 
-  it('advance s\'arrête dès que la partie est terminée', () => {
+  it('advance s\'arrête dès que la partie est terminée (3 vies, invulnérabilité comprise)', () => {
     const session = loadSession();
-    // Projectile pile sur le noyau : la partie se termine au premier pas.
-    session.state.projectiles.push({
-      id: 99,
-      pos: { x: session.state.core.pos.x, y: session.state.core.pos.y },
-      vel: { x: 0, y: -10 },
-      radius: 8,
-    });
+    // Impact sur le noyau : une vie perdue, partie continue.
+    const strikeCore = (id: number) =>
+      session.state.projectiles.push({
+        id,
+        pos: { x: session.state.core.pos.x, y: session.state.core.pos.y },
+        vel: { x: 0, y: -10 },
+        radius: 8,
+      });
+    strikeCore(90);
     advance(session, 10);
-    expect(session.state.gameOver).toBe(true);
-    expect(session.state.elapsed).toBeLessThan(10 * DT);
+    expect(session.state.gameOver).toBe(false);
+    expect(session.state.lives).toBe(2);
+
+    advance(session, 120); // > 1,5 s : l'invulnérabilité expire
+    strikeCore(91);
+    advance(session, 10);
+    expect(session.state.lives).toBe(1);
+    expect(session.state.gameOver).toBe(false);
+
+    advance(session, 120);
+    strikeCore(92);
+    advance(session, 10);
+    expect(session.state.lives).toBe(0);
+    expect(session.state.gameOver).toBe(true); // game over à la 3e vie perdue
   });
 });

@@ -28,6 +28,10 @@ export interface GameState {
   paddle: Paddle;
   projectiles: Projectile[];
   score: number;
+  /** Vies restantes du noyau (game over à 0). */
+  lives: number;
+  /** Invulnérabilité restante du noyau (secondes) — 0 = vulnérable. */
+  invulnerable: number;
   /** Temps écoulé en secondes. */
   elapsed: number;
   gameOver: boolean;

@@ -87,7 +87,7 @@ describe('raquette', () => {
 });
 
 describe('collisions et fin de partie', () => {
-  it('un projectile sur le noyau met fin à la partie', () => {
+  it('un projectile sur le noyau retire une vie, pas la partie', () => {
     const state = createInitialState(1);
     const p = {
       id: 99,
@@ -98,7 +98,10 @@ describe('collisions et fin de partie', () => {
     expect(hitCore(state, p)).toBe(true);
     state.projectiles.push(p);
     step(state, {}, DT);
-    expect(state.gameOver).toBe(true);
+    expect(state.lives).toBe(2);          // une seule vie perdue
+    expect(state.gameOver).toBe(false);   // la partie continue
+    expect(state.projectiles).toHaveLength(0); // le projectile disparaît
+    expect(state.invulnerable).toBeGreaterThan(0); // courte invulnérabilité
   });
 
   it('reflect inverse la composante radiale de la vitesse', () => {
