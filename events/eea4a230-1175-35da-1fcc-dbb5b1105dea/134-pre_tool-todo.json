@@ -1,0 +1,55 @@
+{
+  "seq": 134,
+  "received_at": "2026-11-28T22:05:46.899625+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "mt8wPsLIP",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "npm install @mediapipe/tasks-vision + script \"start\" dans package.json",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "Créer src/controls/webcam.ts (partie pure + WebcamController) et ses tests Vitest",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "Brancher le choix souris/webcam + vignette + fallback dans src/ui/game.ts",
+          "status": "completed",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "Section « Lancer le jeu » dans README.md",
+          "status": "in_progress",
+          "priority": "medium"
+        },
+        {
+          "id": "5",
+          "content": "Mettre à jour PROGRESS.md et ASSETS.md",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "6",
+          "content": "Validation : npm test + npm run build, résumé des fichiers modifiés",
+          "status": "pending",
+          "priority": "high"
+        }
+      ]
+    }
+  }
+}

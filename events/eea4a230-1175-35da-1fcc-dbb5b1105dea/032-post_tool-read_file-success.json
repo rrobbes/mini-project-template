@@ -1,0 +1,46 @@
+{
+  "seq": 32,
+  "received_at": "2026-11-28T21:45:52.997599+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "E9AYsMtfF",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/tsconfig.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "{",
+        "  \"compilerOptions\": {",
+        "    \"target\": \"ES2022\",",
+        "    \"module\": \"ESNext\",",
+        "    \"moduleResolution\": \"bundler\",",
+        "    \"strict\": true,",
+        "    \"outDir\": \"dist\",",
+        "    \"rootDir\": \".\",",
+        "    \"skipLibCheck\": true,",
+        "    \"esModuleInterop\": true",
+        "  },",
+        "  \"include\": [\"src/**/*\", \"cli/**/*\"]",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 269,
+      "lines_read": 13,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/tsconfig.json",
+      "returned_bytes": 269,
+      "total_lines": 13,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 74
+  }
+}

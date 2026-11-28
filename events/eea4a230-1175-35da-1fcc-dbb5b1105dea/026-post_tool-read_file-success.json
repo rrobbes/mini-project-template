@@ -1,0 +1,38 @@
+{
+  "seq": 26,
+  "received_at": "2026-11-28T21:45:14.160453+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "VMiIlPhWS",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/index.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "// API publique du moteur — point d'entrée unique.",
+        "export * from './types';",
+        "export { createInitialState } from './state';",
+        "export { step } from './step';",
+        "export { difficulty } from './spawner';",
+        ""
+      ],
+      "file_size_bytes": 196,
+      "lines_read": 5,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/index.ts",
+      "returned_bytes": 196,
+      "total_lines": 5,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 85
+  }
+}

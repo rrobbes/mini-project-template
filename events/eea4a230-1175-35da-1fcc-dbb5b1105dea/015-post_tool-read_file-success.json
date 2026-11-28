@@ -1,0 +1,57 @@
+{
+  "seq": 15,
+  "received_at": "2026-11-28T21:45:11.629118+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "kY8s6onWx",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/mouse.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "// Contrôle souris : convertit la position du pointeur en commande moteur.",
+        "// Module pur — aucune dépendance à Phaser : il reçoit un point {x, y} quelconque",
+        "// (pointeur Phaser, événement DOM, coordonnées de test) et renvoie une Command.",
+        "// Le moteur reste seul responsable du mouvement (orientation instantanée).",
+        "import { Command, GameState } from '../engine';",
+        "",
+        "/**",
+        " * Angle de raquette visé par le pointeur, relativement au noyau.",
+        " * Convention du moteur : atan2(dy, dx), x vers la droite, y vers le bas.",
+        " */",
+        "export function pointerToPaddleAngle(",
+        "  state: GameState,",
+        "  pointer: { x: number; y: number },",
+        "): number {",
+        "  return Math.atan2(pointer.y - state.core.pos.y, pointer.x - state.core.pos.x);",
+        "}",
+        "",
+        "/** Commande envoyée au moteur : viser la position du pointeur. */",
+        "export function mouseCommand(",
+        "  state: GameState,",
+        "  pointer: { x: number; y: number },",
+        "): Command {",
+        "  return { paddleAngle: pointerToPaddleAngle(state, pointer) };",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 947,
+      "lines_read": 24,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/mouse.ts",
+      "returned_bytes": 947,
+      "total_lines": 24,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 102
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "seq": 143,
+  "received_at": "2026-11-28T22:05:58.566986+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "eNaxgcNOC",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "new_string": [
+        "**18. Intégration calibrage** — ⚪ — `DONE` (hors validation webcam réelle)",
+        "- Objectif : la main contrôle le jeu en conditions réelles.",
+        "- Tâches : module `src/controls/webcam.ts` → `Command` (comme souris/CLI),",
+        "  calibrage au lancement, bascule webcam/souris dans l'UI.",
+        "- Réalisé : `WebcamController` (MediaPipe HandLandmarker, wasm/modèle CDN",
+        "  épinglés, delegate GPU puis CPU) ; conversion pure `palmCenter` →",
+        "  `handToPaddleAngle` (miroir horizontal) → `webcamCommand`, même interface",
+        "  que `mouse.ts` ; choix « JOUER · SOURIS / JOUER · WEBCAM » sur l'écran de",
+        "  départ + `?control=webcam` ; vignette webcam en coin (bordure verte si main",
+        "  détectée) ; HUD indique le mode actif. **Moteur inchangé** (aucun import",
+        "  engine dans le sens UI, aucun changement dans `src/engine`).",
+        "- Validation : 11 tests Vitest sur la conversion main → angle → `step()`",
+        "  (`npm test` 38/38) ; `npm run build` (tsc) vert ; `vite build` vert ;",
+        "  smoke headless (Playwright/Firefox, serveur Vite) : 2 boutons à l'écran de",
+        "  départ, `?control=webcam` → contrôle par défaut webcam, caméra absente →",
+        "  repli souris + toast, 0 erreur console.",
+        "- **Reste à vérifier à la main** : vraie webcam — qualité du suivi, latence,",
+        "  delegate GPU vs CPU, vignette.",
+        "",
+        "**19. Robustesse et fallback webcam** — ⚪ — `IN PROGRESS`",
+        "- Objectif : détection perdue = pas de mort injuste.",
+        "- Tâches : lissage du suivi, détection de perte de main, repli souris",
+        "  automatique.",
+        "- Réalisé : repli automatique souris si caméra refusée/absente (avec délai",
+        "  borné 8 s sur `getUserMedia`, certaines environnements ne rejettent jamais)",
+        "  ou modèle non chargeable, + message court à l'écran ; main perdue →",
+        "  dernière commande nulle (la raquette reste en place).",
+        "- Reste : lissage du suivi (ex. moyenne glissante) et validation avec",
+        "  interruptions volontaires de la détection."
+      ],
+      "old_string": [
+        "**18. Intégration calibrage** — ⚪ — `TODO`",
+        "- Objectif : la main contrôle le jeu en conditions réelles.",
+        "- Tâches : module `src/controls/webcam.ts` → `Command` (comme souris/CLI),",
+        "  calibrage au lancement, bascule webcam/souris dans l'UI.",
+        "- Dépendances : étapes 16-17, v0.2.",
+        "- Validation : partie complète jouée à la main ; le moteur inchangé (les",
+        "  contrôles restent interchangeables).",
+        "",
+        "**19. Robustesse et fallback webcam** — ⚪ — `TODO`",
+        "- Objectif : détection perdue = pas de mort injuste.",
+        "- Tâches : lissage du suivi, détection de perte de main, repli souris",
+        "  automatique.",
+        "- Dépendances : étape 18.",
+        "- Validation : parties avec interruptions volontaires de la détection."
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "lines_changed": 29,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 78
+  }
+}

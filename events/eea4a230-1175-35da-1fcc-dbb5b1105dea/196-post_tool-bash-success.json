@@ -1,0 +1,57 @@
+{
+  "seq": 196,
+  "received_at": "2026-11-28T22:06:57.024007+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "97sDz35kE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ && cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 2>&1 | tail -25"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ && cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 2>&1 | tail -25",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "200",
+        "  \"start\": {",
+        "    \"titleOrText\": 275,",
+        "    \"coreCenter\": 17,",
+        "    \"shieldRing\": 41,",
+        "    \"projectiles\": 0,",
+        "    \"hudScore\": 7,",
+        "    \"cyanTotal\": 537",
+        "  },",
+        "  \"playing\": {",
+        "    \"titleOrText\": 1,",
+        "    \"coreCenter\": 39,",
+        "    \"shieldRing\": 31,",
+        "    \"projectiles\": 6,",
+        "    \"hudScore\": 13,",
+        "    \"cyanTotal\": 142",
+        "  },",
+        "  \"gameover\": {",
+        "    \"titleOrText\": 264,",
+        "    \"coreCenter\": 7,",
+        "    \"shieldRing\": 0,",
+        "    \"projectiles\": 389,",
+        "    \"hudScore\": 5,",
+        "    \"cyanTotal\": 100",
+        "  }",
+        "}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 33643
+  }
+}

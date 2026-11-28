@@ -1,0 +1,61 @@
+{
+  "seq": 151,
+  "received_at": "2026-11-28T22:06:11.156454+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VvmcwoGL3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests |✓|✗|FAIL\" ; npm run build 2>&1 | tail -2 && echo \"BUILD OK\" && cat .gitignore && git status --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests |✓|✗|FAIL\" ; npm run build 2>&1 | tail -2 && echo \"BUILD OK\" && cat .gitignore && git status --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/engine/__tests__/engine.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 8\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/mouse.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 5\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/webcam.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 5\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m cli/__tests__/deflect-cli.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 879\u001b[2mms\u001b[22m\u001b[39m",
+        "   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m parité moteur ↔ CLI (étape 10)\u001b[2m > \u001b[22mmême seed et mêmes commandes → état final identique \u001b[33m878\u001b[2mms\u001b[22m\u001b[39m",
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m38 passed\u001b[39m\u001b[22m\u001b[90m (38)\u001b[39m",
+        "> tsc",
+        "",
+        "BUILD OK",
+        ".DS_Store",
+        "node_modules/",
+        "dist/",
+        ".deflect-session.json",
+        "reports/",
+        " M ASSETS.md",
+        " M PROGRESS.md",
+        " M README.md",
+        " M package-lock.json",
+        " M package.json",
+        " M src/ui/game.ts",
+        "?? events/295ad8e7-68d2-0bda-280e-1638daaf96c5/",
+        "?? events/52b966d2-7803-2ce5-c95d-5cf39afe659a/",
+        "?? events/7bc7c295-373f-b0ba-e36e-12d74e408ad5/",
+        "?? events/d211b116-eecc-448b-f7b1-13d94f0321c2/",
+        "?? events/eea4a230-1175-35da-1fcc-dbb5b1105dea/",
+        "?? events/f55eed92-0c4d-cf08-4f33-4b53b9eb5d58/",
+        "?? src/controls/__tests__/webcam.test.ts",
+        "?? src/controls/webcam.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2678
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "seq": 139,
+  "received_at": "2026-11-28T22:05:58.369445+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "NT4tJBCIP",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "old_string": [
+        "  3. Étape 10 : validation v0.1 (partie humain + partie agent via CLI, même",
+        "     simulation à seed/commandes égales)."
+      ],
+      "new_string": [
+        "  3. Étape 10 : validation v0.1 (partie humain + partie agent via CLI, même",
+        "     simulation à seed/commandes égales).",
+        "  4. Étapes 18-19 : contrôle webcam livré (choix souris/webcam à l'écran de",
+        "     départ, `?control=webcam`, vignette, fallback souris) — **à valider en",
+        "     vrai navigateur avec une webcam** (suivi de la main, latence, vignette)."
+      ]
+    }
+  }
+}

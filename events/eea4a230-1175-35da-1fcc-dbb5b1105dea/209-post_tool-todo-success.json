@@ -1,0 +1,101 @@
+{
+  "seq": 209,
+  "received_at": "2026-11-28T22:07:44.725834+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "aYxXj5asQ",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "npm install @mediapipe/tasks-vision + script \"start\" dans package.json",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer src/controls/webcam.ts (partie pure + WebcamController) et ses tests Vitest",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Brancher le choix souris/webcam + vignette + fallback dans src/ui/game.ts",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Section « Lancer le jeu » dans README.md",
+          "id": "4",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Mettre à jour PROGRESS.md et ASSETS.md",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Validation : npm test + npm run build, résumé des fichiers modifiés",
+          "id": "6",
+          "priority": "high",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 6 todos",
+      "todos": [
+        {
+          "content": "npm install @mediapipe/tasks-vision + script \"start\" dans package.json",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Créer src/controls/webcam.ts (partie pure + WebcamController) et ses tests Vitest",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Brancher le choix souris/webcam + vignette + fallback dans src/ui/game.ts",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Section « Lancer le jeu » dans README.md",
+          "id": "4",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Mettre à jour PROGRESS.md et ASSETS.md",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Validation : npm test + npm run build, résumé des fichiers modifiés",
+          "id": "6",
+          "priority": "high",
+          "status": "completed"
+        }
+      ],
+      "total_count": 6,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

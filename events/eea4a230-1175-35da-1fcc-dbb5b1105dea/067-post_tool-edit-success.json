@@ -1,0 +1,45 @@
+{
+  "seq": 67,
+  "received_at": "2026-11-28T21:48:31.060915+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "k2gka7jl3",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "  private lastScoreText = '';",
+        "  private lastTimeText = '';",
+        "  private lastLevelText = '';",
+        "  private best = 0;",
+        "",
+        "  // ── Contrôles (souris / webcam) ──────────────────────────────────────────",
+        "  private controlMode: ControlMode = 'mouse';",
+        "  private defaultControl: ControlMode = 'mouse';",
+        "  private webcam: WebcamController | null = null;",
+        "  private starting = false;",
+        "  private hudControl!: Phaser.GameObjects.Text;",
+        "  private toast?: Phaser.GameObjects.Text;"
+      ],
+      "old_string": [
+        "  private lastScoreText = '';",
+        "  private lastTimeText = '';",
+        "  private lastLevelText = '';",
+        "  private best = 0;"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 12,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 69
+  }
+}

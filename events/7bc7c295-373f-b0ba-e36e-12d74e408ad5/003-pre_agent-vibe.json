@@ -1,0 +1,15 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-28T21:40:30.875926+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "7bc7c295-373f-b0ba-e36e-12d74e408ad5",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/7bc7c295-373f-b0ba-e36e-12d74e408ad5",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-534ea19acee967204cfac3a88300aa18",
+    "prompt": "vibe --setup"
+  }
+}

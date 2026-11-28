@@ -1,0 +1,22 @@
+{
+  "seq": 62,
+  "received_at": "2026-11-28T21:48:30.883789+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "NR8MCxy7I",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": "import { mouseCommand } from '../controls/mouse';",
+      "new_string": [
+        "import { mouseCommand } from '../controls/mouse';",
+        "import { WebcamController } from '../controls/webcam';"
+      ]
+    }
+  }
+}

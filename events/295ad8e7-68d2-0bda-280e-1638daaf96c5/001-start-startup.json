@@ -1,0 +1,15 @@
+{
+  "seq": 1,
+  "received_at": "2026-11-28T21:42:12.772109+00:00",
+  "hook_event_name": "session_start",
+  "event": {
+    "hook_event_name": "session_start",
+    "session_id": "295ad8e7-68d2-0bda-280e-1638daaf96c5",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/295ad8e7-68d2-0bda-280e-1638daaf96c5",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "source": "startup",
+    "agent_name": "default",
+    "model": "mistral-large-4-0"
+  }
+}

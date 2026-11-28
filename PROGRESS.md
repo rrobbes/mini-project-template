@@ -21,6 +21,9 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
      supplémentaire si besoin.
   3. Étape 10 : validation v0.1 (partie humain + partie agent via CLI, même
      simulation à seed/commandes égales).
+  4. Étapes 18-19 : contrôle webcam livré (choix souris/webcam à l'écran de
+     départ, `?control=webcam`, vignette, fallback souris) — **à valider en
+     vrai navigateur avec une webcam** (suivi de la main, latence, vignette).
 - **Blocages** : aucun technique. Point logistique : le push SSH échoue depuis
   l'environnement de travail (push possible en HTTPS, vérifié).
 
@@ -34,6 +37,7 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 | CLI agent + session persistante | Fonctionnel | Boucle `reset → move 3 → step 120` exécutée : angle 3, elapsed 2 s, état conservé entre invocations ; 7 tests |
 | Scène Phaser + serveur Vite | Fonctionnel (committé 3683a55) | `npm run dev` : Vite démarre, `/` et `/src/main.ts` servis (200). Rendu navigateur vérifié visuellement à faire par le groupe |
 | Contrôle souris | **Fonctionnel** | `src/controls/mouse.ts` + 9 tests ; modules servis par Vite (200) |
+| Contrôle webcam (MediaPipe HandLandmarker) | **Fonctionnel avec fallback souris** — reste à valider avec une vraie webcam | `src/controls/webcam.ts` + 11 tests (conversion main → angle, `npm test` 38/38) ; `npm run build` (tsc) vert ; `vite build` vert (bundle MediaPipe en chunk séparé) ; smoke headless Playwright : écran de départ avec les 2 boutons, `?control=webcam` pris en compte, caméra absente → repli souris + toast « Webcam indisponible… », 0 erreur console |
 | Contrôle clavier réel | **Absent** | `keyboard.ts` = rotation automatique, pas une entrée joueur |
 | Rendu du jeu (arène, projectiles, HUD) | **Fonctionnel** (v0.2-rework : rendu procédural « Neon Cyber ») | `scripts/visual-check.mjs` exit 0 : noyau, bouclier, projectiles, HUD et écrans vérifiés par lecture du framebuffer ; assets procéduraux, voir `ASSETS.md` |
 | Écran de fin / recommencer | **Fonctionnel** | Overlay + clic/Espace → `startGame()` |
@@ -269,20 +273,35 @@ rendus, FPS mesurés. Reste : ressenti en vrai navigateur GPU.
 - Validation : décision écrite ici avec les arguments ; **aucun choix fait avant
   les essais**.
 
-**18. Intégration calibrage** — ⚪ — `TODO`
+**18. Intégration calibrage** — ⚪ — `DONE` (hors validation webcam réelle)
 - Objectif : la main contrôle le jeu en conditions réelles.
 - Tâches : module `src/controls/webcam.ts` → `Command` (comme souris/CLI),
   calibrage au lancement, bascule webcam/souris dans l'UI.
-- Dépendances : étapes 16-17, v0.2.
-- Validation : partie complète jouée à la main ; le moteur inchangé (les
-  contrôles restent interchangeables).
+- Réalisé : `WebcamController` (MediaPipe HandLandmarker, wasm/modèle CDN
+  épinglés, delegate GPU puis CPU) ; conversion pure `palmCenter` →
+  `handToPaddleAngle` (miroir horizontal) → `webcamCommand`, même interface
+  que `mouse.ts` ; choix « JOUER · SOURIS / JOUER · WEBCAM » sur l'écran de
+  départ + `?control=webcam` ; vignette webcam en coin (bordure verte si main
+  détectée) ; HUD indique le mode actif. **Moteur inchangé** (aucun import
+  engine dans le sens UI, aucun changement dans `src/engine`).
+- Validation : 11 tests Vitest sur la conversion main → angle → `step()`
+  (`npm test` 38/38) ; `npm run build` (tsc) vert ; `vite build` vert ;
+  smoke headless (Playwright/Firefox, serveur Vite) : 2 boutons à l'écran de
+  départ, `?control=webcam` → contrôle par défaut webcam, caméra absente →
+  repli souris + toast, 0 erreur console.
+- **Reste à vérifier à la main** : vraie webcam — qualité du suivi, latence,
+  delegate GPU vs CPU, vignette.
 
-**19. Robustesse et fallback webcam** — ⚪ — `TODO`
+**19. Robustesse et fallback webcam** — ⚪ — `IN PROGRESS`
 - Objectif : détection perdue = pas de mort injuste.
 - Tâches : lissage du suivi, détection de perte de main, repli souris
   automatique.
-- Dépendances : étape 18.
-- Validation : parties avec interruptions volontaires de la détection.
+- Réalisé : repli automatique souris si caméra refusée/absente (avec délai
+  borné 8 s sur `getUserMedia`, certaines environnements ne rejettent jamais)
+  ou modèle non chargeable, + message court à l'écran ; main perdue →
+  dernière commande nulle (la raquette reste en place).
+- Reste : lissage du suivi (ex. moyenne glissante) et validation avec
+  interruptions volontaires de la détection.
 
 **20. Finitions v1.0** — ⚪ — `TODO`
 - Objectif : version finale du semestre.

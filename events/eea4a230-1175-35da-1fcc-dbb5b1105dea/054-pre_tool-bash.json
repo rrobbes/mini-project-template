@@ -1,0 +1,18 @@
+{
+  "seq": 54,
+  "received_at": "2026-11-28T21:47:57.468559+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "solWiy9tC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"createFromOptions\\|close()\" node_modules/@mediapipe/tasks-vision/vision.d.ts | sed -n '1,12p' && grep -n \"export declare type WasmFileset\\|interface WasmFileset\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -3"
+    }
+  }
+}

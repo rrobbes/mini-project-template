@@ -1,0 +1,17 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-28T21:40:32.251026+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "7bc7c295-373f-b0ba-e36e-12d74e408ad5",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/7bc7c295-373f-b0ba-e36e-12d74e408ad5",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "skill.read",
+    "tool_call_id": "aM3ouMfTF",
+    "tool_input": {
+      "name": "vibe:vibe"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "seq": 42,
+  "received_at": "2026-11-28T21:46:47.337736+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jPNSnKASD",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm install @mediapipe/tasks-vision 2>&1 | tail -3 && node -e \"console.log(require('./node_modules/@mediapipe/tasks-vision/package.json').version)\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm install @mediapipe/tasks-vision 2>&1 | tail -3 && node -e \"console.log(require('./node_modules/@mediapipe/tasks-vision/package.json').version)\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "npm warn install-scripts   esbuild@0.21.5 (postinstall: node install.js)",
+        "npm warn install-scripts",
+        "npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.",
+        "1.2.3",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1709
+  }
+}
