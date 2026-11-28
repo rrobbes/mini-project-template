@@ -1,0 +1,18 @@
+{
+  "seq": 15,
+  "received_at": "2026-11-28T20:41:54.344894+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BuoS1aJgH",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && python --version 2>&1; TMP=$(mktemp -d) && printf '%s' '{\"hook_event_name\":\"pre_agent\",\"session_id\":\"test-utf8\",\"cwd\":\"'\"$TMP\"'\",\"prompt\":\"Événement créé à Paris — vérifie les accents éàùç\"}' > \"$TMP/payload.json\" && python .vibe/hooks/log_event.py < \"$TMP/payload.json\" && echo \"--- fichiers produits ---\" && ls \"$TMP/events/test-utf8/\" && echo \"--- contenu ---\" && cat \"$TMP/events/test-utf8/\"*.json && echo \"--- vérif accents ---\" && grep -c \"créé à\" \"$TMP/events/test-utf8/\"*.json && rm -rf \"$TMP\""
+    }
+  }
+}

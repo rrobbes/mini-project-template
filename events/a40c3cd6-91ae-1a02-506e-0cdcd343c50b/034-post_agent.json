@@ -1,0 +1,29 @@
+{
+  "seq": 34,
+  "received_at": "2026-11-28T20:43:32.230445+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-df5ca50097644de3293fd3b0fc2e8d8e",
+    "response_text": [
+      "C'est fait et vérifié. Résumé :",
+      "",
+      "**Modification** — `.vibe/hooks/log_event.py`, dans `main()` :",
+      "```python",
+      "_log(json.loads(sys.stdin.buffer.read().decode(\"utf-8\")))",
+      "```",
+      "au lieu de `json.load(sys.stdin)`. Sur Windows, `sys.stdin` décode en cp1252 (confirmé ici : `sys.stdin.encoding` = `cp1252`) ; la lecture via `sys.stdin.buffer` + décodage UTF-8 explicite corrige les accents.",
+      "",
+      "**Test** — faux événement `pre_agent` avec le prompt « Événement créé à Paris — vérifie les accents éàùç », injecté par stdin dans le script (sortie redirigée vers un répertoire temporaire, nettoyé ensuite) :",
+      "- Fichier produit : `003-pre_agent-Événement_créé_à_Paris.json`",
+      "- Vérifié au niveau des octets : le fichier contient `créé à` en UTF-8 valide (`grep` sur la séquence binaire), dans le contenu JSON et même dans le nom de fichier.",
+      "",
+      "**Non commité** — `git status` montre uniquement `M .vibe/hooks/log_event.py`. Note : le diff contient aussi des changements de verrouillage `msvcrt` qui étaient déjà présents dans l'arbre de travail avant mon intervention ; je les ai laissés tels quels. Le répertoire `events/` du dépôt n'a pas été pollué par le test."
+    ]
+  }
+}

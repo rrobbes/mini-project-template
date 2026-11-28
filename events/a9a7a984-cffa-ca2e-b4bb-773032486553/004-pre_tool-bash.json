@@ -1,0 +1,31 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-28T20:19:43.121751+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0xFoB0x5j",
+    "tool_input": {
+      "command": [
+        "python3 -c \"import fcntl\" 2>&1 | tail -1; python3 -c \"import msvcrt; print('msvcrt OK')\"; SCRIPT=\"C:/Users/Admin/mini-project-template/.vibe/hooks/log_event.py\"",
+        "T=$(mktemp -d); cd \"$T\"; echo \"TESTDIR=$T\"",
+        "echo \"== A1: faux evenement post_tool (avec \\\\n dans stdout) ==\"",
+        "printf '%s' '{\"hook_event_name\":\"post_tool\",\"session_id\":\"test-fallback-win\",\"tool_name\":\"bash\",\"tool_status\":\"success\",\"tool_output\":{\"stdout\":\"line1\\nline2\",\"stderr\":\"\"},\"timestamp\":\"2026-11-28T12:00:00Z\"}' | python3 \"$SCRIPT\" > out.txt 2> err.txt; echo \"exit=$?\"",
+        "echo \"stdout bytes: $(wc -c < out.txt), stderr bytes: $(wc -c < err.txt)\"",
+        "find events -type f",
+        "echo \"== A2: second evenement, meme session (seq + lock msvcrt) ==\"",
+        "printf '%s' '{\"hook_event_name\":\"pre_agent\",\"session_id\":\"test-fallback-win\",\"prompt\":\"deuxieme evenement de test\"}' | python3 \"$SCRIPT\" > out2.txt 2> err2.txt; echo \"exit=$?\"",
+        "find events -type f | sort",
+        "echo \"== contenu du fichier 001 ==\"",
+        "cat events/test-fallback-win/001-*.json",
+        "echo \"== B: JSON invalide sur stdin ==\"",
+        "echo 'ceci nest pas du json' | python3 \"$SCRIPT\" > out3.txt 2> err3.txt; echo \"exit=$?\"; echo \"stdout bytes: $(wc -c < out3.txt)\"; echo \"stderr: $(cat err3.txt)\""
+      ]
+    }
+  }
+}

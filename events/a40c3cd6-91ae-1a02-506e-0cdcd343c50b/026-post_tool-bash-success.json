@@ -1,0 +1,43 @@
+{
+  "seq": 26,
+  "received_at": "2026-11-28T20:43:01.941248+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zWLzdlLEp",
+    "tool_input": {
+      "timeout": 120,
+      "command": "TMP=/tmp/tmp.4HLfrugACC; echo \"--- payload.json (octets autour de 'cr') ---\"; grep -a -o 'cr.. ..' \"$TMP/payload.json\" | od -c | head -5; echo \"--- fichier event 001 ---\"; F=$(ls /c/tmp/tmp.4HLfrugACC/events/test-utf8/*.json | head -1); echo \"$F\"; grep -a -o 'prompt.\\{0,40\\}' \"$F\" | od -c | head -8; echo \"--- python stdin encoding ---\"; python -c \"import sys; print(sys.stdin.encoding, sys.stdout.encoding)\" < \"$TMP/payload.json\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "TMP=/tmp/tmp.4HLfrugACC; echo \"--- payload.json (octets autour de 'cr') ---\"; grep -a -o 'cr.. ..' \"$TMP/payload.json\" | od -c | head -5; echo \"--- fichier event 001 ---\"; F=$(ls /c/tmp/tmp.4HLfrugACC/events/test-utf8/*.json | head -1); echo \"$F\"; grep -a -o 'prompt.\\{0,40\\}' \"$F\" | od -c | head -8; echo \"--- python stdin encoding ---\"; python -c \"import sys; print(sys.stdin.encoding, sys.stdout.encoding)\" < \"$TMP/payload.json\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "--- payload.json (octets autour de 'cr') ---",
+        "0000000   c   r 303 251 303 251     303 240      \\n",
+        "0000013",
+        "--- fichier event 001 ---",
+        "/c/tmp/tmp.4HLfrugACC/events/test-utf8/001-pre_agent-Événement_créé_à_Paris.json",
+        "0000000   p   r   o   m   p   t   \"   :       \" 303 211   v 303 251   n",
+        "0000020   e   m   e   n   t       c   r 303 251 303 251     303 240    ",
+        "0000040   P   a   r   i   s     342 200 224       v 303 251   r   i   f",
+        "0000060   i   e       l   e   s  \\n",
+        "0000067",
+        "--- python stdin encoding ---",
+        "cp1252 cp1252\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4276
+  }
+}

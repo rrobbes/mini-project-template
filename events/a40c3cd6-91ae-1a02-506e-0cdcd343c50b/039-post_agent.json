@@ -1,0 +1,15 @@
+{
+  "seq": 39,
+  "received_at": "2026-11-28T20:44:36.291565+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-3636c92fa909cdc8168d9d1746ab65fa",
+    "response_text": "Bonjour ! 👋"
+  }
+}
