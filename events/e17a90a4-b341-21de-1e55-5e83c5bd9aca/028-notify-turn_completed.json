@@ -1,0 +1,15 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-28T21:02:09.241156+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "notification_type": "turn_completed",
+    "message": "Vibe finished its turn",
+    "agent_name": "default"
+  }
+}

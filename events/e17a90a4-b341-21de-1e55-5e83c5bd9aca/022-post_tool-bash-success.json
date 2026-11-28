@@ -1,0 +1,36 @@
+{
+  "seq": 22,
+  "received_at": "2026-11-28T21:01:43.285387+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "p0XeEv5hI",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /c/Users/Admin/mini-project-template/.vibe/ 2>/dev/null; ls /c/Users/Admin/mini-project-template/.vibe/skills 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la /c/Users/Admin/mini-project-template/.vibe/ 2>/dev/null; ls /c/Users/Admin/mini-project-template/.vibe/skills 2>/dev/null",
+      "returncode": 2,
+      "stderr": "",
+      "stdout": [
+        "total 8",
+        "drwxr-xr-x 1 Admin 197121    0 Nov 18 21:28 .",
+        "drwxr-xr-x 1 Admin 197121    0 Nov 28 22:01 ..",
+        "drwxr-xr-x 1 Admin 197121    0 Nov 28 21:43 hooks",
+        "-rw-r--r-- 1 Admin 197121 1910 Nov 18 21:28 hooks.toml",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 468
+  }
+}

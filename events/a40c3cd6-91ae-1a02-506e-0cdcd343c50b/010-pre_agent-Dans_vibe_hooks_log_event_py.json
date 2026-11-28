@@ -1,0 +1,15 @@
+{
+  "seq": 10,
+  "received_at": "2026-11-28T20:41:31.816607+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-df5ca50097644de3293fd3b0fc2e8d8e",
+    "prompt": "Dans .vibe/hooks/log_event.py, sous Windows, stdin est lu en cp1252 et les accents des prompts sont corrompus. Remplace json.load(sys.stdin) par une lecture de sys.stdin.buffer décodée en UTF-8. Teste avec un faux événement pre_agent dont le prompt contient « créé à ». Ne commit pas."
+  }
+}

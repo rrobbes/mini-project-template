@@ -1,0 +1,18 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-28T20:42:11.921463+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nfJJjX0wh",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && TMP=$(mktemp -d) && echo \"TMP=$TMP\" && printf '%s' '{\"hook_event_name\":\"pre_agent\",\"session_id\":\"test-utf8\",\"cwd\":\"'\"$TMP\"'\",\"prompt\":\"Événement créé à Paris — vérifie les accents éàùç\"}' > \"$TMP/payload.json\" && cat \"$TMP/payload.json\" && echo && python .vibe/hooks/log_event.py < \"$TMP/payload.json\"; echo \"exit=$?\"; find \"$TMP\" -type f; echo \"--- repo events ---\"; ls events/ 2>/dev/null | tail -5; echo \"TMPDIR kept at $TMP\""
+    }
+  }
+}

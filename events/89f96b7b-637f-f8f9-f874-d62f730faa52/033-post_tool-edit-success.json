@@ -1,0 +1,48 @@
+{
+  "seq": 33,
+  "received_at": "2026-11-28T20:49:42.468754+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "s3ydeqOTA",
+    "tool_input": {
+      "file_path": "/c/Users/Admin/mini-project-template/PROGRESS.md",
+      "new_string": [
+        "**10. Validation v0.1** — 🔴 — `DONE` (parité moteur ↔ CLI prouvée ; ressenti humain restant à valider en vrai navigateur)",
+        "- Objectif : v0.1 déclarée jouable.",
+        "- Tâches : partie complète jouée par un humain (fluidité, difficulté",
+        "  ressentie), partie jouée par l'agent via CLI pour confirmer que le moteur",
+        "  est identique avec et sans UI ; marquer v0.1 dans ce fichier.",
+        "- Dépendances : étapes 5-9.",
+        "- Validation : les deux manières de jouer donnent la même simulation à seed",
+        "  et commandes égales. **Prouvé** : `cli/__tests__/deflect-cli.test.ts`",
+        "  (même seed 1, mêmes commandes `move`/`step` → état final identique en",
+        "  passant par le moteur directement et par `cli/deflect-cli.ts` en",
+        "  sous-processus ; `npm test`, 27 tests OK)."
+      ],
+      "old_string": [
+        "**10. Validation v0.1** — 🔴 — `TODO`",
+        "- Objectif : v0.1 déclarée jouable.",
+        "- Tâches : partie complète jouée par un humain (fluidité, difficulté",
+        "  ressentie), partie jouée par l'agent via CLI pour confirmer que le moteur",
+        "  est identique avec et sans UI ; marquer v0.1 dans ce fichier.",
+        "- Dépendances : étapes 5-9.",
+        "- Validation : les deux manières de jouer donnent la même simulation à seed",
+        "  et commandes égales."
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "C:\\Users\\Admin\\mini-project-template\\PROGRESS.md",
+      "lines_changed": 11,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 144
+  }
+}

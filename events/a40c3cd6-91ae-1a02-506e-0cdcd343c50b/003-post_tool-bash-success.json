@@ -1,0 +1,30 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-28T20:27:14.910427+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LdHUcVgdp",
+    "tool_input": {
+      "command": "find C:\\Users\\Admin\\mini-project-template -maxdepth 2 -type f -not -path \"*/.git/*\" -not -path \"*/events/*\" -not -path \"*/node_modules/*\" | head -50"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "find C:\\Users\\Admin\\mini-project-template -maxdepth 2 -type f -not -path \"*/.git/*\" -not -path \"*/events/*\" -not -path \"*/node_modules/*\" | head -50",
+      "returncode": 0,
+      "stderr": [
+        "find: ‘C:UsersAdminmini-project-template’: No such file or directory",
+        ""
+      ],
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-28T20:27:19.711679+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AFIPe3Xjz",
+    "tool_input": {
+      "command": "ls -la C:\\Users\\Admin\\mini-project-template && git -C C:\\Users\\Admin\\mini-project-template log --oneline -15 && git -C C:\\Users\\Admin\\mini-project-template status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls -la C:\\Users\\Admin\\mini-project-template && git -C C:\\Users\\Admin\\mini-project-template log --oneline -15 && git -C C:\\Users\\Admin\\mini-project-template status",
+      "returncode": 2,
+      "stderr": [
+        "ls: cannot access 'C:UsersAdminmini-project-template': No such file or directory",
+        ""
+      ],
+      "stdout": "",
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 0
+  }
+}

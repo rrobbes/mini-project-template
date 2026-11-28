@@ -1,0 +1,33 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-28T20:20:15.707323+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "3t0Xrcwpi",
+    "tool_input": {
+      "command": [
+        "T2=$(mktemp -d); cd \"$T2\"",
+        "python3 - << PYEOF",
+        "import sys, io, runpy",
+        "sys.modules['fcntl'] = None    # force ImportError on \"import fcntl\"",
+        "sys.modules['msvcrt'] = None   # force ImportError on \"import msvcrt\"",
+        "sys.stdin = io.StringIO('{\"hook_event_name\":\"session_start\",\"session_id\":\"no-lock-test\",\"source\":\"startup\"}')",
+        "sys.argv = ['log_event.py']",
+        "try:",
+        "    runpy.run_path(r\"C:\\Users\\Admin\\mini-project-template\\.vibe\\hooks\\log_event.py\", run_name='__main__')",
+        "except SystemExit as e:",
+        "    print('SystemExit code:', e.code)",
+        "PYEOF",
+        "echo \"wrapper exit=$?\"",
+        "find events -type f 2>/dev/null",
+        "cd \"C:/Users/Admin/mini-project-template\" && git status --porcelain && git diff --stat"
+      ]
+    }
+  }
+}

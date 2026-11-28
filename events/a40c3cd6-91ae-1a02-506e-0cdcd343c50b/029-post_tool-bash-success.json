@@ -1,0 +1,47 @@
+{
+  "seq": 29,
+  "received_at": "2026-11-28T20:43:16.117063+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "75R6UePVN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && TMP=/tmp/tmp.4HLfrugACC && python .vibe/hooks/log_event.py < \"$TMP/payload.json\" && F=$(ls -t /c/tmp/tmp.4HLfrugACC/events/test-utf8/*.json | head -1) && echo \"fichier: $F\" && grep -a -c $'cr\\xc3\\xa9\\xc3\\xa9 \\xc3\\xa0' \"$F\" && python -c \"import json,glob; f=sorted(glob.glob(r'C:\\tmp\\tmp.4HLfrugACC\\events\\test-utf8\\*.json'))[-1]; d=json.load(open(f,encoding='utf-8')); print('prompt lu:', d['event']['prompt'])\" && rm -rf /c/tmp/tmp.4HLfrugACC && echo \"--- repo events non pollué ---\" && ls events/ && echo \"--- git status ---\" && git status --short && git diff --stat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && TMP=/tmp/tmp.4HLfrugACC && python .vibe/hooks/log_event.py < \"$TMP/payload.json\" && F=$(ls -t /c/tmp/tmp.4HLfrugACC/events/test-utf8/*.json | head -1) && echo \"fichier: $F\" && grep -a -c $'cr\\xc3\\xa9\\xc3\\xa9 \\xc3\\xa0' \"$F\" && python -c \"import json,glob; f=sorted(glob.glob(r'C:\\tmp\\tmp.4HLfrugACC\\events\\test-utf8\\*.json'))[-1]; d=json.load(open(f,encoding='utf-8')); print('prompt lu:', d['event']['prompt'])\" && rm -rf /c/tmp/tmp.4HLfrugACC && echo \"--- repo events non pollué ---\" && ls events/ && echo \"--- git status ---\" && git status --short && git diff --stat",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "fichier: /c/tmp/tmp.4HLfrugACC/events/test-utf8/003-pre_agent-Événement_créé_à_Paris.json",
+        "1",
+        "prompt lu: �v�nement cr�� � Paris � v�rifie les accents ����\r",
+        "--- repo events non pollué ---",
+        "1c3bcf93-6e46-e7d3-417b-10963932d4fe",
+        "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+        "a9a7a984-cffa-ca2e-b4bb-773032486553",
+        "demo-session-001",
+        "--- git status ---",
+        " M .vibe/hooks/log_event.py",
+        "?? .vibe/hooks/__pycache__/",
+        "?? events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/",
+        "?? events/a9a7a984-cffa-ca2e-b4bb-773032486553/",
+        "?? events/demo-session-001/",
+        " .vibe/hooks/log_event.py | 33 +++++++++++++++++++++++++++++----",
+        " 1 file changed, 29 insertions(+), 4 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4357
+  }
+}

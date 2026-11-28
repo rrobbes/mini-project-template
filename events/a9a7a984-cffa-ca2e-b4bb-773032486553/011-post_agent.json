@@ -1,0 +1,12 @@
+{
+  "seq": 11,
+  "received_at": "2026-11-28T20:26:22.733880+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent"
+  }
+}
