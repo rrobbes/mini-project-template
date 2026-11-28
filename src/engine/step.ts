@@ -21,13 +21,17 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     state.paddle.angle += diff;
   }
 
-  // 2. Spawn de projectiles selon l'intervalle de difficulté
-  const { spawnInterval } = difficulty(state.elapsed);
-  const sinceLast = state.elapsed % spawnInterval;
-  if (sinceLast + dt >= spawnInterval || state.projectiles.length === 0) {
-    const p = spawnProjectile(state, rng);
-    state.projectiles.push(p);
-    state.nextId++;
+  // 2. Spawn de projectiles selon l'intervalle de difficulté.
+  //    Délai de grâce : rien n'arrive pendant les premières secondes, le
+  //    temps de comprendre le jeu et le contrôle.
+  if (state.elapsed >= BALANCE.difficulty.gracePeriod) {
+    const { spawnInterval } = difficulty(state.elapsed);
+    const sinceLast = state.elapsed % spawnInterval;
+    if (sinceLast + dt >= spawnInterval) {
+      const p = spawnProjectile(state, rng);
+      state.projectiles.push(p);
+      state.nextId++;
+    }
   }
 
   // 3. Déplacer les projectiles
