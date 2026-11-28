@@ -128,3 +128,38 @@ describe('difficulté', () => {
     expect(late.spawnInterval).toBeLessThan(early.spawnInterval);
   });
 });
+
+describe('renvoi et sortie de l\'arène', () => {
+  it('le projectile renvoyé reste en jeu, s\'éloigne du noyau puis sort', () => {
+    const state = createInitialState(1);
+    const p = {
+      id: 99,
+      pos: { x: state.core.pos.x + state.paddle.distance, y: state.core.pos.y },
+      vel: { x: -100, y: 0 },
+      radius: PROJECTILE_RADIUS,
+    };
+    state.projectiles.push(p);
+    const distToCore = () =>
+      Math.hypot(p.pos.x - state.core.pos.x, p.pos.y - state.core.pos.y);
+
+    step(state, {}, DT);
+    expect(state.score).toBe(1);
+    expect(state.projectiles).toHaveLength(1); // le renvoi ne le supprime pas
+    expect(p.vel.x).toBeGreaterThan(0);       // il repart vers l'extérieur
+
+    const d0 = distToCore();
+    for (let i = 0; i < 30; i++) step(state, {}, DT);
+    expect(state.score).toBe(1);              // aucun re-rebond compté
+    expect(distToCore()).toBeGreaterThan(d0 + 40); // il fuit le noyau
+
+    // Il finit par sortir de l'arène et est retiré de l'état, sans dégât.
+    let gone = false;
+    for (let i = 0; i < 420 && !gone; i++) {
+      step(state, {}, DT);
+      gone = !state.projectiles.some((x) => x.id === 99);
+    }
+    expect(gone).toBe(true);
+    expect(state.lives).toBe(3);   // le noyau n'a rien subi
+    expect(state.gameOver).toBe(false);
+  });
+});

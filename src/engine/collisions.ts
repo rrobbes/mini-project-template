@@ -38,6 +38,13 @@ export function hitCore(state: GameState, p: Projectile): boolean {
   return Math.hypot(dx, dy) <= state.core.radius + p.radius;
 }
 
+/** Le projectile se dirige-t-il encore vers le noyau ? */
+export function movingTowardCore(state: GameState, p: Projectile): boolean {
+  const dx = state.core.pos.x - p.pos.x;
+  const dy = state.core.pos.y - p.pos.y;
+  return p.vel.x * dx + p.vel.y * dy > 0;
+}
+
 /** Rebond : inverse la composante radiale de la vélocité (rebond vers l'extérieur). */
 export function reflect(state: GameState, p: Projectile): void {
   const dx = p.pos.x - state.core.pos.x;

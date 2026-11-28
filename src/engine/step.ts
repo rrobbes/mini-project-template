@@ -1,7 +1,7 @@
 import { GameState, Command } from './types';
 import { makeRng } from './rng';
 import { spawnProjectile, difficulty } from './spawner';
-import { hitPaddle, hitCore, reflect } from './collisions';
+import { hitPaddle, hitCore, reflect, movingTowardCore } from './collisions';
 import { BALANCE } from './balance';
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
@@ -59,10 +59,12 @@ export function step(state: GameState, cmd: Command, dt: number): void {
       }
       continue; // projectile détruit dans tous les cas
     }
-    if (hitPaddle(state, p)) {
+    if (hitPaddle(state, p) && movingTowardCore(state, p)) {
+      // Renvoi : le projectile reste en jeu et repart vers l'extérieur.
+      // La garde « se dirige vers le noyau » évite les re-rebonds tant qu'il
+      // traverse la bande de la raquette (le score ne compte qu'une fois).
       reflect(state, p);
       state.score++;
-      continue; // le projectile repart, il reste en jeu
     }
     // Supprimer les projectiles sortis du monde (ex: après rebond raté)
     if (p.pos.x < -50 || p.pos.x > state.worldSize + 50 || p.pos.y < -50 || p.pos.y > state.worldSize + 50) {
