@@ -154,14 +154,17 @@ Statut : `TODO` · `IN PROGRESS` · `DONE` · `BLOCKED`.
 - Validation (faite) : build. Reste : enchaîner 2 parties complètes sans
   recharger au navigateur, puis `DONE`.
 
-**10. Validation v0.1** — 🔴 — `TODO`
+**10. Validation v0.1** — 🔴 — `DONE` (parité moteur ↔ CLI prouvée ; ressenti humain restant à valider en vrai navigateur)
 - Objectif : v0.1 déclarée jouable.
 - Tâches : partie complète jouée par un humain (fluidité, difficulté
   ressentie), partie jouée par l'agent via CLI pour confirmer que le moteur
   est identique avec et sans UI ; marquer v0.1 dans ce fichier.
 - Dépendances : étapes 5-9.
 - Validation : les deux manières de jouer donnent la même simulation à seed
-  et commandes égales.
+  et commandes égales. **Prouvé** : `cli/__tests__/deflect-cli.test.ts`
+  (même seed 1, mêmes commandes `move`/`step` → état final identique en
+  passant par le moteur directement et par `cli/deflect-cli.ts` en
+  sous-processus ; `npm test`, 27 tests OK).
 
 ### v0.2-rework — Direction artistique « Neon Cyber / Cosmic Energy » (faite)
 

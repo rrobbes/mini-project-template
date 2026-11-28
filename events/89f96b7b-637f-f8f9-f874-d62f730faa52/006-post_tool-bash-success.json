@@ -1,0 +1,63 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-28T20:47:56.323199+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "wRpyLezBn",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls /c/Users/Admin/mini-project-template/cli /c/Users/Admin/mini-project-template/src 2>/dev/null; cat /c/Users/Admin/mini-project-template/package.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls /c/Users/Admin/mini-project-template/cli /c/Users/Admin/mini-project-template/src 2>/dev/null; cat /c/Users/Admin/mini-project-template/package.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/c/Users/Admin/mini-project-template/cli:",
+        "deflect-cli.ts",
+        "",
+        "/c/Users/Admin/mini-project-template/src:",
+        "controls",
+        "engine",
+        "main.ts",
+        "ui",
+        "{\r",
+        "  \"name\": \"deflect\",\r",
+        "  \"version\": \"0.1.0\",\r",
+        "  \"description\": \"Jeu d'arcade 2D - défendre un noyau avec une raquette contrôlée à la main\",\r",
+        "  \"type\": \"module\",\r",
+        "  \"scripts\": {\r",
+        "    \"build\": \"tsc\",\r",
+        "    \"cli\": \"tsx cli/deflect-cli.ts\",\r",
+        "    \"dev\": \"vite\",\r",
+        "    \"test\": \"vitest run\"\r",
+        "  },\r",
+        "  \"devDependencies\": {\r",
+        "    \"@types/node\": \"^26.6.6\",\r",
+        "    \"playwright\": \"^1.65.1\",\r",
+        "    \"pngjs\": \"^7.0.0\",\r",
+        "    \"tsx\": \"^4.19.0\",\r",
+        "    \"typescript\": \"^5.6.0\",\r",
+        "    \"vite\": \"^5.4.21\",\r",
+        "    \"vitest\": \"^2.1.0\"\r",
+        "  },\r",
+        "  \"dependencies\": {\r",
+        "    \"phaser\": \"^4.2.1\"\r",
+        "  }\r",
+        "}\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 362
+  }
+}
