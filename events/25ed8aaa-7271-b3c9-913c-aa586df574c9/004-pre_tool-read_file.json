@@ -1,0 +1,17 @@
+{
+  "seq": 4,
+  "received_at": "2026-11-28T20:56:52.921066+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "25ed8aaa-7271-b3c9-913c-aa586df574c9",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\25ed8aaa-7271-b3c9-913c-aa586df574c9",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "2N3yMq3qe",
+    "tool_input": {
+      "file_path": "C:\\Users\\Admin\\mini-project-template\\src\\controls\\cli.ts"
+    }
+  }
+}

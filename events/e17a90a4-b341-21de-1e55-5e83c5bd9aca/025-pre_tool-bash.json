@@ -1,0 +1,18 @@
+{
+  "seq": 25,
+  "received_at": "2026-11-28T21:02:03.376542+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "53AkY4Qvm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && rm -f .deflect-session.json .deflect-session.json.tmp && git status --short"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 12,
+  "received_at": "2026-11-28T20:55:22.093467+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-9b086b7bc3d2d8f5433e80a31aae7bac",
+    "response_text": "Commit créé : `e07d689` sur `feat/architecture-base` — « test(cli): parité moteur ↔ CLI (étape 10) », 52 fichiers (2390 insertions) incluant `cli/__tests__/deflect-cli.test.ts`, `PROGRESS.md` et tous les nouveaux fichiers de `events/` sauf `events/demo-session-001/`, resté non suivi comme demandé."
+  }
+}
