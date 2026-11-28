@@ -23,14 +23,16 @@ export function step(state: GameState, cmd: Command, dt: number): void {
 
   // 2. Spawn de projectiles selon l'intervalle de difficulté.
   //    Délai de grâce : rien n'arrive pendant les premières secondes, le
-  //    temps de comprendre le jeu et le contrôle.
+  //    temps de comprendre le jeu et le contrôle. Le compte à rebours
+  //    (plutôt qu'un modulo sur elapsed) garde un rythme régulier même
+  //    quand l'intervalle diminue au fil du temps.
   if (state.elapsed >= BALANCE.difficulty.gracePeriod) {
-    const { spawnInterval } = difficulty(state.elapsed);
-    const sinceLast = state.elapsed % spawnInterval;
-    if (sinceLast + dt >= spawnInterval) {
+    state.spawnTimer -= dt;
+    if (state.spawnTimer <= 0) {
       const p = spawnProjectile(state, rng);
       state.projectiles.push(p);
       state.nextId++;
+      state.spawnTimer += difficulty(state.elapsed).spawnInterval;
     }
   }
 

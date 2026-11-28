@@ -34,6 +34,8 @@ export interface GameState {
   invulnerable: number;
   /** Temps écoulé en secondes. */
   elapsed: number;
+  /** Compte à rebours avant le prochain spawn (secondes). */
+  spawnTimer: number;
   gameOver: boolean;
   /** Prochain id de projectile. */
   nextId: number;

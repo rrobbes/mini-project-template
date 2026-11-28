@@ -40,4 +40,30 @@ describe('courbe de difficulté', () => {
       expect(now - next).toBeLessThanOrEqual(slope * 0.5 + 1e-9); // pente bornée
     }
   });
+
+  it('les spawns restent réguliers pendant que l\'intervalle diminue', () => {
+    const s = createInitialState(1);
+    const spawnTimes: number[] = [];
+    let lastNextId = s.nextId;
+    for (let i = 0; i < 60 * 60; i++) {
+      // Sans commande ni raquette utile, la partie peut s'arrêter avant la
+      // fin de la mesure : on relance un état si nécessaire.
+      if (s.gameOver) break;
+      step(s, {}, DT);
+      if (s.nextId !== lastNextId) {
+        spawnTimes.push(s.elapsed);
+        lastNextId = s.nextId;
+      }
+    }
+    // Un spawn dès la fin de la grâce, puis des écarts proches de l'intervalle
+    // courant (tolérance d'un pas de simulation). Sans défense, le game over
+    // (~13 s) interrompt la mesure après une dizaine de spawns — suffisant.
+    expect(spawnTimes.length).toBeGreaterThan(5);
+    for (let i = 1; i < spawnTimes.length; i++) {
+      const gap = spawnTimes[i] - spawnTimes[i - 1];
+      const expected = difficulty(spawnTimes[i - 1]).spawnInterval;
+      expect(gap).toBeGreaterThanOrEqual(expected - DT - 1e-9);
+      expect(gap).toBeLessThanOrEqual(expected + DT + 1e-9);
+    }
+  });
 });

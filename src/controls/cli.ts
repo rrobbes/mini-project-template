@@ -45,6 +45,8 @@ export function loadSession(seed: number = 1): CliSession {
       const data = JSON.parse(fs.readFileSync(path, 'utf-8'));
       const state = data?.state ?? data;
       if (isGameState(state)) {
+        // Sessions créées avant l'introduction de spawnTimer : reprise propre.
+        if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;
         return { state, targetAngle: typeof data?.targetAngle === 'number' ? data.targetAngle : null };
       }
     } catch {

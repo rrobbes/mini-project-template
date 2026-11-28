@@ -12,6 +12,7 @@ export function createInitialState(seed: number = 1): GameState {
     lives: BALANCE.coreLives,
     invulnerable: 0,
     elapsed: 0,
+    spawnTimer: 0, // premier projectile dès la fin du délai de grâce
     gameOver: false,
     nextId: 1,
     seed,
