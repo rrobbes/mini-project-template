@@ -1,0 +1,18 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-28T21:01:13.506981+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "qQWi2B3ET",
+    "tool_input": {
+      "timeout": 120,
+      "command": "find /c/Users/Admin/mini-project-template -maxdepth 3 -name \"*.ts\" -not -path \"*/node_modules/*\" | head -50; echo ---; ls /c/Users/Admin/mini-project-template"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-28T20:19:04.940097+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a9a7a984-cffa-ca2e-b4bb-773032486553",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "kICOrdWoj",
+    "tool_input": {
+      "command": "cd \"C:/Users/Admin/mini-project-template\" && git checkout -- package-lock.json && git diff --stat && echo \"---\" && sed -n '24,40p;130,160p;170,200p' .vibe/hooks/log_event.py"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 29,
+  "received_at": "2026-11-28T20:49:11.597477+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ixFH5drjz",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && npm test 2>&1 | tail -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && npm test 2>&1 | tail -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> deflect@0.1.0 test",
+        "> vitest run",
+        "",
+        "",
+        "\u001b[1m\u001b[7m\u001b[36m RUN \u001b[39m\u001b[27m\u001b[22m \u001b[36mv2.1.9 \u001b[39m\u001b[90mC:/Users/Admin/mini-project-template\u001b[39m",
+        "",
+        " \u001b[32m✓\u001b[39m src/engine/__tests__/engine.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 24\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/mouse.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 16\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 30\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m cli/__tests__/deflect-cli.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 3721\u001b[2mms\u001b[22m\u001b[39m",
+        "   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m parité moteur ↔ CLI (étape 10)\u001b[2m > \u001b[22mmême seed et mêmes commandes → état final identique \u001b[33m3719\u001b[2mms\u001b[22m\u001b[39m",
+        "",
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m4 passed\u001b[39m\u001b[22m\u001b[90m (4)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m27 passed\u001b[39m\u001b[22m\u001b[90m (27)\u001b[39m",
+        "\u001b[2m   Start at \u001b[22m 21:49:04",
+        "\u001b[2m   Duration \u001b[22m 6.36s\u001b[2m (transform 587ms, setup 0ms, collect 1.06s, tests 3.79s, environment 2ms, prepare 3.18s)\u001b[22m",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 11327
+  }
+}

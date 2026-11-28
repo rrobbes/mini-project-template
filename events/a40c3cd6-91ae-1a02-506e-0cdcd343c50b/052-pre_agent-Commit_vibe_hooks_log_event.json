@@ -1,0 +1,15 @@
+{
+  "seq": 52,
+  "received_at": "2026-11-28T20:47:27.482780+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-a080b680620027182973d3066a56642f",
+    "prompt": "Commit .vibe/hooks/log_event.py et les dossiers events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/ et events/a9a7a984-cffa-ca2e-b4bb-773032486553/ avec le message fix(hook): compatibilité Windows (msvcrt, stdin UTF-8). Ne commit pas events/demo-session-001/."
+  }
+}

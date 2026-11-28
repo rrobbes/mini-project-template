@@ -1,0 +1,41 @@
+{
+  "seq": 5,
+  "received_at": "2026-11-28T20:54:51.846397+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "O2keamj5x",
+    "tool_input": {
+      "timeout": 120,
+      "command": "git -C /c/Users/Admin/mini-project-template status --porcelain"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "git -C /c/Users/Admin/mini-project-template status --porcelain",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        " M PROGRESS.md",
+        "?? cli/__tests__/",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/",
+        "?? events/89f96b7b-637f-f8f9-f874-d62f730faa52/",
+        "?? events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/049-post_tool-bash-success.json",
+        "?? events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/050-post_agent.json",
+        "?? events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/051-notify-turn_completed.json",
+        "?? events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/052-pre_agent-Commit_vibe_hooks_log_event.json",
+        "?? events/a40c3cd6-91ae-1a02-506e-0cdcd343c50b/053-end-exit.json",
+        "?? events/demo-session-001/",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 94610
+  }
+}

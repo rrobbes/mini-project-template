@@ -1,0 +1,41 @@
+{
+  "seq": 20,
+  "received_at": "2026-11-28T20:42:17.285811+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nfJJjX0wh",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && TMP=$(mktemp -d) && echo \"TMP=$TMP\" && printf '%s' '{\"hook_event_name\":\"pre_agent\",\"session_id\":\"test-utf8\",\"cwd\":\"'\"$TMP\"'\",\"prompt\":\"Événement créé à Paris — vérifie les accents éàùç\"}' > \"$TMP/payload.json\" && cat \"$TMP/payload.json\" && echo && python .vibe/hooks/log_event.py < \"$TMP/payload.json\"; echo \"exit=$?\"; find \"$TMP\" -type f; echo \"--- repo events ---\"; ls events/ 2>/dev/null | tail -5; echo \"TMPDIR kept at $TMP\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && TMP=$(mktemp -d) && echo \"TMP=$TMP\" && printf '%s' '{\"hook_event_name\":\"pre_agent\",\"session_id\":\"test-utf8\",\"cwd\":\"'\"$TMP\"'\",\"prompt\":\"Événement créé à Paris — vérifie les accents éàùç\"}' > \"$TMP/payload.json\" && cat \"$TMP/payload.json\" && echo && python .vibe/hooks/log_event.py < \"$TMP/payload.json\"; echo \"exit=$?\"; find \"$TMP\" -type f; echo \"--- repo events ---\"; ls events/ 2>/dev/null | tail -5; echo \"TMPDIR kept at $TMP\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "TMP=/tmp/tmp.4HLfrugACC",
+        "{\"hook_event_name\":\"pre_agent\",\"session_id\":\"test-utf8\",\"cwd\":\"/tmp/tmp.4HLfrugACC\",\"prompt\":\"Événement créé à Paris — vérifie les accents éàùç\"}",
+        "exit=0",
+        "/tmp/tmp.4HLfrugACC/payload.json",
+        "--- repo events ---",
+        "1c3bcf93-6e46-e7d3-417b-10963932d4fe",
+        "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+        "a9a7a984-cffa-ca2e-b4bb-773032486553",
+        "demo-session-001",
+        "TMPDIR kept at /tmp/tmp.4HLfrugACC",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4937
+  }
+}

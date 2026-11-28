@@ -1,0 +1,51 @@
+{
+  "seq": 33,
+  "received_at": "2026-11-28T20:43:27.905882+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "X4nLMS4Is",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && git diff .vibe/hooks/log_event.py | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && git diff .vibe/hooks/log_event.py | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)",
+        "+        _lock(lock)",
+        "         try:",
+        "             seq = _next_seq(session_dir)",
+        "             record = {",
+        "@@ -162,12 +187,12 @@ def _log(payload: object) -> None:",
+        "                     pass",
+        "                 raise",
+        "         finally:",
+        "-            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)",
+        "+            _unlock(lock)",
+        " ",
+        " ",
+        " def main() -> int:",
+        "     try:",
+        "-        _log(json.load(sys.stdin))",
+        "+        _log(json.loads(sys.stdin.buffer.read().decode(\"utf-8\")))",
+        "     except Exception as exc:  # a logger must never break the hook chain",
+        "         print(f\"log_event: {exc}\", file=sys.stderr)",
+        "     return 0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 384
+  }
+}

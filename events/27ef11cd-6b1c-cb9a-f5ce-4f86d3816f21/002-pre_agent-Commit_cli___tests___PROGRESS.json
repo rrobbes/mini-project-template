@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-28T20:53:13.445840+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-9b086b7bc3d2d8f5433e80a31aae7bac",
+    "prompt": "Commit cli/__tests__/, PROGRESS.md et tous les nouveaux fichiers de events/ sauf events/demo-session-001/, avec le message test(cli): parité moteur ↔ CLI (étape 10)."
+  }
+}

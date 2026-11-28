@@ -1,0 +1,41 @@
+{
+  "seq": 18,
+  "received_at": "2026-11-28T21:01:38.872668+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "vt4wOZPNM",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && grep -n \"angle\" src/engine/step.ts src/engine/collisions.ts | head -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && grep -n \"angle\" src/engine/step.ts src/engine/collisions.ts | head -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "src/engine/step.ts:12:  // 1. Orienter la raquette vers l'angle cible (mouvement instantané).",
+        "src/engine/step.ts:13:  //    Le raccourci angulaire est conservé pour que l'angle brut reste",
+        "src/engine/step.ts:16:    let diff = cmd.paddleAngle - state.paddle.angle;",
+        "src/engine/step.ts:20:    state.paddle.angle += diff;",
+        "src/engine/collisions.ts:3:/** Convertit un angle de raquette en position du centre de l'arc sur le cercle. */",
+        "src/engine/collisions.ts:7:    x: c.x + Math.cos(paddle.angle) * paddle.distance,",
+        "src/engine/collisions.ts:8:    y: c.y + Math.sin(paddle.angle) * paddle.distance,",
+        "src/engine/collisions.ts:25:  const tx = -Math.sin(state.paddle.angle);",
+        "src/engine/collisions.ts:26:  const ty = Math.cos(state.paddle.angle);",
+        "src/engine/collisions.ts:30:  const perp = rel.x * Math.cos(state.paddle.angle) + rel.y * Math.sin(state.paddle.angle); // distance radiale",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 287
+  }
+}
