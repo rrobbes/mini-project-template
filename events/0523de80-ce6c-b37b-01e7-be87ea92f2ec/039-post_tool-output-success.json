@@ -1,0 +1,34 @@
+{
+  "seq": 39,
+  "received_at": "2026-11-28T21:24:41.426466+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:40:wIzXYS9Mz:0:tool:0",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 3000,
+      "processId": "process-619fef709326-4f133c58818f6a427b1eff91",
+      "waitMs": 10000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 49970,
+      "exitCode": null,
+      "hasMore": true,
+      "nextCursor": 49970,
+      "output": " run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.874622140634216\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move -0.6037083219941104\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 3\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 1.2767317797493027\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 1.2767317797493019\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.090245349877595\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.090245349877595\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.0902453498775957\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.0902453498775966\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 0.37399313706848947\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 3.0017936932611944\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 3.001793693261193\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.7927842491099586\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.792784249109959\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 2.7927842491099595\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 1.9355118586398172\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 1.9355118586398188\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 1.935511858639821\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 0.41488404444395466\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 0.414884044443957\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 6\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli move 1.2270711540976178\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\",
+      "outputStartCursor": 0,
+      "processId": "process-619fef709326-4f133c58818f6a427b1eff91",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 254
+  }
+}

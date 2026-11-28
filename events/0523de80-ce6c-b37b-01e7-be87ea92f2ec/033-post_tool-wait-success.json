@@ -1,0 +1,24 @@
+{
+  "seq": 33,
+  "received_at": "2026-11-28T21:15:30.942583+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "self.wait",
+    "tool_call_id": "NXLgXdq4A",
+    "tool_input": {
+      "timeout_ms": 600000,
+      "deadline_unix_ms": 1795900734333
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "reason": "input_available"
+    },
+    "tool_error": null,
+    "duration_ms": 395705
+  }
+}

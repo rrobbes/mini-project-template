@@ -1,0 +1,24 @@
+{
+  "seq": 31,
+  "received_at": "2026-11-28T21:08:52.582245+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:30:EwTgnKORr:0:tool:0",
+    "tool_input": {
+      "command": "node /tmp/deflect-play.js > /tmp/deflect-out.txt 2>&1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "processId": "process-619fef709326-4f133c58818f6a427b1eff91",
+      "status": "running"
+    },
+    "tool_error": null,
+    "duration_ms": 232
+  }
+}

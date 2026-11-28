@@ -1,0 +1,18 @@
+{
+  "seq": 27,
+  "received_at": "2026-11-28T21:08:38.554686+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "FZA87BMt8",
+    "tool_input": {
+      "timeout": 120,
+      "command": "kill -9 1447 2>/dev/null; sleep 1; ps aux | grep -i node | grep -v grep || echo \"no node processes\"; rm -f /c/Users/Admin/mini-project-template/.deflect-session.json.tmp"
+    }
+  }
+}

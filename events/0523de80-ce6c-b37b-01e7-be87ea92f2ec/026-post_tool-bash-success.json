@@ -1,0 +1,56 @@
+{
+  "seq": 26,
+  "received_at": "2026-11-28T21:08:27.454057+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "LGbSYALaB",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ps aux | grep -i node | grep -v grep; ls -la /c/Users/Admin/mini-project-template/.deflect-session.json* 2>/dev/null; echo ---; cat /c/Users/Admin/mini-project-template/.deflect-session.json 2>/dev/null | head -c 400"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ps aux | grep -i node | grep -v grep; ls -la /c/Users/Admin/mini-project-template/.deflect-session.json* 2>/dev/null; echo ---; cat /c/Users/Admin/mini-project-template/.deflect-session.json 2>/dev/null | head -c 400",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "     1447       1    1445      18604  ?         197609 22:04:29 /c/Program Files/nodejs/node",
+        "-rw-r--r-- 1 Admin 197121 1170 Nov 28 22:08 /c/Users/Admin/mini-project-template/.deflect-session.json",
+        "---",
+        "{",
+        "  \"state\": {",
+        "    \"worldSize\": 800,",
+        "    \"core\": {",
+        "      \"pos\": {",
+        "        \"x\": 400,",
+        "        \"y\": 400",
+        "      },",
+        "      \"radius\": 30",
+        "    },",
+        "    \"paddle\": {",
+        "      \"angle\": -5.19404513360374,",
+        "      \"arcLength\": 1.0471975511965976,",
+        "      \"distance\": 120",
+        "    },",
+        "    \"projectiles\": [",
+        "      {",
+        "        \"id\": 10,",
+        "        \"pos\": {",
+        "          \"x\": 485.8294199709053,",
+        "          \"y\": 564.1984214623603",
+        "        },",
+        "    "
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9532
+  }
+}
