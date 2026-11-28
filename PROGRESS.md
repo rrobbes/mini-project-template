@@ -5,25 +5,23 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 
 ## Résumé
 
-- **Version actuelle** : `v0.1` jouable (commits `3683a55`, `b8a7cd5`) **+ rework
-  visuel v0.2 « Neon Cyber / Cosmic Energy »** : direction artistique complète
-  (arène, noyau énergétique procédural, bouclier à traînée, projectiles
-  énergétiques, effets d'interception, sons, HUD, écrans), boucle de rendu
-  interpolée à pas fixe, FPS mesurés. Vérifié par navigateur automatisé
-  (`scripts/visual-check.mjs`, exit 0) ; **ressenti à valider en vrai
-  navigateur GPU par le groupe**.
-- **Étape en cours** : validation humaine du rework visuel v0.2 (navigateur
-  réel, GPU) puis commit. Les étapes 5-9 (v0.1) sont DONE.
+- **Version actuelle** : `v0.1` jouable **+ rework visuel v0.2 « Neon Cyber /
+  Cosmic Energy »** (rendu procédural complet, boucle interpolée à pas fixe)
+  **+ contrôle webcam livré** (étape 18, MediaPipe + fallback souris).
+  En cours sur la branche **`feat/health-and-difficulty`** (non fusionnée) :
+  **vies du noyau (3), invulnérabilité, difficulté progressive** — le jeu
+  ne s'arrête plus au premier impact.
+- **Étape en cours** : validation humaine de la branche
+  `feat/health-and-difficulty` (voir section v0.3 ci-dessous) avant fusion,
+  puis essais avec des joueurs pour ajuster `BALANCE`.
 - **Prochaines actions prioritaires** :
-  1. Jouer au rework visuel dans un vrai navigateur (`npm run dev`), valider
-     fluidité et rendu, puis committer.
-  2. Étapes 12/13 de v0.2 : équilibrage de la difficulté, feedback visuel
-     supplémentaire si besoin.
-  3. Étape 10 : validation v0.1 (partie humain + partie agent via CLI, même
-     simulation à seed/commandes égales).
-  4. Étapes 18-19 : contrôle webcam livré (choix souris/webcam à l'écran de
-     départ, `?control=webcam`, vignette, fallback souris) — **à valider en
-     vrai navigateur avec une webcam** (suivi de la main, latence, vignette).
+  1. Relecture du bilan de `feat/health-and-difficulty` par le groupe, puis
+     fusion (pas de push sans accord).
+  2. **Parties réelles à deux** (vrai navigateur GPU, idéalement webcam) :
+     valider le ressenti des 3 vies, de l'invulnérabilité et de la courbe de
+     difficulté ; ajuster `src/engine/balance.ts` en conséquence.
+  3. Étape 19 : lissage du suivi webcam + validation avec une vraie caméra.
+  4. Étape 15 : packaging `vite build` pour partager le jeu facilement.
 - **Blocages** : aucun technique. Point logistique : le push SSH échoue depuis
   l'environnement de travail (push possible en HTTPS, vérifié).
 
@@ -32,6 +30,8 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 | Fonctionnalité | Statut | Preuve (exécutée, pas déduite du README) |
 |---|---|---|
 | Moteur (état, spawn, collisions, rebond, score, game over) | Fonctionnel | 16 tests Vitest, `npm test` |
+| Vies du noyau (3), dégât unitaire, invulnérabilité 1,5 s, game over à 0 vie | **Fonctionnel** (branche `feat/health-and-difficulty`) | `src/engine/__tests__/health.test.ts` (7 tests) ; règles dans le moteur, identiques souris/webcam/CLI |
+| Difficulté progressive (grâce 2 s, vitesse 70→320 px/s, spawn 1,5→0,4 s sur 90 s, paramètres dans `balance.ts`) | **Fonctionnel** (branche `feat/health-and-difficulty`) | `src/engine/__tests__/difficulty.test.ts` (4 tests) ; ressenti **à valider avec des joueurs** |
 | Déterminisme (même seed → même partie ; step 120 ≡ 2×60) | Fonctionnel | `src/engine/__tests__/engine.test.ts` |
 | Difficulté croissante (vitesse ↑, intervalle ↓) | Fonctionnel | Test `difficulty` |
 | CLI agent + session persistante | Fonctionnel | Boucle `reset → move 3 → step 120` exécutée : angle 3, elapsed 2 s, état conservé entre invocations ; 7 tests |
@@ -41,7 +41,7 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 | Contrôle clavier réel | **Absent** | `keyboard.ts` = rotation automatique, pas une entrée joueur |
 | Rendu du jeu (arène, projectiles, HUD) | **Fonctionnel** (v0.2-rework : rendu procédural « Neon Cyber ») | `scripts/visual-check.mjs` exit 0 : noyau, bouclier, projectiles, HUD et écrans vérifiés par lecture du framebuffer ; assets procéduraux, voir `ASSETS.md` |
 | Écran de fin / recommencer | **Fonctionnel** | Overlay + clic/Espace → `startGame()` |
-| Meilleur score persistant | **Absent** | Aucune trace de stockage |
+| Meilleur score persistant | **Fonctionnel** (hors moteur, `localStorage`) | `BEST_KEY` dans `src/ui/game.ts`, HUD « RECORD » mis à jour au game over |
 
 Vérifié le commit `67cea3d` sur `feat/architecture-base` : moteur + tests + CLI
 committés ; la tranche Phaser/Vite est en working tree, non committée.
@@ -226,13 +226,17 @@ rendus, FPS mesurés. Reste : ressenti en vrai navigateur GPU.
 - Dépendances : étape 9.
 - Validation : meilleur score conservé après rechargement de page.
 
-**12. Équilibrage de la difficulté** — 🟠 — `TODO`
+**12. Équilibrage de la difficulté** — 🟠 — `IN PROGRESS` (implémentation faite, ressenti à valider)
 - Objectif : courbe agréable : facile au début, tendue ensuite.
 - Tâches : ajuster `difficulty()` (vitesse, fréquence) après parties réelles ;
   éventuellement zone de sûreté au démarrage.
 - Dépendances : étape 10.
-- Validation : parties testées par les deux membres ; tests unitaires
-  toujours verts (adapter les bornes si les constantes changent).
+- Avancement : **implémenté dans la section v0.3 (H3)** sur
+  `feat/health-and-difficulty` — grâce de 2 s, rampe continue sans saut
+  brutal, plafonds, paramètres regroupés dans `src/engine/balance.ts`.
+- Reste : parties réelles par le groupe et les amis pour ajuster les
+  constantes ; tests unitaires toujours verts (49/49, adapter les bornes si
+  les constantes changent).
 
 **13. Feedback visuel minimal** — 🟠 — `TODO`
 - Objectif : lire le jeu sans réfléchir (impact, rebond, danger).
@@ -310,6 +314,48 @@ rendus, FPS mesurés. Reste : ressenti en vrai navigateur GPU.
 - Dépendances : étapes 15-19 (selon périmètre webcam retenu).
 - Validation : remise conforme au cahier des charges du cours.
 
+### v0.3 — Santé du noyau et difficulté (branche `feat/health-and-difficulty`, non fusionnée)
+
+Objectif : une partie complète, compréhensible et plaisante à faire essayer à
+des amis. Règles **dans le moteur** (identiques souris/webcam/CLI, déterministes).
+
+- **H1. Vies et dégâts dans le moteur** — `DONE`. 3 vies par partie, un impact
+  = 1 vie + projectile absorbé, invulnérabilité 1,5 s après un dégât (les
+  impacts pendant la fenêtre sont absorbés sans dégât), game over à 0 vie,
+  restart réinitialise tout. Paramètres dans `src/engine/balance.ts`.
+  Preuve : `src/engine/__tests__/health.test.ts` (7 tests : vies initiales,
+  dégât unitaire, absorption sous invulnérabilité, expiration, game over,
+  restart, parité des commandes) ; `npm test` 49/49 ; `npm run build` vert.
+- **H2. Retour visuel et compréhension** — `DONE` (validé en navigateur
+  automatisé). Pastilles de vies dans le HUD (une par vie restante), flash
+  rouge + secousse + « -1 » flottant + son de dégât à l'impact, clignotement
+  du noyau pendant l'invulnérabilité, écran de départ expliquant l'objectif
+  et les 3 vies, écran de fin avec score, temps de survie et REJOUER.
+  Preuve : `scripts/health-check.mjs` (Playwright/Firefox headless, 6/6
+  étapes PASS, 0 erreur console) : démarrage → premier dégât sans game over
+  (lives 3→2, invulnérabilité active puis expirée) → game over à 0 vie →
+  écran de fin → REJOUER remet 3 vies/score 0. `scripts/visual-check.mjs`
+  toujours exit 0 (aucune régression de rendu).
+- **H3. Difficulté progressive** — `DONE` (implémentation), **ressenti à
+  valider avec des joueurs**. Délai de grâce de 2 s sans projectile, vitesse
+  70→320 px/s (rampe 4 px/s²), intervalle de spawn 1,5→0,4 s sur 90 s
+  (rampe linéaire, aucun saut brutal), le tout réglable dans
+  `BALANCE.difficulty` (`src/engine/balance.ts`). Le spawn « bootstrap »
+  (premier projectile immédiat) a été retiré car il contredisait la grâce.
+  Preuve : `src/engine/__tests__/difficulty.test.ts` (4 tests : grâce,
+  premier spawn, plafonds, pente bornée) ; parties observées en headless :
+  première partie sans défense dure ~13 s (3 vies), la courbe démarre doucement.
+- **À valider nous-mêmes avant de partager le jeu** :
+  1. Ressenti réel des 3 vies et de l'invulnérabilité (durée de 1,5 s — assez
+     courte ? pas frustrante ?) sur machine GPU.
+  2. Courbe de difficulté sur des parties complètes avec contrôle souris puis
+     webcam — ajuster `BALANCE` si les premières secondes sont trop vides ou
+     la montée trop lente/rapide.
+  3. **Confort de jeu en webcam avec une vraie caméra** : suivi de la main,
+     latence, détection perdue — non vérifiable dans l'environnement agent
+     (pas de webcam) ; seules les conversions main→angle sont testées.
+  4. Retours des amis après les essais.
+
 ### Idées hors périmètre (non décidées)
 
 Ennemis, vagues, améliorations de raquette : **idées d'extension** évoquées,
@@ -326,4 +372,5 @@ aucune décision prise, aucun développement prévu dans cette feuille de route.
 | D4 | Sons : oui/non, quels assets libres | Étape 13 |
 | D5 | Sort de `keyboard.ts` (rotation auto) : remplacer ou supprimer | Étape 5 |
 | D6 | Partage du travail à deux (qui : moteur, UI, webcam) | Dès maintenant |
-| D7 | Faut-il une zone de sûreté / grâce au démarrage | Étape 12 |
+| D7 | Faut-il une zone de sûreté / grâce au démarrage | Étape 12 — tranchée : grâce de 2 s implémentée (H3) ; durée à réajuster après essais |
+| D8 | Réglages `BALANCE` (vies, invulnérabilité, courbe) après essais réels et retours des amis | v0.3, avant fusion/partage |
