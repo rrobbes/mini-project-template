@@ -1,0 +1,24 @@
+{
+  "seq": 43,
+  "received_at": "2026-11-28T21:46:51.645987+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "aCNAVLXd2",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && node -e \"",
+        "const m = require('./node_modules/@mediapipe/tasks-vision/dist/index.js 2>/dev/null') \" 2>/dev/null; ls node_modules/@mediapipe/tasks-vision/dist/ | head; echo '---exports---'; node --input-type=module -e \"",
+        "import * as m from './node_modules/@mediapipe/tasks-vision/dist/index.mjs';",
+        "console.log(Object.keys(m).filter(k => /Hand|Fileset/i.test(k)));",
+        "\" 2>&1 | tail -2; echo '---wasm---'; ls node_modules/@mediapipe/tasks-vision/wasm 2>/dev/null | head -5"
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seq": 55,
+  "received_at": "2026-11-28T21:47:57.546897+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "solWiy9tC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"createFromOptions\\|close()\" node_modules/@mediapipe/tasks-vision/vision.d.ts | sed -n '1,12p' && grep -n \"export declare type WasmFileset\\|interface WasmFileset\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"createFromOptions\\|close()\" node_modules/@mediapipe/tasks-vision/vision.d.ts | sed -n '1,12p' && grep -n \"export declare type WasmFileset\\|interface WasmFileset\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "361:    close(): void;\r",
+        "464:    static createFromOptions(wasmFileset: WasmFileset, faceDetectorOptions: FaceDetectorOptions): Promise<FaceDetector>;\r",
+        "555:    static createFromOptions(wasmFileset: WasmFileset, faceLandmarkerOptions: FaceLandmarkerOptions): Promise<FaceLandmarker>;\r",
+        "841:    static createFromOptions(wasmFileset: WasmFileset, gestureRecognizerOptions: GestureRecognizerOptions): Promise<GestureRecognizer>;\r",
+        "985:    static createFromOptions(wasmFileset: WasmFileset, handLandmarkerOptions: HandLandmarkerOptions): Promise<HandLandmarker>;\r",
+        "1178:    static createFromOptions(wasmFileset: WasmFileset, holisticLandmarkerOptions: HolisticLandmarkerOptions): Promise<HolisticLandmarker>;\r",
+        "1415:    static createFromOptions(wasmFileset: WasmFileset, imageClassifierOptions: ImageClassifierOptions): Promise<ImageClassifier>;\r",
+        "1506:    static createFromOptions(wasmFileset: WasmFileset, imageEmbedderOptions: ImageEmbedderOptions): Promise<ImageEmbedder>;\r",
+        "1634:    static createFromOptions(wasmFileset: WasmFileset, imageSegmenterOptions: ImageSegmenterOptions): Promise<ImageSegmenter>;\r",
+        "1854:    close(): void;\r",
+        "1884:    static createFromOptions(wasmFileset: WasmFileset, options: InteractiveSegmenterOptions): Promise<InteractiveSegmenter>;\r",
+        "1943:    close(): void;\r",
+        "2941:declare interface WasmFileset {\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "seq": 48,
+  "received_at": "2026-11-28T21:46:55.753727+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "BDJNb5D0F",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -o \"export declare class HandLandmarker[A-Za-z]*\" node_modules/@mediapipe/tasks-vision/vision.d.ts | sort -u; grep -o \"export declare class FilesetResolver\" node_modules/@mediapipe/tasks-vision/vision.d.ts; grep -n \"hand_landmarker\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -3; grep -n \"interface NormalizedLandmark\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -2; grep -n \"landmarks\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -o \"export declare class HandLandmarker[A-Za-z]*\" node_modules/@mediapipe/tasks-vision/vision.d.ts | sort -u; grep -o \"export declare class FilesetResolver\" node_modules/@mediapipe/tasks-vision/vision.d.ts; grep -n \"hand_landmarker\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -3; grep -n \"interface NormalizedLandmark\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -2; grep -n \"landmarks\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "export declare class HandLandmarker",
+        "export declare class FilesetResolver",
+        "2469:export declare interface NormalizedLandmark {\r",
+        "186:/** A connection between two landmarks. */\r",
+        "283:     * Draws circles onto the provided landmarks.\r",
+        "289:     * @param landmarks The landmarks to draw.\r",
+        "290:     * @param style The style to visualize the landmarks.\r",
+        "292:    drawLandmarks(landmarks?: NormalizedLandmark[], style?: DrawingOptions): void;\r",
+        "294:     * Draws lines between landmarks (given a connection graph).\r",
+        "300:     * @param landmarks The landmarks to draw.\r",
+        "303:     * @param style The style to visualize the landmarks.\r",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 31
+  }
+}

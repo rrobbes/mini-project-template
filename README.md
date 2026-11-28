@@ -2,6 +2,23 @@
 
 Mini-projet de jeu d'arcade 2D contrôlé à la main via une webcam.
 
+## Lancer le jeu
+
+- `npm install` (une seule fois), puis `npm start` : le jeu s'ouvre dans le
+  navigateur sur http://localhost:5173. Cliquez sur « JOUER · SOURIS » ou
+  « JOUER · WEBCAM », ou appuyez sur Espace pour démarrer.
+- `npm run cli -- reset | move <angle> | step [n] | state` : jouer en ligne de
+  commande (mode agent), sans fenêtre graphique.
+- `npm test` : lancer les tests (Vitest).
+
+Contrôle webcam : ouvrez http://localhost:5173/?control=webcam pour
+présélectionner la webcam (Espace démarre alors directement à la main). La
+raquette suit le centre de votre paume par rapport au centre de l'image
+(effet miroir). Si la caméra est refusée, absente ou si le modèle MediaPipe
+ne se charge pas, le jeu retombe automatiquement sur la souris avec un
+message à l'écran, et une vignette du flux webcam s'affiche en coin d'écran
+quand le mode webcam est actif.
+
 ## Concept
 
 Un noyau se trouve au centre de l'écran. Des projectiles arrivent de plus en

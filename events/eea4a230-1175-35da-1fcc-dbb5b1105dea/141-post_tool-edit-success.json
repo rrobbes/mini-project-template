@@ -1,0 +1,30 @@
+{
+  "seq": 141,
+  "received_at": "2026-11-28T22:05:58.524268+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "8OY5XltKn",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "new_string": [
+        "| Contrôle souris | **Fonctionnel** | `src/controls/mouse.ts` + 9 tests ; modules servis par Vite (200) |",
+        "| Contrôle webcam (MediaPipe HandLandmarker) | **Fonctionnel avec fallback souris** — reste à valider avec une vraie webcam | `src/controls/webcam.ts` + 11 tests (conversion main → angle, `npm test` 38/38) ; `npm run build` (tsc) vert ; `vite build` vert (bundle MediaPipe en chunk séparé) ; smoke headless Playwright : écran de départ avec les 2 boutons, `?control=webcam` pris en compte, caméra absente → repli souris + toast « Webcam indisponible… », 0 erreur console |"
+      ],
+      "old_string": "| Contrôle souris | **Fonctionnel** | `src/controls/mouse.ts` + 9 tests ; modules servis par Vite (200) |"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "lines_changed": 2,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 75
+  }
+}

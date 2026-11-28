@@ -1,0 +1,13 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-28T21:38:35.564768+00:00",
+  "hook_event_name": "session_end",
+  "event": {
+    "hook_event_name": "session_end",
+    "session_id": "52b966d2-7803-2ce5-c95d-5cf39afe659a",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/52b966d2-7803-2ce5-c95d-5cf39afe659a",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "reason": "exit"
+  }
+}

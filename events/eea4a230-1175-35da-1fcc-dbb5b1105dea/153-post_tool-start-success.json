@@ -1,0 +1,25 @@
+{
+  "seq": 153,
+  "received_at": "2026-11-28T22:06:18.465004+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:117:CK5JADmqV:0:tool:0",
+    "tool_input": {
+      "command": "npx vite --port 5173 --strictPort",
+      "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "processId": "process-5754e4dc86f5-e6f9d1db787349ce7650b0a5",
+      "status": "running"
+    },
+    "tool_error": null,
+    "duration_ms": 676
+  }
+}

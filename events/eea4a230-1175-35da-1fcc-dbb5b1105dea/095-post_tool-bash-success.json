@@ -1,0 +1,50 @@
+{
+  "seq": 95,
+  "received_at": "2026-11-28T21:52:52.252760+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "A8fk2uMai",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && node /tmp/smoke-webcam.mjs http://localhost:5173 2>&1 | tail -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && node /tmp/smoke-webcam.mjs http://localhost:5173 2>&1 | tail -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "node:internal/modules/package_json_reader:331",
+        "  throw new ERR_MODULE_NOT_FOUND(packageName, fileURLToPath(base), null);",
+        "        ^",
+        "",
+        "Error [ERR_MODULE_NOT_FOUND]: Cannot find package 'playwright' imported from /tmp/smoke-webcam.mjs",
+        "    at Object.getPackageJSONURL (node:internal/modules/package_json_reader:331:9)",
+        "    at packageResolve (node:internal/modules/esm/resolve:784:25)",
+        "    at moduleResolve (node:internal/modules/esm/resolve:873:18)",
+        "    at defaultResolve (node:internal/modules/esm/resolve:1006:11)",
+        "    at #cachedDefaultResolve (node:internal/modules/esm/loader:705:20)",
+        "    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:725:38)",
+        "    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:763:56)",
+        "    at #resolve (node:internal/modules/esm/loader:687:17)",
+        "    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:607:35)",
+        "    at ModuleJob.syncLink (node:internal/modules/esm/module_job:276:33) {",
+        "  code: 'ERR_MODULE_NOT_FOUND'",
+        "}",
+        "",
+        "Node.js v24.22.0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 47
+  }
+}

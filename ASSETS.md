@@ -22,6 +22,18 @@ Toutes les textures du jeu sont générées au démarrage dans
 concentriques), arcs énergétiques du noyau. Rendu par empilement de disques
 concentriques (dégradés radiaux).
 
+## MediaPipe HandLandmarker (chargé à l'exécution, uniquement en mode webcam)
+
+Le contrôle webcam (`src/controls/webcam.ts`) charge à l'exécution, depuis des
+CDN épinglés sur la version installée du paquet npm — aucune requête externe
+au chargement de la page en mode souris :
+
+| Ressource | Source | Licence |
+|---|---|---|
+| Paquet npm `@mediapipe/tasks-vision` 1.2.3 (dépendance, bundlé par Vite en chunk séparé) | registre npm | Apache-2.0 |
+| Wasm MediaPipe (`tasks-vision@1.2.3/wasm`) | cdn.jsdelivr.net/npm/@mediapipe/tasks-vision | Apache-2.0 |
+| Modèle `hand_landmarker.task` (float16) | storage.googleapis.com/mediapipe-models/hand_landmarker | Apache-2.0 |
+
 ## Sons (synthétisés, aucun fichier)
 
 `src/ui/audio.ts` : sons générés en WebAudio à l'exécution (rebond, explosion,

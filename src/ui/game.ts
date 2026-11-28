@@ -15,6 +15,7 @@ import {
   PADDLE_DISTANCE,
 } from '../engine';
 import { mouseCommand } from '../controls/mouse';
+import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
 import { initAudio, playBounce, playExplosion, playUiClick } from './audio';
@@ -25,6 +26,7 @@ const R = WORLD_SIZE / 2;
 const BEST_KEY = 'deflect.best';
 
 type Phase = 'start' | 'playing' | 'gameover';
+type ControlMode = 'mouse' | 'webcam';
 
 /** Un projectile menace-t-il le noyau (s'en rapproche) ? Purement visuel. */
 function isThreat(state: GameState, id: number): boolean {
@@ -72,11 +74,23 @@ export class DeflectScene extends Phaser.Scene {
   private lastLevelText = '';
   private best = 0;
 
+  // ── Contrôles (souris / webcam) ──────────────────────────────────────────
+  private controlMode: ControlMode = 'mouse';
+  private defaultControl: ControlMode = 'mouse';
+  private webcam: WebcamController | null = null;
+  private starting = false;
+  private hudControl!: Phaser.GameObjects.Text;
+  private toast?: Phaser.GameObjects.Text;
+
   constructor() {
     super('deflect');
   }
 
   create(): void {
+    // ?control=webcam présélectionne la webcam comme contrôle par défaut.
+    if (new URLSearchParams(window.location.search).get('control') === 'webcam') {
+      this.defaultControl = 'webcam';
+    }
     buildTextures(this);
     this.loadBest();
     this.buildArena();
@@ -88,10 +102,10 @@ export class DeflectScene extends Phaser.Scene {
     this.showStartScreen();
 
     // Clic n'importe où : initialise l'audio (politique d'autoplay),
-    // espace : démarrage rapide.
+    // espace : démarrage rapide avec le contrôle par défaut.
     this.input.on('pointerdown', () => initAudio());
     this.input.keyboard?.on('keydown-SPACE', () => {
-      if (this.phase === 'start') this.startGame();
+      if (this.phase === 'start') void this.startWithControl(this.defaultControl);
     });
   }
 
@@ -177,7 +191,7 @@ export class DeflectScene extends Phaser.Scene {
     this.add.text(WORLD_SIZE - 24, 18, 'RECORD', hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
     this.hudBest = this.add.text(WORLD_SIZE - 24, 32, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);
     this.hudTime = this.add.text(R, WORLD_SIZE - 26, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);
-    this.add.text(24, WORLD_SIZE - 26, 'SOURIS', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
+    this.hudControl = this.add.text(24, WORLD_SIZE - 26, 'SOURIS', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
     this.hudLevel = this.add.text(WORLD_SIZE - 24, WORLD_SIZE - 26, 'NIVEAU 1', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);
   }
 
@@ -233,15 +247,84 @@ export class DeflectScene extends Phaser.Scene {
       })
       .setOrigin(0.5);
     const hint = this.add
-      .text(R, 404, 'Bougez la souris pour orienter le bouclier', {
+      .text(
+        R,
+        402,
+        this.defaultControl === 'webcam'
+          ? 'Webcam présélectionnée (?control=webcam) — Espace pour démarrer'
+          : 'Souris ou webcam : bougez la main devant la caméra pour orienter le bouclier',
+        {
+          fontFamily: FONTS.hud,
+          fontSize: '14px',
+          color: PALETTE.textDim,
+        },
+      )
+      .setOrigin(0.5);
+    const btnMouse = this.makeButton('JOUER · SOURIS', 460, () => void this.startWithControl('mouse'));
+    const btnWebcam = this.makeButton('JOUER · WEBCAM', 528, () => void this.startWithControl('webcam'));
+    this.startScreen = this.add.container(0, 0, [dim, title, sub, hint, btnMouse, btnWebcam]).setAlpha(0);
+    this.tweens.add({ targets: this.startScreen, alpha: 1, duration: 400 });
+  }
+
+  /**
+   * Choisit le contrôle puis démarre la partie. En webcam, si la caméra est
+   * refusée/absente ou le modèle ne charge pas, on retombe sur la souris avec
+   * un message court à l'écran.
+   */
+  private async startWithControl(mode: ControlMode): Promise<void> {
+    if (this.starting || this.phase !== 'start') return;
+    this.starting = true;
+    try {
+      if (mode === 'webcam') {
+        this.showToast('Démarrage de la webcam…', 4000, PALETTE.textDim);
+        try {
+          this.webcam = await WebcamController.create();
+          this.webcam.attachVignette();
+          this.setControlMode('webcam');
+          this.showToast('Webcam active — bougez la main', 2200, '#61FFD2');
+        } catch (err) {
+          this.webcam = null;
+          this.setControlMode('mouse');
+          const why = err instanceof Error ? err.message : 'erreur inconnue';
+          this.showToast(`Webcam indisponible (${why}) — contrôle souris`, 3500, PALETTE.danger);
+        }
+      } else {
+        this.setControlMode('mouse');
+      }
+      this.startGame();
+    } finally {
+      this.starting = false;
+    }
+  }
+
+  private setControlMode(mode: ControlMode): void {
+    this.controlMode = mode;
+    this.hudControl.setText(mode === 'webcam' ? 'WEBCAM' : 'SOURIS');
+  }
+
+  /** Message court en haut de l'arène, qui s'estompe (ex. fallback webcam → souris). */
+  private showToast(text: string, duration: number, color: string): void {
+    this.toast?.destroy();
+    this.toast = this.add
+      .text(R, 64, text, {
         fontFamily: FONTS.hud,
-        fontSize: '14px',
-        color: PALETTE.textDim,
+        fontSize: '15px',
+        fontStyle: '700',
+        color,
+        backgroundColor: 'rgba(5, 8, 17, 0.8)',
+        padding: { x: 12, y: 6 },
       })
       .setOrigin(0.5);
-    const button = this.makeButton('JOUER', 480, () => this.startGame());
-    this.startScreen = this.add.container(0, 0, [dim, title, sub, hint, button]).setAlpha(0);
-    this.tweens.add({ targets: this.startScreen, alpha: 1, duration: 400 });
+    this.tweens.add({
+      targets: this.toast,
+      alpha: 0,
+      delay: duration,
+      duration: 500,
+      onComplete: () => {
+        this.toast?.destroy();
+        this.toast = undefined;
+      },
+    });
   }
 
   private showGameOverScreen(): void {
@@ -325,7 +408,11 @@ export class DeflectScene extends Phaser.Scene {
     let remaining = steps;
     while (remaining-- > 0 && !this.state.gameOver) {
       this.snapshot();
-      const cmd: Command = mouseCommand(this.state, this.input.activePointer);
+      // Contrôle actif : webcam si disponible, sinon souris (fallback inclus).
+      const cmd: Command =
+        this.controlMode === 'webcam' && this.webcam
+          ? this.webcam.getCommand(this.state)
+          : mouseCommand(this.state, this.input.activePointer);
       step(this.state, cmd, DT);
     }
   }

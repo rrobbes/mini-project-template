@@ -1,0 +1,57 @@
+{
+  "seq": 14,
+  "received_at": "2026-11-28T21:45:11.611827+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "FY52RVxcW",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/package.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "{",
+        "  \"name\": \"deflect\",",
+        "  \"version\": \"0.1.0\",",
+        "  \"description\": \"Jeu d'arcade 2D - défendre un noyau avec une raquette contrôlée à la main\",",
+        "  \"type\": \"module\",",
+        "  \"scripts\": {",
+        "    \"build\": \"tsc\",",
+        "    \"cli\": \"tsx cli/deflect-cli.ts\",",
+        "    \"dev\": \"vite\",",
+        "    \"test\": \"vitest run\"",
+        "  },",
+        "  \"devDependencies\": {",
+        "    \"@types/node\": \"^26.6.6\",",
+        "    \"playwright\": \"^1.65.1\",",
+        "    \"pngjs\": \"^7.0.0\",",
+        "    \"tsx\": \"^4.19.0\",",
+        "    \"typescript\": \"^5.6.0\",",
+        "    \"vite\": \"^5.4.21\",",
+        "    \"vitest\": \"^2.1.0\"",
+        "  },",
+        "  \"dependencies\": {",
+        "    \"phaser\": \"^4.2.1\"",
+        "  }",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 539,
+      "lines_read": 24,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/package.json",
+      "returned_bytes": 539,
+      "total_lines": 24,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 108
+  }
+}
