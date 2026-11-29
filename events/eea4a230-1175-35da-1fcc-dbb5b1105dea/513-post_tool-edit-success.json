@@ -1,0 +1,45 @@
+{
+  "seq": 513,
+  "received_at": "2026-11-29T14:57:09.549220+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "GHgiLDLWn",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "new_string": [
+        "  const { world, core } = state;",
+        "  // Choisir un bord au hasard (0=haut, 1=droite, 2=bas, 3=gauche)",
+        "  const side = Math.floor(rng() * 4);",
+        "  let x: number, y: number;",
+        "  if (side === 0) { x = rng() * world.width; y = -PROJECTILE_RADIUS; }",
+        "  else if (side === 1) { x = world.width + PROJECTILE_RADIUS; y = rng() * world.height; }",
+        "  else if (side === 2) { x = rng() * world.width; y = world.height + PROJECTILE_RADIUS; }",
+        "  else { x = -PROJECTILE_RADIUS; y = rng() * world.height; }"
+      ],
+      "old_string": [
+        "  const { worldSize, core } = state;",
+        "  // Choisir un bord au hasard (0=haut, 1=droite, 2=bas, 3=gauche)",
+        "  const side = Math.floor(rng() * 4);",
+        "  let x: number, y: number;",
+        "  if (side === 0) { x = rng() * worldSize; y = -PROJECTILE_RADIUS; }",
+        "  else if (side === 1) { x = worldSize + PROJECTILE_RADIUS; y = rng() * worldSize; }",
+        "  else if (side === 2) { x = rng() * worldSize; y = worldSize + PROJECTILE_RADIUS; }",
+        "  else { x = -PROJECTILE_RADIUS; y = rng() * worldSize; }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "lines_changed": 8,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 139
+  }
+}

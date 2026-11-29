@@ -1,0 +1,73 @@
+{
+  "seq": 499,
+  "received_at": "2026-11-29T14:56:55.553393+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "6aHHpHEFE",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "id": "1",
+          "content": "Moteur : world {width,height} à la place de worldSize (types/state/spawner/step/webcam/cli) + tests",
+          "status": "in_progress",
+          "priority": "high"
+        },
+        {
+          "id": "2",
+          "content": "audio.ts : son activable/désactivable (localStorage deflect.sound)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "3",
+          "content": "i18n : nouvelles clés (menu, pause, son) FR/EN",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "4",
+          "content": "main.ts : plein écran RESIZE (monde = taille fenêtre)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "5",
+          "content": "textures.ts : textures d'arène/fond paramétrées par taille",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "6",
+          "content": "game.ts : rendu dynamique (W/H, layouts en fractions, espacements boutons), bouton MENU au game over, pause Échap/P, toggle son en params",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "7",
+          "content": "scripts check : viewport 800x800 + positions de clic à jour",
+          "status": "pending",
+          "priority": "medium"
+        },
+        {
+          "id": "8",
+          "content": "Validation : npm test, builds, visual/health/mode-check, smoke 1280x720 (plein écran, pause, menu, son)",
+          "status": "pending",
+          "priority": "high"
+        },
+        {
+          "id": "9",
+          "content": "Docs README/PROGRESS",
+          "status": "pending",
+          "priority": "medium"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "seq": 522,
+  "received_at": "2026-11-29T14:57:23.525798+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Oz01dS3nI",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "old_string": [
+        "  return (",
+        "    typeof s.worldSize === 'number' &&",
+        "    typeof s.score === 'number' &&"
+      ],
+      "new_string": [
+        "  return (",
+        "    typeof s.world === 'object' && s.world !== null &&",
+        "    typeof (s.world as { width?: unknown }).width === 'number' &&",
+        "    typeof (s.world as { height?: unknown }).height === 'number' &&",
+        "    typeof s.score === 'number' &&"
+      ]
+    }
+  }
+}

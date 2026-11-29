@@ -17,7 +17,7 @@ const note = (step, ok, detail) => {
 };
 
 const browser = await firefox.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
 page.on('console', (m) => m.type() === 'error' && report.consoleErrors.push(m.text()));
 page.on('pageerror', (e) => report.pageErrors.push(String(e)));
 
@@ -33,7 +33,14 @@ try {
   // 2. Lancer une partie à la souris.
   const box = await page.locator('#game canvas').boundingBox();
   const sx = box.width / 800;
-  await page.mouse.click(box.x + 400 * sx, box.y + 538 * sx); // JOUER · SOURIS
+  // Clic par libellé (robuste au layout) : JOUER · SOURIS / PLAY · MOUSE.
+  await page.evaluate(() => {
+    const s = window.__deflect.game.scene.getScene('deflect');
+    const btn = s.startScreen.list
+      .filter((o) => o.type === 'Container')
+      .find((b) => /JOUER|PLAY/i.test(b.list[1].text));
+    btn.emit('pointerdown');
+  });
   await page.waitForTimeout(600);
   const s1 = await scene();
   note(
@@ -92,7 +99,14 @@ try {
   await page.screenshot({ path: `${OUT}/health-gameover.png` });
 
   // 6. REJOUER : état complet réinitialisé.
-  await page.mouse.click(box.x + 400 * sx, box.y + 492 * sx); // REJOUER
+  // Clic par libellé : REJOUER / PLAY AGAIN.
+  await page.evaluate(() => {
+    const s = window.__deflect.game.scene.getScene('deflect');
+    const btn = s.overScreen.list
+      .filter((o) => o.type === 'Container')
+      .find((b) => /REJOUER|PLAY AGAIN/i.test(b.list[1].text));
+    btn.emit('pointerdown');
+  });
   await page.waitForTimeout(700);
   const s5 = await scene();
   note(

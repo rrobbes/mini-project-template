@@ -2,7 +2,7 @@
 // L'état de la partie est sérialisé en JSON entre les invocations de la CLI,
 // ce qui permet la boucle agent : lire l'état, décider, avancer, relire.
 import * as fs from 'node:fs';
-import { Command, GameState, createInitialState, step } from '../engine';
+import { Command, GameState, createInitialState, step, WORLD_SIZE } from '../engine';
 import { BALANCE, clampLevel } from '../engine/balance';
 
 /** Pas de simulation fixe — garantit un moteur déterministe. */
@@ -26,7 +26,9 @@ function isGameState(value: unknown): value is GameState {
   if (typeof value !== 'object' || value === null) return false;
   const s = value as Record<string, unknown>;
   return (
-    typeof s.worldSize === 'number' &&
+    typeof s.world === 'object' && s.world !== null &&
+    typeof (s.world as { width?: unknown }).width === 'number' &&
+    typeof (s.world as { height?: unknown }).height === 'number' &&
     typeof s.score === 'number' &&
     typeof s.elapsed === 'number' &&
     typeof s.gameOver === 'boolean' &&
@@ -53,6 +55,9 @@ export function loadSession(seed: number = 1): CliSession {
         if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;
         if (state.mode !== 'free') state.mode = 'circular';
         if (typeof state.level !== 'number') state.level = BALANCE.defaultLevel;
+        if (typeof state.world !== 'object' || state.world === null || typeof state.world.width !== 'number') {
+          state.world = { width: WORLD_SIZE, height: WORLD_SIZE };
+        }
         if (typeof state.shield?.pos?.x !== 'number' || typeof state.shield?.pos?.y !== 'number') {
           state.shield = { pos: { x: state.core.pos.x + state.paddle.distance, y: state.core.pos.y } };
         }

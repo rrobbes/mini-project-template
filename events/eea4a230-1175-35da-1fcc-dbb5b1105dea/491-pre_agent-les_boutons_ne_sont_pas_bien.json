@@ -1,0 +1,15 @@
+{
+  "seq": 491,
+  "received_at": "2026-11-29T14:53:01.616903+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-c15b96f56f3cc2d598015634848d2e19",
+    "prompt": "les boutons ne sont pas bien espacés de la fond d'écran, rends le jeu sur toute l'écran pas d'une forme carrée! après la fin de chaque partie, ajoutes un bouton pour accèder au menu initial, ajoutes des effets sonnores (sound effects, activable et desactivable en params) avec une option de pause pendant le jeu, fais tes modifs directement sans que je les valide moi meme!"
+  }
+}

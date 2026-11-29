@@ -1,0 +1,32 @@
+{
+  "seq": 821,
+  "received_at": "2026-11-29T15:36:59.773085+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "J0Ls0WMZ1",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && f=src/ui/game.ts && sed -i \\",
+        " -e 's/arc(this\\.R, this\\.R,/arc(this.CX, this.CY,/g' \\",
+        " -e 's/image(this\\.R, this\\.R,/image(this.CX, this.CY,/g' \\",
+        " -e 's/container(this\\.R, this\\.R)/container(this.CX, this.CY)/' \\",
+        " -e 's/opts\\.x ?? this\\.R/opts.x ?? this.CX/' \\",
+        " -e 's/\\.text(this\\.R, /.text(this.CX, /g' \\",
+        " -e 's/^        this\\.R,$/        this.CX,/' \\",
+        " -e 's/let x = this\\.R - total \\/ 2;/let x = this.CX - total \\/ 2;/' \\",
+        " -e 's/sx - this\\.R, sy - this\\.R/sx - this.CX, sy - this.CY/' \\",
+        " -e 's/sy - this\\.R, sx - this\\.R/sy - this.CY, sx - this.CX/' \\",
+        " -e 's/this\\.R + Math\\.cos(a)/this.CX + Math.cos(a)/' \\",
+        " -e 's/this\\.R + Math\\.sin(a)/this.CY + Math.sin(a)/' \\",
+        " $f && grep -n \"this\\.R\\b\" $f; echo \"---reste---\"; grep -n \"this\\.R[^a-zA-Z]\" $f | head"
+      ]
+    }
+  }
+}

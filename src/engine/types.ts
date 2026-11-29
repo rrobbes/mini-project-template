@@ -24,9 +24,14 @@ export interface Paddle {
 /** Modes de jeu : raquette circulaire ou bouclier libre en 2D. */
 export type GameMode = 'circular' | 'free';
 
+export interface WorldSize {
+  width: number;
+  height: number;
+}
+
 export interface GameState {
-  /** Taille du monde (carré). */
-  worldSize: number;
+  /** Dimensions du monde (rectangulaire) — choisies à la création de la partie. */
+  world: WorldSize;
   core: { pos: Vec2; radius: number };
   /** Mode de jeu — choisi à la création, immuable pendant la partie. */
   mode: GameMode;
@@ -64,6 +69,7 @@ export interface Command {
   shieldTarget?: Vec2;
 }
 
+/** Monde par défaut (carré 800x800) — utilisé par la CLI et les tests. */
 export const WORLD_SIZE = 800;
 export const CORE_RADIUS = 30;
 export const PADDLE_DISTANCE = 120;

@@ -1,0 +1,18 @@
+{
+  "seq": 681,
+  "received_at": "2026-11-29T15:10:31.857303+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "A8XJGAwKG",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests |FAIL\" && npm run build 2>&1 | tail -1 && echo TSC-OK"
+    }
+  }
+}

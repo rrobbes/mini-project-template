@@ -1,0 +1,47 @@
+{
+  "seq": 668,
+  "received_at": "2026-11-29T15:09:16.279754+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "hQwTASWE2",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-full.mjs ./smoke-full.tmp.mjs && timeout 160 node smoke-full.tmp.mjs 2>&1 | tail -25; rm -f smoke-full.tmp.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-full.mjs ./smoke-full.tmp.mjs && timeout 160 node smoke-full.tmp.mjs 2>&1 | tail -25; rm -f smoke-full.tmp.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "LAYOUT: {\"world\":{\"width\":1280,\"height\":720},\"W\":1280,\"H\":720,\"canvas\":{\"x\":0,\"y\":0,\"w\":1280,\"h\":720},\"gameSize\":{\"w\":1280,\"h\":720}}",
+        "BOUTONS START: [{\"label\":\"EASY\",\"x\":498,\"y\":432,\"w\":180,\"txtW\":49},{\"label\":\"NORMAL\",\"x\":640,\"y\":432,\"w\":180,\"txtW\":76},{\"label\":\"HARD\",\"x\":782,\"y\":432,\"w\":180,\"txtW\":51},{\"label\":\"PLAY · MOUSE\",\"x\":640,\"y\":484.2,\"w\":229,\"txtW\":165},{\"label\":\"PLAY · WEBCAM\",\"x\":640,\"y\":540,\"w\":253,\"txtW\":189},{\"label\":\"MODE: CIRCULAR PADDLE\",\"x\":640,\"y\":624.6,\"w\":364,\"txtW\":300},{\"label\":\"SETTINGS\",\"x\":640,\"y\":676.8,\"w\":181,\"txtW\":117}]",
+        "après PLAY: {\"phase\":\"playing\",\"world\":{\"width\":1280,\"height\":720}}",
+        "après ESC: {\"phase\":\"paused\",\"pauseVisible\":true}",
+        "après ESC (reprise): \"playing\"",
+        "après resize 1600x900: {\"phase\":\"paused\",\"zoom\":1.25,\"world\":{\"width\":1280,\"height\":720}}",
+        "BOUTONS GAME OVER: [{\"label\":\"PLAY AGAIN\",\"x\":538,\"y\":442.8,\"w\":205,\"txtW\":141},{\"label\":\"MENU\",\"x\":754.5,\"y\":442.8,\"w\":180,\"txtW\":68}]",
+        "après clic MENU: {\"phase\":\"gameover\",\"hasStart\":false,\"W\":1280,\"H\":720,\"world\":{\"width\":1280,\"height\":720}}",
+        "file:///home/amine/3A/Projet_Agentic/mini-project-template/smoke-full.tmp.mjs:86",
+        "const settingsBtn = (await buttonsOf('startScreen')).find((b) => b.label === 'SETTINGS');",
+        "                                                     ^",
+        "",
+        "TypeError: Cannot read properties of null (reading 'find')",
+        "    at file:///home/amine/3A/Projet_Agentic/mini-project-template/smoke-full.tmp.mjs:86:54",
+        "",
+        "Node.js v24.22.0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 33469
+  }
+}

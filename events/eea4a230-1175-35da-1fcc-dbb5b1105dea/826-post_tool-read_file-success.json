@@ -1,0 +1,51 @@
+{
+  "seq": 826,
+  "received_at": "2026-11-29T15:37:08.012431+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "kzGQ44nXt",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "limit": 16,
+      "offset": 798
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "          .setOrigin(0.5),",
+        "      );",
+        "    }",
+        "    const yScore = ys[yi++];",
+        "    items.push(",
+        "      this.add",
+        "        .text(",
+        "          this.R,",
+        "          yScore,",
+        "          t('over.scoreLine', { score: this.state.score, s: this.state.elapsed.toFixed(1) }),",
+        "          {",
+        "            fontFamily: FONTS.hud,",
+        "            fontSize: '19px',",
+        "            color: PALETTE.text,",
+        "          },",
+        "        )",
+        ""
+      ],
+      "file_size_bytes": 50696,
+      "lines_read": 16,
+      "next_offset": 814,
+      "offset": 798,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "returned_bytes": 380,
+      "total_lines": 1277,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 37
+  }
+}

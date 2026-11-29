@@ -1,0 +1,47 @@
+{
+  "seq": 615,
+  "received_at": "2026-11-29T15:04:38.006170+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "2jnyOHPpe",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/audio.ts",
+      "new_string": "/** À appeler sur un geste utilisateur (autoplay policy des navigateurs). */",
+      "old_string": [
+        "/** Garde-fou commun : contexte prêt et son activé. */",
+        "function canPlay(): boolean {",
+        "  return ctx !== null && isSoundEnabled();",
+        "}",
+        "",
+        "/** À appeler sur un geste utilisateur (autoplay policy des navigateurs). */"
+      ]
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": [
+      "old_string not found in /home/amine/3A/Projet_Agentic/mini-project-template/src/ui/audio.ts; the closest match (77% similar) starts at line 42:",
+      "/** Garde-fou commun : contexte prêt et son activé. */",
+      "function canPlay(): boolean {",
+      "  return ctx !== null && isSoundEnabled();",
+      "}",
+      "",
+      "/** Béep court et agréable (rebond de raquette). */"
+    ],
+    "tool_error": [
+      "old_string not found in /home/amine/3A/Projet_Agentic/mini-project-template/src/ui/audio.ts; the closest match (77% similar) starts at line 42:",
+      "/** Garde-fou commun : contexte prêt et son activé. */",
+      "function canPlay(): boolean {",
+      "  return ctx !== null && isSoundEnabled();",
+      "}",
+      "",
+      "/** Béep court et agréable (rebond de raquette). */"
+    ],
+    "duration_ms": 73
+  }
+}

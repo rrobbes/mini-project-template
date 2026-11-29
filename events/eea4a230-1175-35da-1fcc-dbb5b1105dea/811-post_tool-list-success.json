@@ -1,0 +1,57 @@
+{
+  "seq": 811,
+  "received_at": "2026-11-29T15:33:22.999554+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.list",
+    "tool_call_id": "typescript:477:bSFpTkE8K:0:tool:0",
+    "tool_input": {},
+    "tool_status": "success",
+    "tool_output": {
+      "processes": [
+        {
+          "command": "npx vite --port 5173 --strictPort",
+          "exitCode": null,
+          "outputPath": null,
+          "processId": "process-5754e4dc86f5-ad32c29badf8be645b0a7af7",
+          "status": "stopped"
+        },
+        {
+          "command": "npx vite --port 5173 --strictPort",
+          "exitCode": null,
+          "outputPath": null,
+          "processId": "process-5754e4dc86f5-e6f9d1db787349ce7650b0a5",
+          "status": "stopped"
+        },
+        {
+          "command": "npx vite --port 5173 --strictPort",
+          "exitCode": null,
+          "outputPath": null,
+          "processId": "process-5754e4dc86f5-4d8bc118e414c8285d83b5fa",
+          "status": "stopped"
+        },
+        {
+          "command": "npx vite --port 5173 --strictPort",
+          "exitCode": null,
+          "outputPath": null,
+          "processId": "process-5754e4dc86f5-612327c5ade026ace94bd614",
+          "status": "stopped"
+        },
+        {
+          "command": "npx vite --port 5173 --strictPort",
+          "exitCode": null,
+          "outputPath": null,
+          "processId": "process-5754e4dc86f5-01f137613eebd202b45f072c",
+          "status": "running"
+        }
+      ]
+    },
+    "tool_error": null,
+    "duration_ms": 87
+  }
+}

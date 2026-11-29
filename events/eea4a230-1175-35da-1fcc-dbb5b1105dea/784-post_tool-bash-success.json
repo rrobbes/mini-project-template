@@ -1,0 +1,39 @@
+{
+  "seq": 784,
+  "received_at": "2026-11-29T15:28:08.983427+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "GmJ147vN4",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc7.json 2>&1; echo \"visual exit=$?\"; grep -E '\"loaded\"|\"errors\"|\"phases\"|paddleFollowed|titleOrText' /tmp/vc7.json | head -8"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc7.json 2>&1; echo \"visual exit=$?\"; grep -E '\"loaded\"|\"errors\"|\"phases\"|paddleFollowed|titleOrText' /tmp/vc7.json | head -8",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "visual exit=1",
+        "  \"loaded\": true,",
+        "  \"errors\": 0,",
+        "  \"phases\": \"start -> playing | gameover=true\",",
+        "  \"paddleFollowedMouse\": false,",
+        "    \"titleOrText\": 589,",
+        "    \"titleOrText\": 5,",
+        "    \"titleOrText\": 323,",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 33503
+  }
+}

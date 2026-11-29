@@ -1,0 +1,22 @@
+{
+  "seq": 687,
+  "received_at": "2026-11-29T15:11:07.816031+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ymTM9HXHE",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "old_string": "| Interface plein écran + boutons à taille auto | **Fonctionnel** (branche `feat/difficulty`) | smoke headless 1280×720 : canvas centré + fond CSS sur toute la fenêtre, `bgRect` 800×800, souris en bande → angle π/0, tous les boutons `btnW ≥ txtW` ; `visual-check.mjs` exit 0 |",
+      "new_string": [
+        "| Plein écran rectangulaire (monde = taille fenêtre) + boutons taille auto/espacés | **Fonctionnel** (branche `feat/difficulty`) | smoke 1280×720 : `state.world={1280,720}`, canvas plein écran, resize → pause + zoom cover ; tous les boutons `btnW ≥ txtW` ; `visual-check.mjs` exit 0 (viewport 800×800) |",
+        "| Pause (Échap/P), bouton MENU en fin de partie, son ON/OFF en paramètres | **Fonctionnel** (branche `feat/difficulty`) | smoke headless : ESC → paused/reprise, MENU → retour écran départ, `deflect.sound` persisté et `isSoundEnabled()` à jour |"
+      ]
+    }
+  }
+}

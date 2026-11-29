@@ -1,0 +1,33 @@
+{
+  "seq": 742,
+  "received_at": "2026-11-29T15:19:44.747525+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "VlB5bWsil",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    const fontSize = parseInt(String(txt.style.fontSize ?? '20px'), 10) || 20;",
+        "    txt.setText(label);",
+        "    txt.setColor(active ? '#050811' : PALETTE.text);",
+        "    const w = Math.max(180, Math.ceil(txt.width) + 64);",
+        "    bg.setTexture(this.btnTexture(w, btn.height, active));",
+        "    btn.setSize(w, btn.height);"
+      ],
+      "new_string": [
+        "    const fontSize = parseInt(String(txt.style.fontSize ?? '20px'), 10) || 20;",
+        "    txt.setText(label);",
+        "    txt.setColor(active ? '#050811' : PALETTE.text);",
+        "    const w = this.btnWidth(label, fontSize);",
+        "    bg.setTexture(this.btnTexture(w, btn.height, active));",
+        "    btn.setSize(w, btn.height);"
+      ]
+    }
+  }
+}

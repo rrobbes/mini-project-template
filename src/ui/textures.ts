@@ -1,38 +1,45 @@
-// Assets procéduraux : toutes les textures sont générées une seule fois au
-// démarrage (pré-calculées), puis réutilisées — aucun rendu coûteux par frame.
+// Assets procéduraux : toutes les textures sont générées une fois par taille
+// de monde (mise en cache), puis réutilisées — aucun rendu coûteux par frame.
 // Rendu par couches concentriques pour simuler des dégradés radiaux.
 import Phaser from 'phaser';
 import { PADDLE_DISTANCE, WORLD_SIZE } from '../engine';
 import { PALETTE } from './palette';
 
-const R = WORLD_SIZE / 2;
-
 /** Dégradé radial par empilement de disques : alpha accumulé vers le centre. */
 function radialGradient(
   g: Phaser.GameObjects.Graphics,
-  size: number,
+  cx: number,
+  cy: number,
+  radius: number,
   color: number,
   maxAlpha: number,
   rings: number,
 ): void {
-  const c = size / 2;
   for (let i = rings; i >= 1; i--) {
     g.fillStyle(color, maxAlpha / rings);
-    g.fillCircle(c, c, (i / rings) * c);
+    g.fillCircle(cx, cy, (i / rings) * radius);
   }
 }
 
-/** Génère toutes les textures une fois pour toute (cache). */
-export function buildTextures(scene: Phaser.Scene): void {
+/**
+ * Génère les textures une fois pour une taille de monde donnée.
+ * Les textures dépendant du monde (fond, grille, anneaux) sont suffixées par
+ * la taille (`bg-glow@1280x720`) ; les halos/petites textures gardent une clé fixe.
+ */
+export function buildTextures(scene: Phaser.Scene, w: number = WORLD_SIZE, h: number = WORLD_SIZE): void {
+  const cx = w / 2;
+  const cy = h / 2;
+  const key = (name: string) => `${name}@${w}x${h}`;
+
   // Halo doux blanc (teinté au runtime) — atmosphère, glows.
   let g = scene.make.graphics({ x: 0, y: 0 }, false);
-  radialGradient(g, 256, 0xffffff, 1, 40);
+  radialGradient(g, 128, 128, 128, 0xffffff, 1, 40);
   g.generateTexture('glow', 256, 256);
   g.destroy();
 
   // Orbe énergétique (projectile) : centre dense + halo.
   g = scene.make.graphics({ x: 0, y: 0 }, false);
-  radialGradient(g, 64, 0xffffff, 0.5, 24);
+  radialGradient(g, 32, 32, 32, 0xffffff, 0.5, 24);
   g.fillStyle(0xffffff, 1);
   g.fillCircle(32, 32, 7);
   g.generateTexture('orb', 64, 64);
@@ -40,7 +47,7 @@ export function buildTextures(scene: Phaser.Scene): void {
 
   // Particule : point lumineux doux.
   g = scene.make.graphics({ x: 0, y: 0 }, false);
-  radialGradient(g, 16, 0xffffff, 1, 12);
+  radialGradient(g, 8, 8, 8, 0xffffff, 1, 12);
   g.generateTexture('particle', 16, 16);
   g.destroy();
 
@@ -56,33 +63,31 @@ export function buildTextures(scene: Phaser.Scene): void {
   for (let i = 0; i < 160; i++) {
     const s = Math.random() < 0.85 ? 1 : 2;
     g.fillStyle(0xe6f8ff, 0.12 + Math.random() * 0.5);
-    g.fillRect(Math.random() * WORLD_SIZE, Math.random() * WORLD_SIZE, s, s);
+    g.fillRect(Math.random() * w, Math.random() * h, s, s);
   }
-  g.generateTexture('starfield', WORLD_SIZE, WORLD_SIZE);
+  g.generateTexture(key('starfield'), w, h);
   g.destroy();
 
   // Dégradé radial discret du fond, centré sur le noyau.
   g = scene.make.graphics({ x: 0, y: 0 }, false);
-  radialGradient(g, WORLD_SIZE, PALETTE.atmosphereHex, 0.5, 28);
-  g.generateTexture('bg-glow', WORLD_SIZE, WORLD_SIZE);
+  radialGradient(g, cx, cy, Math.max(w, h) / 2, PALETTE.atmosphereHex, 0.5, 28);
+  g.generateTexture(key('bg-glow'), w, h);
   g.destroy();
 
   // Grille futuriste très peu opaque.
   g = scene.make.graphics({ x: 0, y: 0 }, false);
   g.lineStyle(1, 0x81a6bb, 0.06);
-  for (let p = 0; p <= WORLD_SIZE; p += WORLD_SIZE / 10) {
-    g.lineBetween(p, 0, p, WORLD_SIZE);
-    g.lineBetween(0, p, WORLD_SIZE, p);
-  }
-  g.generateTexture('grid', WORLD_SIZE, WORLD_SIZE);
+  for (let p = 0; p <= w; p += w / 10) g.lineBetween(p, 0, p, h);
+  for (let p = 0; p <= h; p += h / 10) g.lineBetween(0, p, w, p);
+  g.generateTexture(key('grid'), w, h);
   g.destroy();
 
   // Anneaux concentriques autour du noyau (repères de distance).
   g = scene.make.graphics({ x: 0, y: 0 }, false);
   for (const radius of [PADDLE_DISTANCE, 200, 280, 352]) {
     g.lineStyle(1, PALETTE.core, radius === PADDLE_DISTANCE ? 0.16 : 0.09);
-    g.strokeCircle(R, R, radius);
+    g.strokeCircle(cx, cy, radius);
   }
-  g.generateTexture('rings', WORLD_SIZE, WORLD_SIZE);
+  g.generateTexture(key('rings'), w, h);
   g.destroy();
 }

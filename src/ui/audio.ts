@@ -1,7 +1,33 @@
 // Sons synthétisés en WebAudio — aucun asset externe, aucune dépendance.
 // Indépendant de la simulation : échoue silencieusement si l'API manque.
+// Activable/désactivable (paramètre « son », persisté en localStorage).
 
 let ctx: AudioContext | null = null;
+
+const SOUND_KEY = 'deflect.sound';
+let soundEnabled = true;
+
+/** Son activé ? (persisté ; défaut : oui). */
+export function isSoundEnabled(): boolean {
+  try {
+    const v = localStorage.getItem(SOUND_KEY);
+    if (v === 'on') return true;
+    if (v === 'off') return false;
+  } catch {
+    /* stockage indisponible */
+  }
+  return soundEnabled;
+}
+
+/** Active ou coupe tous les effets sonores. */
+export function setSoundEnabled(on: boolean): void {
+  soundEnabled = on;
+  try {
+    localStorage.setItem(SOUND_KEY, on ? 'on' : 'off');
+  } catch {
+    /* stockage indisponible : réglage en mémoire pour la session */
+  }
+}
 
 /** À appeler sur un geste utilisateur (autoplay policy des navigateurs). */
 export function initAudio(): void {
@@ -15,7 +41,7 @@ export function initAudio(): void {
 
 /** Béep court et agréable (rebond de raquette). */
 export function playBounce(): void {
-  if (!ctx) return;
+  if (!ctx || !isSoundEnabled()) return;
   const t = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -31,7 +57,7 @@ export function playBounce(): void {
 
 /** Impact au noyau : perte d'une vie (bip descendant grave, court). */
 export function playHit(): void {
-  if (!ctx) return;
+  if (!ctx || !isSoundEnabled()) return;
   const t = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -47,7 +73,7 @@ export function playHit(): void {
 
 /** Explosion grave au game over (baisse de fréquence + bruit filtré). */
 export function playExplosion(): void {
-  if (!ctx) return;
+  if (!ctx || !isSoundEnabled()) return;
   const t = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();
@@ -78,7 +104,7 @@ export function playExplosion(): void {
 
 /** Petit clic d'interface (boutons). */
 export function playUiClick(): void {
-  if (!ctx) return;
+  if (!ctx || !isSoundEnabled()) return;
   const t = ctx.currentTime;
   const osc = ctx.createOscillator();
   const gain = ctx.createGain();

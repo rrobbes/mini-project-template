@@ -1,0 +1,30 @@
+{
+  "seq": 688,
+  "received_at": "2026-11-29T15:11:07.832778+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "g9myldeqR",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "old_string": [
+        "- **Vérifications globales** — `npm test` **84/84** ; `npm run build` (tsc)",
+        "  vert ; `vite build` vert ; `visual-check.mjs` exit 0, `health-check.mjs`",
+        "  6/6, `mode-check.mjs` 11/11 (positions de clic mises à jour : JOUER·SOURIS",
+        "  y=538, MODE y=694, REJOUER y=492 inchangé)."
+      ],
+      "new_string": [
+        "- **Vérifications globales** — `npm test` **87/87** ; `npm run build` (tsc)",
+        "  vert ; `vite build` vert ; `visual-check.mjs` exit 0, `health-check.mjs`",
+        "  6/6, `mode-check.mjs` 11/11 (viewports ramenés à 800×800 pour garder un",
+        "  monde carré dans les zones analysées ; positions de clic en fractions du",
+        "  monde : JOUER·SOURIS 0.6725H, MODE 0.8675H, REJOUER/MENU 0.615H)."
+      ]
+    }
+  }
+}

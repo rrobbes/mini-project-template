@@ -1,0 +1,38 @@
+{
+  "seq": 876,
+  "received_at": "2026-11-29T15:40:00.911413+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "STwhMHUvu",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc9.json 2>&1; echo \"visual exit=$?\"; grep -E '\"errors\"|\"phases\"|paddleFollowed' /tmp/vc9.json | head -4; timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc5.json 2>&1; echo \"health exit=$?\"; tail -2 /tmp/hc5.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc9.json 2>&1; echo \"visual exit=$?\"; grep -E '\"errors\"|\"phases\"|paddleFollowed' /tmp/vc9.json | head -4; timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc5.json 2>&1; echo \"health exit=$?\"; tail -2 /tmp/hc5.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "visual exit=0",
+        "  \"errors\": 0,",
+        "  \"phases\": \"start -> playing | gameover=true\",",
+        "  \"paddleFollowedMouse\": true,",
+        "health exit=0",
+        "",
+        "6/6 étapes OK, 0 erreur(s) de page",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 67590
+  }
+}

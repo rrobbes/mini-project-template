@@ -11,8 +11,8 @@ import { BALANCE } from './balance';
 function clampShieldTarget(state: GameState, target: Vec2): Vec2 {
   const { arenaMargin, minCoreDistance } = BALANCE.freeShield;
   const m = arenaMargin + BALANCE.freeShield.halfLength;
-  const x = Math.max(m, Math.min(state.worldSize - m, target.x));
-  const y = Math.max(m, Math.min(state.worldSize - m, target.y));
+  const x = Math.max(m, Math.min(state.world.width - m, target.x));
+  const y = Math.max(m, Math.min(state.world.height - m, target.y));
   const dx = x - state.core.pos.x;
   const dy = y - state.core.pos.y;
   const dist = Math.hypot(dx, dy);
@@ -67,8 +67,8 @@ function moveShield(state: GameState, target: Vec2, dt: number): void {
 
   // Bornes de l'arène (marge + demi-longueur du bouclier).
   const m = arenaMargin + halfLength;
-  pos.x = Math.max(m, Math.min(state.worldSize - m, nx));
-  pos.y = Math.max(m, Math.min(state.worldSize - m, ny));
+  pos.x = Math.max(m, Math.min(state.world.width - m, nx));
+  pos.y = Math.max(m, Math.min(state.world.height - m, ny));
 }
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
@@ -142,7 +142,7 @@ export function step(state: GameState, cmd: Command, dt: number): void {
       state.score++;
     }
     // Supprimer les projectiles sortis du monde (ex: après rebond raté)
-    if (p.pos.x < -50 || p.pos.x > state.worldSize + 50 || p.pos.y < -50 || p.pos.y > state.worldSize + 50) {
+    if (p.pos.x < -50 || p.pos.x > state.world.width + 50 || p.pos.y < -50 || p.pos.y > state.world.height + 50) {
       continue;
     }
     survivors.push(p);

@@ -52,10 +52,21 @@ navigateur est utilisée.
 
 ## Interface plein écran
 
-L'application occupe toute la fenêtre : le canvas de jeu (carré) est centré,
-le fond (dégradé + champ d'étoiles) couvre l'écran entier, et la souris
-pilote le bouclier sur toute la fenêtre, même en dehors du canvas. Les
-boutons s'ajustent automatiquement à la taille de leur texte.
+Le jeu occupe **toute la fenêtre**, sans forme carrée ni bandes : le monde du
+moteur est rectangulaire et prend la taille de la fenêtre à chaque partie
+(`Scale.RESIZE` côté Phaser, `state.world = {width, height}`). Les fonds, le
+HUD et les écrans sont positionnés en fractions du monde ; la souris pilote
+le bouclier sur toute la fenêtre. Les boutons s'ajustent automatiquement à
+la taille de leur texte et sont espacés régulièrement.
+
+## Pause, menu et son
+
+- **Pause** pendant la partie : Échap ou P (overlay avec REPRENDRE / MENU) ;
+  la simulation ne rattrape pas le temps de pause.
+- Après chaque partie, l'écran de fin propose **REJOUER** et **MENU** (retour
+  au menu initial).
+- **Effets sonores activables/désactivables** dans PARAMÈTRES (persisté dans
+  le navigateur) — les sons sont synthétisés en WebAudio, aucun fichier.
 
 ## Concept
 

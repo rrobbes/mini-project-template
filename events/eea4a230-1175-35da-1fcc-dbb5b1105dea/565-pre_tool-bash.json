@@ -1,0 +1,41 @@
+{
+  "seq": 565,
+  "received_at": "2026-11-29T15:00:18.911965+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "PFDqHk4z0",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && f=src/ui/game.ts && \\",
+        "sed -i \\",
+        " -e 's/arc(R, R,/arc(this.R, this.R,/g' \\",
+        " -e 's/generateTexture(key, WORLD_SIZE, WORLD_SIZE)/generateTexture(key, this.W, this.H)/' \\",
+        " -e 's/add\\.image(R, R, key)/add.image(this.R, this.R, key)/' \\",
+        " -e 's/add\\.image(R, R, '\"'\"'glow'\"'\"')/add.image(this.R, this.R, '\"'\"'glow'\"'\"')/' \\",
+        " -e 's/add\\.container(R, R)/add.container(this.R, this.R)/' \\",
+        " -e 's/\\.text(R, /.text(this.R, /g' \\",
+        " -e 's/\\.image(R + (i -/.image(this.R + (i -/' \\",
+        " -e 's/WORLD_SIZE - 24/this.W - 24/g' \\",
+        " -e 's/WORLD_SIZE - 26/this.H - 26/g' \\",
+        " -e 's/opts\\.x ?? R/opts.x ?? this.R/' \\",
+        " -e 's/fillRect(0, 0, WORLD_SIZE, WORLD_SIZE)/fillRect(0, 0, this.W, this.H)/g' \\",
+        " -e 's/let x = R - total \\/ 2;/let x = this.R - total \\/ 2;/' \\",
+        " -e 's/Math\\.hypot(sx - R, sy - R)/Math.hypot(sx - this.R, sy - this.R)/' \\",
+        " -e 's/Math\\.atan2(sy - R, sx - R)/Math.atan2(sy - this.R, sx - this.R)/' \\",
+        " -e 's/trailGfx\\.arc(R, R,/trailGfx.arc(this.R, this.R,/g' \\",
+        " -e 's/paddleGfx\\.arc(R, R,/paddleGfx.arc(this.R, this.R,/g' \\",
+        " -e 's/fillCircle(R + Math\\.cos(a)/fillCircle(this.R + Math.cos(a)/' \\",
+        " -e 's/x: R - 10,/x: this.R - 10,/' \\",
+        " -e 's/y: R - 6,/y: this.R - 6,/' \\",
+        " $f && grep -n \"\\bR\\b\\|WORLD_SIZE\" $f"
+      ]
+    }
+  }
+}

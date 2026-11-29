@@ -1,0 +1,18 @@
+{
+  "seq": 539,
+  "received_at": "2026-11-29T14:58:02.805855+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HWGMGvsV7",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine src/controls cli 2>&1 | grep -E \"Test Files|Tests |FAIL\" | head -5 && npm run build 2>&1 | grep -E \"error\" | head -5; echo \"build-exit=$?\""
+    }
+  }
+}
