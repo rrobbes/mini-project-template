@@ -12,6 +12,7 @@ import {
   advance,
 } from '../cli';
 import { createInitialState, step } from '../../engine';
+import { BALANCE } from '../../engine/balance';
 
 const DT = 1 / 60;
 const SESSION = path.join(os.tmpdir(), `deflect-test-session-${process.pid}.json`);
@@ -136,7 +137,7 @@ describe('session CLI en mode bouclier libre', () => {
       session.state.shield.pos.y - before.y,
     );
     expect(moved).toBeGreaterThan(0);
-    expect(moved).toBeLessThanOrEqual(7.01); // speed 420 px/s × 1/60 ≈ 7 px
+    expect(moved).toBeLessThanOrEqual(BALANCE.freeShield.speed * DT + 0.01);
   });
 
   it('une session circulaire antérieure (sans mode ni bouclier) reprend proprement', () => {

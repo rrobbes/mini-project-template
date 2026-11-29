@@ -81,6 +81,8 @@ export class WebcamController {
   private landmarker: HandLandmarker | null = null;
   private readonly video: HTMLVideoElement;
   private lastHand: HandPoint | null = null;
+  private lastVideoTime = -1;
+  private lastSampleTime = 0;
   private rafId = 0;
   private vignette: HTMLDivElement | null = null;
 
@@ -99,7 +101,7 @@ export class WebcamController {
     // Délai borné : certains environnements (headless, permission qui pend)
     // ne rejettent jamais getUserMedia — sans timeout, le fallback ne se déclencherait pas.
     const gum = navigator.mediaDevices.getUserMedia({
-      video: { width: 640, height: 480 },
+      video: { width: { ideal: 320 }, height: { ideal: 240 }, frameRate: { ideal: 30, max: 30 } },
       audio: false,
     });
     let stream: MediaStream;
@@ -218,15 +220,35 @@ export class WebcamController {
   /** Boucle d'inférence : met à jour lastHand + l'état visuel de la vignette. */
   private startLoop(): void {
     const tick = () => {
-      if (this.landmarker && this.video.readyState >= 2) {
+      // Une caméra à 30 FPS fournit souvent la même image sur deux frames de
+      // rendu. Éviter une seconde inférence libère du temps pour Phaser.
+      if (this.landmarker && this.video.readyState >= 2 && this.video.currentTime !== this.lastVideoTime) {
+        this.lastVideoTime = this.video.currentTime;
         try {
           const result = this.landmarker.detectForVideo(this.video, performance.now());
           const hand = result.landmarks?.[0];
           this.handDetected = Boolean(hand);
-          this.lastHand = hand ? palmCenter(hand) : null;
+          if (hand) {
+            const next = palmCenter(hand);
+            const now = performance.now();
+            const dt = this.lastSampleTime ? Math.min((now - this.lastSampleTime) / 1000, 0.1) : 1 / 30;
+            const movement = this.lastHand ? Math.hypot(next.x - this.lastHand.x, next.y - this.lastHand.y) : 1;
+            // Petites variations : stabiliser. Grand mouvement : suivre vite.
+            const response = movement > 0.04 ? 0.025 : 0.07;
+            const alpha = 1 - Math.exp(-dt / response);
+            this.lastHand = this.lastHand
+              ? { x: this.lastHand.x + (next.x - this.lastHand.x) * alpha,
+                  y: this.lastHand.y + (next.y - this.lastHand.y) * alpha }
+              : next;
+            this.lastSampleTime = now;
+          } else {
+            this.lastHand = null;
+            this.lastSampleTime = 0;
+          }
         } catch {
           this.handDetected = false;
           this.lastHand = null;
+          this.lastSampleTime = 0;
         }
       }
       // Bordure verte quand la main est détectée, rouge sinon.

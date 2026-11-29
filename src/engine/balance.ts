@@ -9,7 +9,7 @@ export const BALANCE = {
   /** Bouclier libre (mode 'free') — voir `moveShield` dans step.ts. */
   freeShield: {
     /** Vitesse de déplacement maximale du bouclier (px/s). */
-    speed: 420,
+    speed: 1200,
     /** Distance minimale au noyau : interdit de camper sur le noyau (px). */
     minCoreDistance: 90,
     /** Demi-longueur du segment de collision du bouclier (px). */
