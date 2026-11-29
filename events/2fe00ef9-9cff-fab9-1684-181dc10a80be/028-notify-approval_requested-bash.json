@@ -1,0 +1,16 @@
+{
+  "seq": 28,
+  "received_at": "2026-11-29T11:24:27.658079+00:00",
+  "hook_event_name": "notification",
+  "event": {
+    "hook_event_name": "notification",
+    "session_id": "2fe00ef9-9cff-fab9-1684-181dc10a80be",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\2fe00ef9-9cff-fab9-1684-181dc10a80be",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "notification_type": "approval_requested",
+    "message": "Vibe needs your approval to run file_system.bash",
+    "agent_name": "default",
+    "tool_name": "file_system.bash"
+  }
+}

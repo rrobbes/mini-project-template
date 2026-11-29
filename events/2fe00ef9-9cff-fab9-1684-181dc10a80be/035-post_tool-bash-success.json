@@ -1,0 +1,34 @@
+{
+  "seq": 35,
+  "received_at": "2026-11-29T11:25:41.449239+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "2fe00ef9-9cff-fab9-1684-181dc10a80be",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\2fe00ef9-9cff-fab9-1684-181dc10a80be",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "c0OhafjSN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && file .vibe/skills/deflect/SKILL.md && git diff --stat"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && file .vibe/skills/deflect/SKILL.md && git diff --stat",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        ".vibe/skills/deflect/SKILL.md: Unicode text, UTF-8 text, with CRLF line terminators",
+        " .vibe/skills/deflect/SKILL.md | 153 +++++++++++++++++++++++++++++++++++-------",
+        " 1 file changed, 130 insertions(+), 23 deletions(-)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1351
+  }
+}

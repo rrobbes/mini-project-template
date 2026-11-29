@@ -1,0 +1,48 @@
+{
+  "seq": 8,
+  "received_at": "2026-11-29T11:23:25.780088+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "2fe00ef9-9cff-fab9-1684-181dc10a80be",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\2fe00ef9-9cff-fab9-1684-181dc10a80be",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "Kfi71pQLF",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls /c/Users/Admin/mini-project-template/src/engine /c/Users/Admin/mini-project-template/src/controls 2>/dev/null"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "ls /c/Users/Admin/mini-project-template/src/engine /c/Users/Admin/mini-project-template/src/controls 2>/dev/null",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "/c/Users/Admin/mini-project-template/src/controls:",
+        "__tests__",
+        "cli.ts",
+        "keyboard.ts",
+        "mouse.ts",
+        "webcam.ts",
+        "",
+        "/c/Users/Admin/mini-project-template/src/engine:",
+        "__tests__",
+        "balance.ts",
+        "collisions.ts",
+        "index.ts",
+        "rng.ts",
+        "spawner.ts",
+        "state.ts",
+        "step.ts",
+        "types.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 390
+  }
+}
