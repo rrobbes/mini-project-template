@@ -55,10 +55,10 @@ describe('mode bouclier libre — déplacement', () => {
     expect(s.shield.pos.x).toBeGreaterThan(s.core.pos.x); // repoussé côté départ
   });
 
-  it('anti-camping en chemin : la position ne franchit jamais la zone interdite', () => {
+  it('anti-camping en chemin : glisse autour du noyau et atteint l\'autre côté', () => {
     const s = free();
     s.shield.pos = { x: s.core.pos.x - minCoreDistance, y: s.core.pos.y };
-    // Cible de l'autre côté : le chemin passerait par le noyau sans garde.
+    // Cible de l'autre côté : le chemin direct passerait par le noyau.
     const target = { x: s.core.pos.x + minCoreDistance, y: s.core.pos.y };
     let minSeen = Infinity;
     for (let i = 0; i < 240; i++) {
@@ -66,6 +66,9 @@ describe('mode bouclier libre — déplacement', () => {
       minSeen = Math.min(minSeen, distToCore(s));
     }
     expect(minSeen).toBeGreaterThanOrEqual(minCoreDistance - 1e-6);
+    // Glissement terminé : le bouclier est arrivé (à un pas de vitesse près).
+    expect(s.shield.pos.x).toBeCloseTo(target.x, 0);
+    expect(s.shield.pos.y).toBeCloseTo(target.y, 0);
   });
 
   it('le bouclier reste dans l\'arène (marges comprises)', () => {

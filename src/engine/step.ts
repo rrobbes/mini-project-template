@@ -31,26 +31,44 @@ function clampShieldTarget(state: GameState, target: Vec2): Vec2 {
   return { x, y };
 }
 
-/** Déplace le bouclier libre vers sa cible, à vitesse bornée (déterministe). */
+/**
+ * Bouclier libre : déplacement vers la cible à vitesse bornée. Si le pas
+ * direct franchit la zone interdite autour du noyau, le bouclier glisse le
+ * long de sa frontière, du côté qui rapproche angulairement de la cible —
+ * jamais de camping sur le noyau, jamais de blocage non plus.
+ */
 function moveShield(state: GameState, target: Vec2, dt: number): void {
+  const { speed, minCoreDistance, arenaMargin, halfLength } = BALANCE.freeShield;
   const t = clampShieldTarget(state, target);
   const pos = state.shield.pos;
+  const core = state.core.pos;
   const dx = t.x - pos.x;
   const dy = t.y - pos.y;
   const dist = Math.hypot(dx, dy);
-  const maxStep = BALANCE.freeShield.speed * dt;
-  if (dist <= maxStep || dist < 1e-9) {
-    pos.x = t.x;
-    pos.y = t.y;
-  } else {
-    pos.x += (dx / dist) * maxStep;
-    pos.y += (dy / dist) * maxStep;
+  if (dist < 1e-9) return;
+  const maxStep = speed * dt;
+  const step = Math.min(dist, maxStep);
+  let nx = pos.x + (dx / dist) * step;
+  let ny = pos.y + (dy / dist) * step;
+
+  if (Math.hypot(nx - core.x, ny - core.y) < minCoreDistance) {
+    // Glissement sur le cercle interdit, vers la cible.
+    const r = Math.max(Math.hypot(pos.x - core.x, pos.y - core.y), minCoreDistance);
+    const aPos = Math.atan2(pos.y - core.y, pos.x - core.x);
+    const aT = Math.atan2(t.y - core.y, t.x - core.x);
+    let dA = aT - aPos;
+    while (dA > Math.PI) dA -= 2 * Math.PI;
+    while (dA < -Math.PI) dA += 2 * Math.PI;
+    const dir = dA >= 0 ? 1 : -1;
+    const dAngle = (maxStep / r) * dir;
+    nx = core.x + Math.cos(aPos + dAngle) * r;
+    ny = core.y + Math.sin(aPos + dAngle) * r;
   }
-  // Anti-camping robuste : même en chemin, la position finale du pas reste
-  // hors de la zone interdite (le déplacement ne peut pas couper le noyau).
-  const clamped = clampShieldTarget(state, pos);
-  pos.x = clamped.x;
-  pos.y = clamped.y;
+
+  // Bornes de l'arène (marge + demi-longueur du bouclier).
+  const m = arenaMargin + halfLength;
+  pos.x = Math.max(m, Math.min(state.worldSize - m, nx));
+  pos.y = Math.max(m, Math.min(state.worldSize - m, ny));
 }
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
