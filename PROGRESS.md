@@ -6,21 +6,22 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 ## Résumé
 
 - **Version actuelle** : `v0.1` jouable **+ rework visuel v0.2 « Neon Cyber /
-  Cosmic Energy »** (rendu procédural complet, boucle interpolée à pas fixe)
-  **+ contrôle webcam livré** (étape 18, MediaPipe + fallback souris).
-  En cours sur la branche **`feat/health-and-difficulty`** (non fusionnée) :
-  **vies du noyau (3), invulnérabilité, difficulté progressive** — le jeu
-  ne s'arrête plus au premier impact.
-- **Étape en cours** : validation humaine de la branche
-  `feat/health-and-difficulty` (voir section v0.3 ci-dessous) avant fusion,
-  puis essais avec des joueurs pour ajuster `BALANCE`.
+  Cosmic Energy »** **+ contrôle webcam** (MediaPipe + fallback souris)
+  **+ vies du noyau (3), invulnérabilité et difficulté progressive** (v0.3,
+  fusionnée). En cours sur la branche **`feat/free-shield-mode`** (non
+  fusionnée) : **second mode jouable « Bouclier libre »** — décision D1
+  débloquée, les deux styles de contrôle existent côte à côte.
+- **Étape en cours** : validation humaine du mode bouclier libre (voir
+  section v0.4) avant fusion, puis essais comparés des deux modes.
 - **Prochaines actions prioritaires** :
-  1. Relecture du bilan de `feat/health-and-difficulty` par le groupe, puis
+  1. Relecture du bilan de `feat/free-shield-mode` par le groupe, puis
      fusion (pas de push sans accord).
-  2. **Parties réelles à deux** (vrai navigateur GPU, idéalement webcam) :
-     valider le ressenti des 3 vies, de l'invulnérabilité et de la courbe de
-     difficulté ; ajuster `src/engine/balance.ts` en conséquence.
-  3. Étape 19 : lissage du suivi webcam + validation avec une vraie caméra.
+  2. **Jouer aux deux modes à la souris puis à la webcam** : comparer le
+     ressenti circulaire vs bouclier libre, ajuster `BALANCE.freeShield`
+     (vitesse 420 px/s, zone interdite 90 px) si besoin — c'est l'objet de
+     la décision D1.
+  3. Étape 19 : lissage du suivi webcam + validation avec une vraie caméra
+     (dans les deux modes).
   4. Étape 15 : packaging `vite build` pour partager le jeu facilement.
 - **Blocages** : aucun technique. Point logistique : le push SSH échoue depuis
   l'environnement de travail (push possible en HTTPS, vérifié).
@@ -31,7 +32,8 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 |---|---|---|
 | Moteur (état, spawn, collisions, rebond, score, game over) | Fonctionnel | 16 tests Vitest, `npm test` |
 | Vies du noyau (3), dégât unitaire, invulnérabilité 1,5 s, game over à 0 vie | **Fonctionnel** (branche `feat/health-and-difficulty`) | `src/engine/__tests__/health.test.ts` (7 tests) ; règles dans le moteur, identiques souris/webcam/CLI |
-| Difficulté progressive (grâce 2 s, vitesse 70→320 px/s, spawn 1,5→0,4 s sur 90 s, paramètres dans `balance.ts`) | **Fonctionnel** (branche `feat/health-and-difficulty`) | `src/engine/__tests__/difficulty.test.ts` (4 tests) ; ressenti **à valider avec des joueurs** |
+| Difficulté progressive (grâce 2 s, vitesse 70→320 px/s, spawn 1,5→0,4 s sur 90 s, paramètres dans `balance.ts`) | **Fonctionnel** (branche `feat/health-and-difficulty`, fusionnée) | `src/engine/__tests__/difficulty.test.ts` (5 tests) ; ressenti **à valider avec des joueurs** |
+| Mode « Bouclier libre » (2D, anti-camping, vitesse bornée) | **Fonctionnel** (branche `feat/free-shield-mode`) | `src/engine/__tests__/free-shield.test.ts` (12 tests) ; partie complète vérifiée en navigateur (`scripts/mode-check.mjs` 11/11) ; ressenti **à valider en vrai** |
 | Déterminisme (même seed → même partie ; step 120 ≡ 2×60) | Fonctionnel | `src/engine/__tests__/engine.test.ts` |
 | Difficulté croissante (vitesse ↑, intervalle ↓) | Fonctionnel | Test `difficulty` |
 | CLI agent + session persistante | Fonctionnel | Boucle `reset → move 3 → step 120` exécutée : angle 3, elapsed 2 s, état conservé entre invocations ; 7 tests |
@@ -356,6 +358,67 @@ des amis. Règles **dans le moteur** (identiques souris/webcam/CLI, déterminist
      (pas de webcam) ; seules les conversions main→angle sont testées.
   4. Retours des amis après les essais.
 
+### v0.4 — Mode « Bouclier libre » (branche `feat/free-shield-mode`, non fusionnée)
+
+Objectif (décision D1) : implémenter le second style de contrôle envisagé
+sans remplacer le mode circulaire, pour pouvoir les comparer en conditions
+réelles. La main déplace un bouclier en 2D ; contrôle souris équivalent et
+commandes CLI adaptées. Règles **dans le moteur**, déterministes, identiques
+aux deux modes (vies, dégâts, difficulté, score).
+
+- **F1. Règles du moteur** — `DONE`. `GameState.mode` ('circular' | 'free'),
+  `GameState.shield.pos`, `Command.shieldTarget`. Déplacement à vitesse
+  bornée (420 px/s), zone interdite circulaire autour du noyau (90 px) :
+  une cible dans la zone est repoussée à sa frontière, et un pas direct
+  qui la franchirait déclenche un **glissement tangentiel** autour de la
+  zone, du côté qui rapproche de la cible (anti-camping sans blocage).
+  Collision par segment (demi-longueur 40 px, bouclier face au noyau),
+  renvoi radial et score identiques au mode circulaire. Paramètres dans
+  `BALANCE.freeShield` (`src/engine/balance.ts`).
+  Preuve : `src/engine/__tests__/free-shield.test.ts` (12 tests : état
+  initial, vitesse bornée, cible atteinte, anti-camping statique et en
+  chemin avec arrivée de l'autre côté, bornes d'arène, renvoi centre et
+  extrémités, non-re-renvoi, vies partagées, déterminisme, isolation des
+  modes). `npm test` **73/73**, `npm run build` vert.
+- **F2. Contrôles** — `DONE`. `freeMouseCommand` (pointeur → cible 2D),
+  `handToShieldTarget` / `webcamFreeCommand` (main → cible 2D, même miroir
+  horizontal), `WebcamController.getCommand` dispatche selon `state.mode`.
+  Session CLI : `targetPos` persistante (comme `targetAngle`), commandes
+  `shield <x> <y>`, `mode <circular|free>` et `reset [circular|free]`,
+  garde-fous par mode, reprise propre des sessions antérieures (sans
+  champ `mode`/`shield`).
+  Preuve : 10 tests nouveaux (`mouse.test.ts`, `webcam.test.ts`,
+  `cli.test.ts` dont parité moteur ↔ session CLI en mode libre) ; smoke
+  CLI exécuté (`mode free` → `shield 100 400` → `step 120` → bouclier
+  arrivé à la cible après glissement autour du noyau, 3 vies).
+- **F3. Rendu et choix du mode** — `DONE`. Bouclier libre dessiné en arc
+  autour du noyau passant par la position du bouclier (géométrie alignée
+  sur le segment de collision), interpolé entre les pas, point blanc au
+  centre contrôlé. Sélecteur de mode sur l'écran de départ (bouton
+  « MODE : RAQUETTE CIRCULAIRE ⇄ BOUCLIER LIBRE » + description), `?mode=free`
+  dans l'URL, HUD « contrôle · mode ». Le mode circulaire est inchangé.
+  Preuve : `scripts/mode-check.mjs` (Playwright/Firefox headless,
+  **11/11 étapes PASS, 0 erreur console**) :
+  - circulaire (régression) : 25 s avec interception souris automatique,
+    17 renvois, 3 vies intactes ;
+  - libre (`?mode=free`) : partie lancée, bouclier hors zone interdite en
+    continu, 30 s de jeu, 20 renvois, 2 vies (un projectile opposé a
+    dépassé l'auto-pilote — gameplay, pas un défaut), pixels du bouclier
+    vérifiés dans le framebuffer (509 cyan), game over → REJOUER relance
+    une partie libre complète (3 vies, score 0) ;
+  - sélecteur : un clic sur MODE bascule le départ en libre ;
+  - `scripts/health-check.mjs` rejoué : 6/6 (aucune régression vies).
+- **À valider nous-mêmes avant de fusionner/partager** :
+  1. **Ressenti comparé des deux modes** à la souris puis à la webcam —
+     c'est l'objet de D1 : le bouclier libre est-il plus lisible/ludique ?
+  2. Réglages `BALANCE.freeShield` : 420 px/s suffit-il ? zone interdite de
+     90 px : assez pour empêcher le camping, pas trop frustrante ?
+  3. **Webcam en mode libre avec une vraie caméra** : non vérifiable dans
+     l'environnement agent (pas de webcam) ; seules les conversions
+     main → cible 2D sont testées.
+  4. Équilibre du mode libre vs circulaire (le bouclier couvre moins
+     d'angle, il est peut-être plus difficile) — à ajuster après essais.
+
 ### Idées hors périmètre (non décidées)
 
 Ennemis, vagues, améliorations de raquette : **idées d'extension** évoquées,
@@ -366,7 +429,7 @@ aucune décision prise, aucun développement prévu dans cette feuille de route.
 
 | # | Décision | Quand |
 |---|---|---|
-| D1 | Contrôle webcam : raquette circulaire vs bouclier libre | Après le spike (étape 16) — rester ouvert jusque-là |
+| D1 | Contrôle webcam : raquette circulaire vs bouclier libre | **Débloqué** : les deux modes sont jouables (`feat/free-shield-mode`) ; le choix définitif se fera aux essais réels, aucun mode ne remplace l'autre |
 | D2 | Meilleur score : `localStorage` UI vs fichier CLI partagé | Étape 11 |
 | D3 | Assets : formes vectorielles Phaser vs sprites | Étape 6 |
 | D4 | Sons : oui/non, quels assets libres | Étape 13 |

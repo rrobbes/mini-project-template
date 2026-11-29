@@ -10,12 +10,13 @@ import {
   step,
   GameState,
   Command,
+  GameMode,
   BALANCE,
   WORLD_SIZE,
   CORE_RADIUS,
   PADDLE_DISTANCE,
 } from '../engine';
-import { mouseCommand } from '../controls/mouse';
+import { mouseCommand, freeMouseCommand } from '../controls/mouse';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
@@ -44,9 +45,12 @@ export class DeflectScene extends Phaser.Scene {
   private accumulator = 0;
   private seed = 1;
   private phase: Phase = 'start';
+  /** Mode de jeu choisi à l'écran de départ (décision D1 : les deux existent). */
+  private gameMode: GameMode = 'circular';
 
   // État interpolé pour le rendu (état juste avant le dernier pas).
   private prevAngle = 0;
+  private prevShield = { x: 0, y: 0 };
   private prevPos = new Map<number, { x: number; y: number }>();
 
   // ── Objets de rendu ──────────────────────────────────────────────────────
@@ -95,6 +99,10 @@ export class DeflectScene extends Phaser.Scene {
     if (new URLSearchParams(window.location.search).get('control') === 'webcam') {
       this.defaultControl = 'webcam';
     }
+    // ?mode=free présélectionne le mode « Bouclier libre ».
+    if (new URLSearchParams(window.location.search).get('mode') === 'free') {
+      this.gameMode = 'free';
+    }
     buildTextures(this);
     this.loadBest();
     this.buildArena();
@@ -102,7 +110,7 @@ export class DeflectScene extends Phaser.Scene {
     this.paddleGfx = this.add.graphics();
     this.trailGfx = this.add.graphics();
     this.buildHud();
-    this.state = createInitialState(this.seed++);
+    this.state = createInitialState(this.seed++, this.gameMode);
     this.showStartScreen();
 
     // Clic n'importe où : initialise l'audio (politique d'autoplay),
@@ -280,8 +288,28 @@ export class DeflectScene extends Phaser.Scene {
       .setOrigin(0.5);
     const btnMouse = this.makeButton('JOUER · SOURIS', 466, () => void this.startWithControl('mouse'));
     const btnWebcam = this.makeButton('JOUER · WEBCAM', 532, () => void this.startWithControl('webcam'));
+    // Sélecteur de mode (décision D1) : circulaire par défaut, libre au choix.
+    const modeInfo = this.add
+      .text(R, 584, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })
+      .setOrigin(0.5);
+    const modeLabel = () =>
+      this.gameMode === 'free' ? 'MODE : BOUCLIER LIBRE' : 'MODE : RAQUETTE CIRCULAIRE';
+    const btnMode = this.makeButton(modeLabel(), 640, () => {
+      this.gameMode = this.gameMode === 'free' ? 'circular' : 'free';
+      (btnMode.list[1] as Phaser.GameObjects.Text).setText(modeLabel());
+      modeInfo.setText(
+        this.gameMode === 'free'
+          ? 'Bouclier libre : déplacez le bouclier en 2D là où vous le voulez'
+          : 'Raquette circulaire : pilotez l\'angle du bouclier autour du noyau',
+      );
+    });
+    modeInfo.setText(
+      this.gameMode === 'free'
+        ? 'Bouclier libre : déplacez le bouclier en 2D là où vous le voulez'
+        : 'Raquette circulaire : pilotez l\'angle du bouclier autour du noyau',
+    );
     this.startScreen = this.add
-      .container(0, 0, [dim, title, sub, livesInfo, hint, btnMouse, btnWebcam])
+      .container(0, 0, [dim, title, sub, livesInfo, hint, btnMouse, btnWebcam, modeInfo, btnMode])
       .setAlpha(0);
     this.tweens.add({ targets: this.startScreen, alpha: 1, duration: 400 });
   }
@@ -319,7 +347,9 @@ export class DeflectScene extends Phaser.Scene {
 
   private setControlMode(mode: ControlMode): void {
     this.controlMode = mode;
-    this.hudControl.setText(mode === 'webcam' ? 'WEBCAM' : 'SOURIS');
+    this.hudControl.setText(
+      `${mode === 'webcam' ? 'WEBCAM' : 'SOURIS'} · ${this.gameMode === 'free' ? 'BOUCLIER LIBRE' : 'CIRCULAIRE'}`,
+    );
   }
 
   /** Message court en haut de l'arène, qui s'estompe (ex. fallback webcam → souris). */
@@ -398,7 +428,7 @@ export class DeflectScene extends Phaser.Scene {
     this.trailHistory = [];
     this.paddleFlash = 0;
     this.accumulator = 0;
-    this.state = createInitialState(this.seed++);
+    this.state = createInitialState(this.seed++, this.gameMode);
     this.lastLives = -1; // force le HUD à repeindre les pastilles de vies
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
@@ -431,16 +461,22 @@ export class DeflectScene extends Phaser.Scene {
     while (remaining-- > 0 && !this.state.gameOver) {
       this.snapshot();
       // Contrôle actif : webcam si disponible, sinon souris (fallback inclus).
+      // La webcam dispatche elle-même selon le mode ; la souris adapte sa
+      // commande (angle en circulaire, cible 2D en bouclier libre).
+      const pointer = this.input.activePointer;
       const cmd: Command =
         this.controlMode === 'webcam' && this.webcam
           ? this.webcam.getCommand(this.state)
-          : mouseCommand(this.state, this.input.activePointer);
+          : this.state.mode === 'free'
+            ? freeMouseCommand(this.state, pointer)
+            : mouseCommand(this.state, pointer);
       step(this.state, cmd, DT);
     }
   }
 
   private snapshot(): void {
     this.prevAngle = this.state.paddle.angle;
+    this.prevShield = { x: this.state.shield.pos.x, y: this.state.shield.pos.y };
     this.prevPos.clear();
     for (const p of this.state.projectiles) {
       this.prevPos.set(p.id, { x: p.pos.x, y: p.pos.y });
@@ -614,15 +650,25 @@ export class DeflectScene extends Phaser.Scene {
     // continu — aucune discontinuité possible autour de ±π.
     const angle = Phaser.Math.Linear(this.prevAngle, this.state.paddle.angle, alpha);
     const { arcLength } = this.state.paddle;
+    const free = this.state.mode === 'free';
+    // Bouclier libre : position interpolée, arc autour du noyau passant par le
+    // bouclier (géométrie cohérente avec le segment de collision du moteur).
+    const sx = Phaser.Math.Linear(this.prevShield.x, this.state.shield.pos.x, alpha);
+    const sy = Phaser.Math.Linear(this.prevShield.y, this.state.shield.pos.y, alpha);
+    const shieldRadius = free ? Math.hypot(sx - R, sy - R) : PADDLE_DISTANCE;
+    const shieldAngle = free ? Math.atan2(sy - R, sx - R) : angle;
+    const halfArc = free
+      ? Math.asin(Math.min(1, BALANCE.freeShield.halfLength / Math.max(shieldRadius, 1)))
+      : arcLength / 2;
     this.trailGfx.clear();
 
-    // Traînée du bouclier pendant les déplacements rapides.
+    // Traînée du bouclier pendant les déplacements rapides (mode circulaire).
     const speed = Math.abs(angle - this.lastAngle) / Math.max(dt, 1 / 240);
     this.lastAngle = angle;
     this.trailHistory.unshift(angle);
     if (this.trailHistory.length > 7) this.trailHistory.pop();
     const trailStrength = Phaser.Math.Clamp((speed - 2) / 6, 0, 1);
-    if (trailStrength > 0.02 && this.phase === 'playing') {
+    if (trailStrength > 0.02 && this.phase === 'playing' && !free) {
       this.trailHistory.slice(1).forEach((a, i) => {
         const fade = (1 - (i + 1) / 7) * trailStrength;
         this.trailGfx.lineStyle(9, PALETTE.core, 0.28 * fade);
@@ -640,7 +686,7 @@ export class DeflectScene extends Phaser.Scene {
       const shield = (width: number, color: number, alpha: number) => {
         this.paddleGfx.lineStyle(width, color, alpha);
         this.paddleGfx.beginPath();
-        this.paddleGfx.arc(R, R, PADDLE_DISTANCE, angle - arcLength / 2, angle + arcLength / 2, false);
+        this.paddleGfx.arc(R, R, shieldRadius, shieldAngle - halfArc, shieldAngle + halfArc, false);
         this.paddleGfx.strokePath();
       };
       shield(26, PALETTE.core, 0.1 + 0.18 * flash);
@@ -648,9 +694,14 @@ export class DeflectScene extends Phaser.Scene {
       shield(8, PALETTE.core, 0.95);
       shield(3, 0xffffff, 0.85 + 0.15 * flash);
       for (const dir of [-1, 1]) {
-        const a = angle + (dir * arcLength) / 2;
+        const a = shieldAngle + dir * halfArc;
         this.paddleGfx.fillStyle(PALETTE.core, 0.95);
-        this.paddleGfx.fillCircle(R + Math.cos(a) * PADDLE_DISTANCE, R + Math.sin(a) * PADDLE_DISTANCE, 4.5);
+        this.paddleGfx.fillCircle(R + Math.cos(a) * shieldRadius, R + Math.sin(a) * shieldRadius, 4.5);
+      }
+      // Centre du bouclier libre (repère visuel du point contrôlé).
+      if (free) {
+        this.paddleGfx.fillStyle(0xffffff, 0.9);
+        this.paddleGfx.fillCircle(sx, sy, 3);
       }
     }
 

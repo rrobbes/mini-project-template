@@ -22,3 +22,15 @@ export function mouseCommand(
 ): Command {
   return { paddleAngle: pointerToPaddleAngle(state, pointer) };
 }
+
+/**
+ * Mode « Bouclier libre » : le pointeur fixe la position cible 2D du bouclier.
+ * L'anti-camping et la limite de vitesse restent la responsabilité du moteur.
+ */
+export function freeMouseCommand(
+  _state: GameState,
+  pointer: { x: number; y: number },
+): Command {
+  void _state;
+  return { shieldTarget: { x: pointer.x, y: pointer.y } };
+}

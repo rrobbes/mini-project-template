@@ -1,7 +1,7 @@
 // Tests du contrôle souris : conversion pointeur → angle → commande moteur.
 import { describe, it, expect } from 'vitest';
-import { createInitialState, step } from '../../engine';
-import { pointerToPaddleAngle, mouseCommand } from '../mouse';
+import { createInitialState, step, BALANCE } from '../../engine';
+import { pointerToPaddleAngle, mouseCommand, freeMouseCommand } from '../mouse';
 
 const DT = 1 / 60;
 
@@ -78,5 +78,31 @@ describe('mouseCommand → moteur', () => {
     cmd = mouseCommand(s, { x: s.core.pos.x + 120, y: s.core.pos.y });
     for (let i = 0; i < 60 && !s.gameOver; i++) step(s, cmd, DT);
     expect(s.paddle.angle).toBeCloseTo(0, 10);
+  });
+});
+
+describe('mode bouclier libre — freeMouseCommand', () => {
+  it('le pointeur fixe la position cible 2D du bouclier', () => {
+    const s = createInitialState(1, 'free');
+    expect(freeMouseCommand(s, { x: 123, y: 456 })).toEqual({
+      shieldTarget: { x: 123, y: 456 },
+    });
+  });
+
+  it('le moteur applique la cible à vitesse bornée', () => {
+    const s = createInitialState(1, 'free');
+    const target = { x: 60, y: 60 };
+    step(s, freeMouseCommand(s, target), DT);
+    const moved = Math.hypot(s.shield.pos.x - (s.core.pos.x + 120), s.shield.pos.y - s.core.pos.y);
+    expect(moved).toBeGreaterThan(0);
+    expect(moved).toBeCloseTo(BALANCE.freeShield.speed * DT, 6); // borné, pas téléporté
+  });
+
+  it('une cible sur le noyau est repoussée par le moteur (anti-camping)', () => {
+    const s = createInitialState(1, 'free');
+    const onCore = { x: s.core.pos.x, y: s.core.pos.y };
+    for (let i = 0; i < 120; i++) step(s, freeMouseCommand(s, onCore), DT);
+    const d = Math.hypot(s.shield.pos.x - s.core.pos.x, s.shield.pos.y - s.core.pos.y);
+    expect(d).toBeCloseTo(BALANCE.freeShield.minCoreDistance, 5);
   });
 });

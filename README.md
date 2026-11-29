@@ -7,35 +7,51 @@ Mini-projet de jeu d'arcade 2D contrôlé à la main via une webcam.
 - `npm install` (une seule fois), puis `npm start` : le jeu s'ouvre dans le
   navigateur sur http://localhost:5173. Cliquez sur « JOUER · SOURIS » ou
   « JOUER · WEBCAM », ou appuyez sur Espace pour démarrer.
-- `npm run cli -- reset | move <angle> | step [n] | state` : jouer en ligne de
-  commande (mode agent), sans fenêtre graphique.
+- `npm run cli -- reset | move <angle> | shield <x> <y> | mode <circular|free>
+  | step [n] | state` : jouer en ligne de commande (mode agent), sans fenêtre
+  graphique.
 - `npm test` : lancer les tests (Vitest).
+
+## Deux modes de jeu
+
+- **Raquette circulaire** (défaut) : le bouclier glisse sur un arc autour du
+  noyau ; vous pilotez son angle (souris, webcam ou `move <angle>` en CLI).
+- **Bouclier libre** : le bouclier se déplace en 2D dans l'arène ; vous
+  pilotez sa position (pointeur, main ou `shield <x> <y>` en CLI). Il ne
+  peut pas s'approcher à moins de 90 px du noyau (anti-camping) et se déplace
+  à vitesse bornée (420 px/s).
+
+Le mode se choisit sur l'écran de départ (bouton « MODE : … »), via
+`?mode=free` dans l'URL, ou via `npm run cli -- mode free`. Les règles
+(vies, dégâts, difficulté, score) sont identiques dans les deux modes et
+vivent dans le moteur : même seed et mêmes commandes → même partie.
 
 Contrôle webcam : ouvrez http://localhost:5173/?control=webcam pour
 présélectionner la webcam (Espace démarre alors directement à la main). La
-raquette suit le centre de votre paume par rapport au centre de l'image
-(effet miroir). Si la caméra est refusée, absente ou si le modèle MediaPipe
-ne se charge pas, le jeu retombe automatiquement sur la souris avec un
-message à l'écran, et une vignette du flux webcam s'affiche en coin d'écran
-quand le mode webcam est actif.
+raquette suit le centre de votre paume — l'angle autour du noyau en mode
+circulaire, la position 2D en mode libre (effet miroir dans les deux cas).
+Si la caméra est refusée, absente ou si le modèle MediaPipe ne se charge
+pas, le jeu retombe automatiquement sur la souris avec un message à
+l'écran, et une vignette du flux webcam s'affiche en coin d'écran quand le
+mode webcam est actif.
 
 ## Concept
 
 Un noyau se trouve au centre de l'écran. Des projectiles arrivent de plus en
-plus vite depuis les bords vers ce noyau. Le joueur contrôle une raquette
-virtuelle (un arc autour du noyau) en déplaçant sa main devant la webcam, et
-doit renvoyer les projectiles avant qu'ils touchent le noyau.
+plus vite depuis les bords vers ce noyau. Le joueur contrôle un bouclier
+(arc autour du noyau ou bouclier libre en 2D) et doit renvoyer les
+projectiles avant qu'ils touchent le noyau.
 
-Objectif : survivre le plus longtemps possible et marquer le meilleur score.
+- Le noyau a **3 vies** ; chaque projectile qui l'atteint en retire une,
+  puis une courte invulnérabilité (1,5 s) évite de perdre toutes ses vies
+  d'un coup. Game over à 0 vie.
+- Projectile renvoyé = **1 point**.
+- **Difficulté progressive** : 2 s de grâce au départ, puis vitesse et
+  fréquence des projectiles augmentent régulièrement (réglable dans
+  `src/engine/balance.ts`).
 
-## Fonctionnalités prévues
-
-- Projectile renvoyé = 1 point ; noyau touché = fin de partie.
-- Difficulté croissante : vitesse et fréquence des projectiles augmentent
-  avec le temps.
-- Position de la raquette contrôlée par la position de la main devant la
-  webcam.
-- Score et meilleure distance affichés en fin de partie.
+Objectif : survivre le plus longtemps possible et marquer le meilleur score
+(meilleur score conservé entre les parties via le navigateur).
 
 ## Technologies envisagées
 
@@ -57,10 +73,12 @@ On veut séparer le moteur du jeu de son interface :
   pas à pas, collisions. Le moteur est déterministe : la même suite de
   commandes donne toujours la même partie.
 - **Affichage (`ui`)** : rendu Phaser, lit l'état du moteur et l'affiche.
-- **Contrôles** : deux modules interchangeables qui envoient des commandes
-  au moteur :
-  - **webcam** : MediaPipe traduit la position de la main en position de
-    raquette (pour un humain) ;
+- **Contrôles** : des modules interchangeables qui envoient des commandes
+  au moteur (`Command` = angle cible en mode circulaire, position cible en
+  mode bouclier libre) :
+  - **souris** : le pointeur pilote le bouclier (angle ou position 2D) ;
+  - **webcam** : MediaPipe traduit la position de la main en commande
+    (pour un humain) ;
   - **CLI** : un agent (ou un humain) interagit avec le même moteur en
   ligne de commande.
 
@@ -81,7 +99,9 @@ Le professeur demande que l'application soit utilisable par un agent. Le
 moteur étant indépendant du rendu, on prévoit une CLI minimale qui permet de :
 
 - récupérer l'état du jeu (positions, score, projectiles en vol) ;
-- déplacer la raquette (position absolue sur l'arc) ;
+- déplacer la raquette (`move <angle>`, mode circulaire) ou le bouclier
+  (`shield <x> <y>`, mode libre) ;
+- changer de mode (`mode <circular|free>`, nouvelle partie) ;
 - avancer la simulation d'un nombre de pas donné.
 
 L'agent joue donc en boucle : lire l'état, décider d'un déplacement, avancer.

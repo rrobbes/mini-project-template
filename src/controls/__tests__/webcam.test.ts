@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { createInitialState, step } from '../../engine';
 import type { NormalizedLandmark } from '@mediapipe/tasks-vision';
-import { handToPaddleAngle, palmCenter, webcamCommand } from '../webcam';
+import { handToPaddleAngle, palmCenter, webcamCommand, handToShieldTarget, webcamFreeCommand } from '../webcam';
 
 const DT = 1 / 60;
 
@@ -95,5 +95,33 @@ describe('webcamCommand → moteur', () => {
     cmd = webcamCommand(s, { x: 0.1, y: 0.5 }); // droite du joueur → 0
     for (let i = 0; i < 60 && !s.gameOver; i++) step(s, cmd, DT);
     expect(s.paddle.angle).toBeCloseTo(0, 10);
+  });
+});
+
+describe('mode bouclier libre — webcamFreeCommand', () => {
+  it('la main pilote une position 2D (miroir horizontal comme le mode angle)', () => {
+    const s = createInitialState(1, 'free');
+    const a = handToShieldTarget(s, { x: 0.9, y: 0.5 });
+    expect(a.x).toBeCloseTo(80, 6);
+    expect(a.y).toBeCloseTo(400, 6);
+    const b = handToShieldTarget(s, { x: 0.5, y: 0.25 });
+    expect(b.x).toBeCloseTo(400, 6);
+    expect(b.y).toBeCloseTo(200, 6);
+  });
+
+  it('un pas de simulation déplace le bouclier vers la main, à vitesse bornée', () => {
+    const s = createInitialState(1, 'free');
+    const before = { ...s.shield.pos };
+    step(s, webcamFreeCommand(s, { x: 0.9, y: 0.5 }), DT); // cible (80, 400)
+    const moved = Math.hypot(s.shield.pos.x - before.x, s.shield.pos.y - before.y);
+    expect(moved).toBeGreaterThan(0);
+    expect(s.shield.pos.x).toBeLessThan(before.x); // se dirige vers la cible
+  });
+
+  it('la commande angle est ignorée par le moteur en mode libre', () => {
+    const s = createInitialState(1, 'free');
+    const before = { ...s.shield.pos };
+    step(s, webcamCommand(s, { x: 0.9, y: 0.5 }), DT);
+    expect(s.shield.pos).toEqual(before); // shieldTarget absent → immobile
   });
 });
