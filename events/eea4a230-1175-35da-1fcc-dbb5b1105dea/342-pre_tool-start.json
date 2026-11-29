@@ -1,0 +1,18 @@
+{
+  "seq": 342,
+  "received_at": "2026-11-29T14:35:44.424264+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "process.start",
+    "tool_call_id": "typescript:222:i1Fo3Ctmq:0:tool:0",
+    "tool_input": {
+      "command": "npx vite --port 5173 --strictPort",
+      "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template"
+    }
+  }
+}

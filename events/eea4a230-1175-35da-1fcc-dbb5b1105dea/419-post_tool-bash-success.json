@@ -1,0 +1,59 @@
+{
+  "seq": 419,
+  "received_at": "2026-11-29T14:39:50.920639+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "VGRjfBlID",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d=json.load(open('/tmp/vc2.json'))",
+        "for k in ['loaded','errors','phases','paddleFollowedMouse','score','fps','start','playing','gameover']:",
+        "    print(k,'=',d[k])",
+        "ok = d['loaded'] and d['errors']==0 and 'playing' in d['phases'] and 'gameover=true' in d['phases'] and d['paddleFollowedMouse'] and float(d['fps'].split()[1])>45 and d['start']['titleOrText']>200 and d['playing']['coreCenter']>20 and d['playing']['shieldRing']>5 and d['playing']['cyanTotal']>50 and d['gameover']['titleOrText']>200",
+        "print('OK calc:', ok)",
+        "\""
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "python3 -c \"",
+        "import json",
+        "d=json.load(open('/tmp/vc2.json'))",
+        "for k in ['loaded','errors','phases','paddleFollowedMouse','score','fps','start','playing','gameover']:",
+        "    print(k,'=',d[k])",
+        "ok = d['loaded'] and d['errors']==0 and 'playing' in d['phases'] and 'gameover=true' in d['phases'] and d['paddleFollowedMouse'] and float(d['fps'].split()[1])>45 and d['start']['titleOrText']>200 and d['playing']['coreCenter']>20 and d['playing']['shieldRing']>5 and d['playing']['cyanTotal']>50 and d['gameover']['titleOrText']>200",
+        "print('OK calc:', ok)",
+        "\""
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "loaded = True",
+        "errors = 0",
+        "phases = start -> playing | gameover=true",
+        "paddleFollowedMouse = True",
+        "score = 0",
+        "fps = avg 48.2 / min 37.8",
+        "start = {'titleOrText': 166, 'coreCenter': 10, 'shieldRing': 41, 'projectiles': 80, 'hudScore': 7, 'cyanTotal': 1042}",
+        "playing = {'titleOrText': 1, 'coreCenter': 33, 'shieldRing': 31, 'projectiles': 5, 'hudScore': 16, 'cyanTotal': 160}",
+        "gameover = {'titleOrText': 264, 'coreCenter': 8, 'shieldRing': 5, 'projectiles': 389, 'hudScore': 5, 'cyanTotal': 116}",
+        "OK calc: False",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 51
+  }
+}

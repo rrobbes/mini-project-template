@@ -1,0 +1,49 @@
+{
+  "seq": 387,
+  "received_at": "2026-11-29T14:38:03.294244+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "N3jBqWmAx",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    // Clic n'importe où : initialise l'audio (politique d'autoplay),",
+        "    // espace : démarrage rapide avec le contrôle par défaut.",
+        "    this.input.on('pointerdown', () => initAudio());",
+        "    this.input.keyboard?.on('keydown-SPACE', () => {",
+        "      if (this.phase === 'start') void this.startWithControl(this.defaultControl);",
+        "    });",
+        "  }"
+      ],
+      "new_string": [
+        "    // Clic n'importe où : initialise l'audio (politique d'autoplay),",
+        "    // espace : démarrage rapide avec le contrôle par défaut.",
+        "    this.input.on('pointerdown', () => initAudio());",
+        "    this.input.keyboard?.on('keydown-SPACE', () => {",
+        "      if (this.phase === 'start') void this.startWithControl(this.defaultControl);",
+        "    });",
+        "    // Souris suivie sur toute la fenêtre (le canvas FIT est un carré centré :",
+        "    // les bandes autour restent jouables grâce à cette conversion manuelle).",
+        "    window.addEventListener('pointermove', (e) => {",
+        "      this.pointerWorld = this.toGameCoords(e.clientX, e.clientY);",
+        "    });",
+        "  }",
+        "",
+        "  /** Convertit une position client (fenêtre) en coordonnées jeu du monde 800x800. */",
+        "  private toGameCoords(clientX: number, clientY: number): { x: number; y: number } {",
+        "    const rect = this.game.canvas.getBoundingClientRect();",
+        "    return {",
+        "      x: (clientX - rect.left) * (this.scale.gameSize.width / rect.width),",
+        "      y: (clientY - rect.top) * (this.scale.gameSize.height / rect.height),",
+        "    };",
+        "  }"
+      ]
+    }
+  }
+}

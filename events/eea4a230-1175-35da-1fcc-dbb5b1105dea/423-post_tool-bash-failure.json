@@ -1,0 +1,47 @@
+{
+  "seq": 423,
+  "received_at": "2026-11-29T14:40:08.716171+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "WAbPnceZA",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && python3 - <<'EOF'",
+        "import re",
+        "p = 'src/ui/game.ts'",
+        "s = open(p).read()",
+        "subs = [",
+        "  (\".text(R, 264, 'D E F L E C T'\", \".text(R, 300, 'D E F L E C T'\"),",
+        "  (\".text(R, 326, t('start.sub')\", \".text(R, 368, t('start.sub')\"),",
+        "  (\".text(R, 352, t('start.lives')\", \".text(R, 394, t('start.lives')\"),",
+        "  (\"        R,\\n        378,\", \"        R,\\n        420,\"),",
+        "  (\".text(R, 410, t('start.levelLabel')\", \".text(R, 448, t('start.levelLabel')\"),",
+        "  (\"      444,\\n      (n) => this.selectLevel(n),\", \"      480,\\n      (n) => this.selectLevel(n),\"),",
+        "  (\"this.makeButton(t('start.playMouse'), 504,\", \"this.makeButton(t('start.playMouse'), 538,\"),",
+        "  (\"this.makeButton(t('start.playWebcam'), 566,\", \"this.makeButton(t('start.playWebcam'), 600,\"),",
+        "  (\".text(R, 610, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })\", \".text(R, 648, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })\"),",
+        "  (\"const btnMode = this.makeButton(modeLabel(), 660,\", \"const btnMode = this.makeButton(modeLabel(), 694,\"),",
+        "  (\"this.makeButton(t('start.settings'), 722,\", \"this.makeButton(t('start.settings'), 752,\"),",
+        "]",
+        "for old, new in subs:",
+        "    assert s.count(old) == 1, f\"not found or ambiguous: {old!r} (count={s.count(old)})\"",
+        "    s = s.replace(old, new)",
+        "open(p, 'w').write(s)",
+        "print(\"OK\", len(subs), \"substitutions\")",
+        "EOF"
+      ]
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "Command denied: 'python3' is not allowed as a standalone command. Do not attempt to run this command.",
+    "tool_error": "Command denied: 'python3' is not allowed as a standalone command. Do not attempt to run this command.",
+    "duration_ms": 28
+  }
+}

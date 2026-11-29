@@ -1,0 +1,49 @@
+{
+  "seq": 220,
+  "received_at": "2026-11-28T22:48:06.701229+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "aBATeIK4W",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/state.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "import { GameState, WORLD_SIZE, CORE_RADIUS, PADDLE_DISTANCE, PADDLE_ARC } from './types';",
+        "",
+        "/** Crée l'état initial d'une partie. */",
+        "export function createInitialState(seed: number = 1): GameState {",
+        "  return {",
+        "    worldSize: WORLD_SIZE,",
+        "    core: { pos: { x: WORLD_SIZE / 2, y: WORLD_SIZE / 2 }, radius: CORE_RADIUS },",
+        "    paddle: { angle: 0, arcLength: PADDLE_ARC, distance: PADDLE_DISTANCE },",
+        "    projectiles: [],",
+        "    score: 0,",
+        "    elapsed: 0,",
+        "    gameOver: false,",
+        "    nextId: 1,",
+        "    seed,",
+        "  };",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 501,
+      "lines_read": 16,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/state.ts",
+      "returned_bytes": 501,
+      "total_lines": 16,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 88
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "seq": 279,
+  "received_at": "2026-11-29T14:31:24.751280+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "QLv33U7eH",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "new_string": [
+        "import { GameState, Projectile, WORLD_SIZE, PROJECTILE_RADIUS } from './types';",
+        "import { makeRng } from './rng';",
+        "import { BALANCE, clampLevel, DEFAULT_LEVEL } from './balance';",
+        "",
+        "/**",
+        " * Difficulté progressive, pilotée par BALANCE.difficulty, modulée par le",
+        " * niveau choisi au départ (BALANCE.levels) :",
+        " * - vitesse : (baseSpeed + speedRamp × temps) × speedMult, plafonnée à maxSpeed ;",
+        " * - spawn : l'intervalle passe linéairement de baseSpawnInterval × spawnMult",
+        " *   à minSpawnInterval × spawnMult sur spawnRampTime secondes.",
+        " */",
+        "export function difficulty(elapsed: number, level: number = DEFAULT_LEVEL): { speed: number; spawnInterval: number } {",
+        "  const d = BALANCE.difficulty;",
+        "  const lv = BALANCE.levels[clampLevel(level) - 1];",
+        "  const speed = Math.min(d.maxSpeed, (d.baseSpeed + elapsed * d.speedRamp) * lv.speedMult);",
+        "  const ramp = Math.min(1, elapsed / d.spawnRampTime);",
+        "  const base = d.baseSpawnInterval * lv.spawnMult;",
+        "  const floor = d.minSpawnInterval * lv.spawnMult;",
+        "  const spawnInterval = base - (base - floor) * ramp;",
+        "  return { speed, spawnInterval };",
+        "}",
+        "",
+        "/** Délai de grâce avant le premier projectile, modulé par le niveau. */",
+        "export function gracePeriod(level: number = DEFAULT_LEVEL): number {",
+        "  return BALANCE.difficulty.gracePeriod + BALANCE.levels[clampLevel(level) - 1].graceBonus;",
+        "}"
+      ],
+      "old_string": [
+        "import { GameState, Projectile, WORLD_SIZE, PROJECTILE_RADIUS } from './types';",
+        "import { makeRng } from './rng';",
+        "import { BALANCE } from './balance';",
+        "",
+        "/**",
+        " * Difficulté progressive, pilotée par BALANCE.difficulty :",
+        " * - vitesse : baseSpeed + speedRamp × temps, plafonnée à maxSpeed ;",
+        " * - spawn : l'intervalle passe linéairement de baseSpawnInterval à",
+        " *   minSpawnInterval sur spawnRampTime secondes — pas de saut brutal.",
+        " */",
+        "export function difficulty(elapsed: number): { speed: number; spawnInterval: number } {",
+        "  const d = BALANCE.difficulty;",
+        "  const speed = Math.min(d.maxSpeed, d.baseSpeed + elapsed * d.speedRamp);",
+        "  const ramp = Math.min(1, elapsed / d.spawnRampTime);",
+        "  const spawnInterval = d.baseSpawnInterval - (d.baseSpawnInterval - d.minSpawnInterval) * ramp;",
+        "  return { speed, spawnInterval };",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "lines_changed": 26,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 133
+  }
+}

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { createInitialState, step, BALANCE } from '../index';
-import { difficulty } from '../spawner';
+import { difficulty, gracePeriod } from '../spawner';
 
 const DT = 1 / 60;
 
@@ -65,5 +65,52 @@ describe('courbe de difficulté', () => {
       expect(gap).toBeGreaterThanOrEqual(expected - DT - 1e-9);
       expect(gap).toBeLessThanOrEqual(expected + DT + 1e-9);
     }
+  });
+});
+
+describe('niveaux de difficulté (choix au départ)', () => {
+  it('le niveau par défaut est le niveau normal', () => {
+    expect(BALANCE.defaultLevel).toBe(2);
+    expect(createInitialState(1).level).toBe(BALANCE.defaultLevel);
+  });
+
+  it('le niveau demandé est borné dans [1, nombre de niveaux]', () => {
+    expect(createInitialState(1, 'circular', 99).level).toBe(BALANCE.levels.length);
+    expect(createInitialState(1, 'circular', -4).level).toBe(1);
+    expect(createInitialState(1, 'circular', 2).level).toBe(2);
+  });
+
+  it('plus le niveau est haut, plus les projectiles sont rapides et fréquents', () => {
+    const easy = difficulty(10, 1);
+    const normal = difficulty(10, 2);
+    const hard = difficulty(10, 3);
+    expect(easy.speed).toBeLessThan(normal.speed);
+    expect(normal.speed).toBeLessThan(hard.speed);
+    expect(easy.spawnInterval).toBeGreaterThan(normal.spawnInterval);
+    expect(normal.spawnInterval).toBeGreaterThan(hard.spawnInterval);
+  });
+
+  it('le niveau normal (défaut) correspond exactement à la courbe de base', () => {
+    expect(difficulty(25, 2)).toEqual(difficulty(25));
+    expect(difficulty(0, BALANCE.defaultLevel).speed).toBe(BALANCE.difficulty.baseSpeed);
+  });
+
+  it('la grâce est plus longue en facile, plus courte en difficile', () => {
+    expect(gracePeriod(1)).toBeGreaterThan(gracePeriod(2));
+    expect(gracePeriod(2)).toBeGreaterThan(gracePeriod(3));
+  });
+
+  it('en simulation, le premier projectile arrive plus tôt en niveau 3 qu\'en niveau 1', () => {
+    // À t = grâce du niveau normal : le niveau 1 n'a encore rien (grâce plus
+    // longue), le niveau 3 a déjà spawn (grâce plus courte).
+    const t = gracePeriod(2);
+    const easy = createInitialState(1, 'circular', 1);
+    const hard = createInitialState(1, 'circular', 3);
+    const n = Math.ceil(t / DT) + 2;
+    for (let i = 0; i < n && !easy.gameOver; i++) step(easy, {}, DT);
+    for (let i = 0; i < n && !hard.gameOver; i++) step(hard, {}, DT);
+    expect(easy.elapsed).toBeGreaterThanOrEqual(t);
+    expect(easy.projectiles).toHaveLength(0);
+    expect(hard.projectiles.length).toBeGreaterThan(0);
   });
 });

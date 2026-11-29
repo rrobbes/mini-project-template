@@ -113,7 +113,7 @@ try {
   await page.goto(URL);
   await page.waitForFunction(() => window.__deflect?.game?.isRunning, { timeout: 20000 });
   let b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800)); // JOUER · SOURIS
+  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 538 / 800)); // JOUER · SOURIS
   await page.waitForTimeout(500);
   let s = await read();
   note('circulaire : partie lancée', s.phase === 'playing' && s.mode === 'circular', `mode=${s.mode}`);
@@ -131,7 +131,7 @@ try {
   s = await sceneOf();
   note('?mode=free : écran de départ affiché', s?.phase === 'start', `phase=${s?.phase}`);
   b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800));
+  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 538 / 800));
   await page.waitForTimeout(500);
   s = await read();
   note('libre : partie lancée en mode free', s.phase === 'playing' && s.mode === 'free', `mode=${s.mode}`);
@@ -181,9 +181,9 @@ try {
   await page.goto(URL);
   await page.waitForFunction(() => window.__deflect?.game?.isRunning, { timeout: 20000 });
   b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 640 / 800)); // bouton MODE
+  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 694 / 800)); // bouton MODE
   await page.waitForTimeout(300);
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800)); // JOUER · SOURIS
+  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 538 / 800)); // JOUER · SOURIS
   await page.waitForTimeout(500);
   s = await read();
   note('sélecteur : un clic sur MODE bascule en libre', s.mode === 'free' && s.phase === 'playing', `mode=${s.mode}`);

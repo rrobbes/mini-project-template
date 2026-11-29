@@ -132,7 +132,7 @@ if (report.loaded) {
   const sx = box.width / 800;
   const click = (x, y) => page.mouse.click(box.x + x * sx, box.y + y * sx);
   const move = (x, y) => page.mouse.move(box.x + x * sx, box.y + y * sx);
-  await click(400, 480);
+  await click(400, 538); // bouton JOUER · SOURIS
   await page.waitForTimeout(400);
   report.phasePlaying = (await sceneOf())?.phase ?? null;
 

@@ -48,6 +48,8 @@ export interface GameState {
   nextId: number;
   /** Seed du RNG pour le déterminisme. */
   seed: number;
+  /** Niveau de difficulté choisi au départ (1..N, voir BALANCE.levels). */
+  level: number;
 }
 
 /**

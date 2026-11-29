@@ -15,19 +15,21 @@ import {
   WORLD_SIZE,
   CORE_RADIUS,
   PADDLE_DISTANCE,
+  clampLevel,
 } from '../engine';
 import { mouseCommand, freeMouseCommand } from '../controls/mouse';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
 import { initAudio, playBounce, playExplosion, playHit, playUiClick } from './audio';
+import { t, getLang, setLang, Lang } from './i18n';
 
 const DT = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
 const R = WORLD_SIZE / 2;
 const BEST_KEY = 'deflect.best';
 
-type Phase = 'start' | 'playing' | 'gameover';
+type Phase = 'start' | 'settings' | 'playing' | 'gameover';
 type ControlMode = 'mouse' | 'webcam';
 
 /** Un projectile menace-t-il le noyau (s'en rapproche) ? Purement visuel. */
@@ -47,6 +49,8 @@ export class DeflectScene extends Phaser.Scene {
   private phase: Phase = 'start';
   /** Mode de jeu choisi à l'écran de départ (décision D1 : les deux existent). */
   private gameMode: GameMode = 'circular';
+  /** Niveau de difficulté choisi à l'écran de départ (1..N, voir BALANCE.levels). */
+  private level: number = BALANCE.defaultLevel;
 
   // État interpolé pour le rendu (état juste avant le dernier pas).
   private prevAngle = 0;
@@ -69,18 +73,29 @@ export class DeflectScene extends Phaser.Scene {
   private prevLives: number = BALANCE.coreLives;
 
   // ── HUD et écrans ────────────────────────────────────────────────────────
+  private hudScoreLabel!: Phaser.GameObjects.Text;
   private hudScore!: Phaser.GameObjects.Text;
+  private hudBestLabel!: Phaser.GameObjects.Text;
   private hudBest!: Phaser.GameObjects.Text;
   private hudTime!: Phaser.GameObjects.Text;
   private hudLevel!: Phaser.GameObjects.Text;
   private startScreen?: Phaser.GameObjects.Container;
+  private settingsScreen?: Phaser.GameObjects.Container;
   private overScreen?: Phaser.GameObjects.Container;
+  private levelButtons: Phaser.GameObjects.Container[] = [];
+  private langButtons: Phaser.GameObjects.Container[] = [];
   private lastScoreText = '';
   private lastTimeText = '';
   private lastLevelText = '';
+  private lastLang = '';
   private lastLives = -1;
   private lifeDots: Phaser.GameObjects.Image[] = [];
   private best = 0;
+
+  // ── Fond plein écran ─────────────────────────────────────────────────────
+  private bgRect!: Phaser.GameObjects.Rectangle;
+  private bgGlow!: Phaser.GameObjects.Image;
+  private bgStars!: Phaser.GameObjects.Image;
 
   // ── Contrôles (souris / webcam) ──────────────────────────────────────────
   private controlMode: ControlMode = 'mouse';
@@ -89,6 +104,12 @@ export class DeflectScene extends Phaser.Scene {
   private starting = false;
   private hudControl!: Phaser.GameObjects.Text;
   private toast?: Phaser.GameObjects.Text;
+  /**
+   * Dernière position de la souris en coordonnées jeu, suivie sur toute la
+   * fenêtre (window) et pas seulement sur le canvas carré : toute la zone
+   * d'écran reste jouable, même dans les bandes autour du canvas (Scale.FIT).
+   */
+  private pointerWorld = { x: R, y: R };
 
   constructor() {
     super('deflect');
@@ -119,18 +140,35 @@ export class DeflectScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-SPACE', () => {
       if (this.phase === 'start') void this.startWithControl(this.defaultControl);
     });
+    // Souris suivie sur toute la fenêtre (le canvas FIT est un carré centré :
+    // les bandes autour restent jouables grâce à cette conversion manuelle).
+    window.addEventListener('pointermove', (e) => {
+      this.pointerWorld = this.toGameCoords(e.clientX, e.clientY);
+    });
+  }
+
+  /** Convertit une position client (fenêtre) en coordonnées jeu du monde 800x800. */
+  private toGameCoords(clientX: number, clientY: number): { x: number; y: number } {
+    const rect = this.game.canvas.getBoundingClientRect();
+    return {
+      x: (clientX - rect.left) * (this.scale.gameSize.width / rect.width),
+      y: (clientY - rect.top) * (this.scale.gameSize.height / rect.height),
+    };
   }
 
   // ── Construction des couches visuelles ───────────────────────────────────
 
   private buildArena(): void {
-    this.add.image(R, R, 'bg-glow');
-    const stars = this.add.image(R, R, 'starfield').setScale(1.15).setAlpha(0.9);
-    this.add.image(R, R, 'grid');
-    this.add.image(R, R, 'rings');
+    // Le monde 800x800 reste centré (Scale.FIT), mais les couches de fond
+    // couvrent toute la fenêtre : le jeu occupe l'écran entier, sans bandes.
+    this.bgRect = this.add.rectangle(R, R, WORLD_SIZE, WORLD_SIZE, 0x050811).setDepth(-10);
+    this.bgGlow = this.add.image(R, R, 'bg-glow').setDepth(-9);
+    this.bgStars = this.add.image(R, R, 'starfield').setAlpha(0.9).setDepth(-8);
+    this.add.image(R, R, 'grid').setDepth(-7);
+    this.add.image(R, R, 'rings').setDepth(-7);
     // Léger mouvement parallaxe du champ d'étoiles.
     this.tweens.add({
-      targets: stars,
+      targets: this.bgStars,
       x: R - 10,
       y: R - 6,
       duration: 9000,
@@ -138,6 +176,22 @@ export class DeflectScene extends Phaser.Scene {
       repeat: -1,
       ease: 'Sine.easeInOut',
     });
+    this.layoutBackground();
+    this.scale.on('resize', () => this.layoutBackground());
+  }
+
+  /**
+   * Étire les couches de fond sur tout le canvas. En Scale.FIT, le canvas
+   * montre exactement le monde 800x800 (carré centré dans la fenêtre) : les
+   * bandes autour sont remplies par le dégradé CSS du parent (index.html),
+   * l'application occupe donc l'écran entier.
+   */
+  private layoutBackground(): void {
+    const w = this.scale.gameSize.width;
+    const h = this.scale.gameSize.height;
+    this.bgRect.setSize(w, h);
+    this.bgGlow.setDisplaySize(w, h);
+    this.bgStars.setDisplaySize(w * 1.15, h * 1.15);
   }
 
   private buildCore(): void {
@@ -205,34 +259,64 @@ export class DeflectScene extends Phaser.Scene {
         .setScale(0.65)
         .setTint(PALETTE.core),
     );
-    this.add.text(24, 18, 'SCORE', hudStyle(12, PALETTE.textDim)).setAlpha(0.85);
+    this.hudScoreLabel = this.add.text(24, 18, t('hud.score'), hudStyle(12, PALETTE.textDim)).setAlpha(0.85);
     this.hudScore = this.add.text(24, 32, '0', hudStyle(26, PALETTE.text));
-    this.add.text(WORLD_SIZE - 24, 18, 'RECORD', hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
+    this.hudBestLabel = this.add.text(WORLD_SIZE - 24, 18, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
     this.hudBest = this.add.text(WORLD_SIZE - 24, 32, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);
     this.hudTime = this.add.text(R, WORLD_SIZE - 26, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);
-    this.hudControl = this.add.text(24, WORLD_SIZE - 26, 'SOURIS', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
-    this.hudLevel = this.add.text(WORLD_SIZE - 24, WORLD_SIZE - 26, 'NIVEAU 1', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);
+    this.hudControl = this.add.text(24, WORLD_SIZE - 26, '', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
+    this.hudLevel = this.add.text(WORLD_SIZE - 24, WORLD_SIZE - 26, '', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);
+    this.setControlMode(this.controlMode);
   }
 
   // ── Écrans (démarrage / game over) ────────────────────────────────────────
 
-  private makeButton(label: string, y: number, onClick: () => void): Phaser.GameObjects.Container {
-    const w = 220;
-    const h = 54;
-    if (!this.textures.exists('btn-bg')) {
+  /** Texture de fond d'un bouton, mise en cache par taille et par état actif. */
+  private btnTexture(w: number, h: number, active: boolean): string {
+    const key = `btn-bg-${w}x${h}-${active ? 'on' : 'off'}`;
+    if (!this.textures.exists(key)) {
       const g = this.make.graphics({ x: 0, y: 0 }, false);
-      g.fillStyle(PALETTE.atmosphereHex, 0.9);
+      g.fillStyle(active ? PALETTE.core : PALETTE.atmosphereHex, active ? 1 : 0.9);
       g.fillRoundedRect(2, 2, w, h, 12);
       g.lineStyle(1, PALETTE.core, 0.8);
       g.strokeRoundedRect(2, 2, w, h, 12);
-      g.generateTexture('btn-bg', w + 4, h + 4);
+      g.generateTexture(key, w + 4, h + 4);
       g.destroy();
     }
-    const btnBg = this.add.image(2, 2, 'btn-bg');
+    return key;
+  }
+
+  /** Largeur réelle d'un libellé dans la police des boutons. */
+  private measureLabel(label: string, fontSize: number): number {
+    const probe = this.add.text(0, 0, label, { fontFamily: FONTS.title, fontSize: `${fontSize}px` });
+    const w = probe.width;
+    probe.destroy();
+    return w;
+  }
+
+  /**
+   * Bouton dont la largeur s'ajuste au texte (plus de texte tronqué) :
+   * w = max(160, largeur du libellé + marge), hauteur selon la taille de police.
+   */
+  private makeButton(
+    label: string,
+    y: number,
+    onClick: () => void,
+    opts: { x?: number; active?: boolean; fontSize?: number } = {},
+  ): Phaser.GameObjects.Container {
+    const fontSize = opts.fontSize ?? 20;
+    const active = opts.active ?? false;
+    const h = fontSize > 18 ? 54 : 44;
+    const w = Math.max(160, Math.ceil(this.measureLabel(label, fontSize)) + 56);
+    const btnBg = this.add.image(2, 2, this.btnTexture(w, h, active));
     const txt = this.add
-      .text(0, 0, label, { fontFamily: FONTS.title, fontSize: '20px', color: PALETTE.text })
+      .text(0, 0, label, {
+        fontFamily: FONTS.title,
+        fontSize: `${fontSize}px`,
+        color: active ? '#050811' : PALETTE.text,
+      })
       .setOrigin(0.5);
-    const container = this.add.container(R, y, [btnBg, txt]);
+    const container = this.add.container(opts.x ?? R, y, [btnBg, txt]);
     container.setSize(w, h).setInteractive({ useHandCursor: true });
     container.on('pointerover', () => this.tweens.add({ targets: container, scale: 1.06, duration: 120 }));
     container.on('pointerout', () => this.tweens.add({ targets: container, scale: 1, duration: 120 }));
@@ -242,6 +326,18 @@ export class DeflectScene extends Phaser.Scene {
       onClick();
     });
     return container;
+  }
+
+  /** Met à jour le libellé et l'état actif d'un bouton (la taille suit le texte). */
+  private refreshButton(btn: Phaser.GameObjects.Container, label: string, active: boolean): void {
+    const bg = btn.list[0] as Phaser.GameObjects.Image;
+    const txt = btn.list[1] as Phaser.GameObjects.Text;
+    const fontSize = parseInt(String(txt.style.fontSize ?? '20px'), 10) || 20;
+    txt.setText(label);
+    txt.setColor(active ? '#050811' : PALETTE.text);
+    const w = Math.max(160, Math.ceil(txt.width) + 56);
+    bg.setTexture(this.btnTexture(w, btn.height, active));
+    btn.setSize(w, btn.height);
   }
 
   private fadeOutScreen(screen: Phaser.GameObjects.Container): void {
@@ -259,14 +355,14 @@ export class DeflectScene extends Phaser.Scene {
       .text(R, 300, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })
       .setOrigin(0.5);
     const sub = this.add
-      .text(R, 372, 'Protégez le noyau — renvoyez les projectiles avec le bouclier', {
+      .text(R, 368, t('start.sub'), {
         fontFamily: FONTS.hud,
         fontSize: '17px',
         color: PALETTE.textDim,
       })
       .setOrigin(0.5);
     const livesInfo = this.add
-      .text(R, 400, '3 vies — chaque projectile qui touche le noyau en retire une', {
+      .text(R, 394, t('start.lives'), {
         fontFamily: FONTS.hud,
         fontSize: '15px',
         color: PALETTE.danger,
@@ -275,10 +371,8 @@ export class DeflectScene extends Phaser.Scene {
     const hint = this.add
       .text(
         R,
-        428,
-        this.defaultControl === 'webcam'
-          ? 'Webcam présélectionnée (?control=webcam) — Espace pour démarrer'
-          : 'Souris ou webcam : bougez la main devant la caméra pour orienter le bouclier',
+        420,
+        this.defaultControl === 'webcam' ? t('start.hintWebcam') : t('start.hintMouse'),
         {
           fontFamily: FONTS.hud,
           fontSize: '14px',
@@ -286,32 +380,149 @@ export class DeflectScene extends Phaser.Scene {
         },
       )
       .setOrigin(0.5);
-    const btnMouse = this.makeButton('JOUER · SOURIS', 466, () => void this.startWithControl('mouse'));
-    const btnWebcam = this.makeButton('JOUER · WEBCAM', 532, () => void this.startWithControl('webcam'));
+
+    // Choix du niveau de difficulté (1..N) — appliqué par le moteur.
+    const levelLabel = this.add
+      .text(R, 448, t('start.levelLabel'), {
+        fontFamily: FONTS.hud,
+        fontSize: '13px',
+        fontStyle: '700',
+        color: PALETTE.textDim,
+      })
+      .setOrigin(0.5);
+    this.levelButtons = [];
+    this.layoutToggleRow(
+      BALANCE.levels.map((_, i) => i + 1),
+      (n) => t(`level.${n}`),
+      480,
+      (n) => this.selectLevel(n),
+      this.levelButtons,
+      (n) => this.level === n,
+    );
+
+    const btnMouse = this.makeButton(t('start.playMouse'), 538, () => void this.startWithControl('mouse'));
+    const btnWebcam = this.makeButton(t('start.playWebcam'), 600, () => void this.startWithControl('webcam'));
+
     // Sélecteur de mode (décision D1) : circulaire par défaut, libre au choix.
     const modeInfo = this.add
-      .text(R, 584, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })
+      .text(R, 648, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })
       .setOrigin(0.5);
     const modeLabel = () =>
-      this.gameMode === 'free' ? 'MODE : BOUCLIER LIBRE' : 'MODE : RAQUETTE CIRCULAIRE';
-    const btnMode = this.makeButton(modeLabel(), 640, () => {
+      this.gameMode === 'free' ? t('start.modeLabel.free') : t('start.modeLabel.circular');
+    const btnMode = this.makeButton(modeLabel(), 694, () => {
       this.gameMode = this.gameMode === 'free' ? 'circular' : 'free';
-      (btnMode.list[1] as Phaser.GameObjects.Text).setText(modeLabel());
+      this.refreshButton(btnMode, modeLabel(), false);
       modeInfo.setText(
-        this.gameMode === 'free'
-          ? 'Bouclier libre : déplacez le bouclier en 2D là où vous le voulez'
-          : 'Raquette circulaire : pilotez l\'angle du bouclier autour du noyau',
+        this.gameMode === 'free' ? t('start.modeInfo.free') : t('start.modeInfo.circular'),
       );
     });
     modeInfo.setText(
-      this.gameMode === 'free'
-        ? 'Bouclier libre : déplacez le bouclier en 2D là où vous le voulez'
-        : 'Raquette circulaire : pilotez l\'angle du bouclier autour du noyau',
+      this.gameMode === 'free' ? t('start.modeInfo.free') : t('start.modeInfo.circular'),
     );
+
+    const btnSettings = this.makeButton(t('start.settings'), 752, () => this.showSettingsScreen());
+
     this.startScreen = this.add
-      .container(0, 0, [dim, title, sub, livesInfo, hint, btnMouse, btnWebcam, modeInfo, btnMode])
+      .container(0, 0, [
+        dim,
+        title,
+        sub,
+        livesInfo,
+        hint,
+        levelLabel,
+        ...this.levelButtons,
+        btnMouse,
+        btnWebcam,
+        modeInfo,
+        btnMode,
+        btnSettings,
+      ])
       .setAlpha(0);
     this.tweens.add({ targets: this.startScreen, alpha: 1, duration: 400 });
+  }
+
+  /** Rangée horizontale de petits boutons à sélection exclusive (niveau, langue). */
+  private layoutToggleRow<T>(
+    values: T[],
+    label: (v: T) => string,
+    y: number,
+    onPick: (v: T) => void,
+    store: Phaser.GameObjects.Container[],
+    isActive: (v: T) => boolean,
+  ): void {
+    const fontSize = 15;
+    const labels = values.map(label);
+    const widths = labels.map((l) => Math.max(110, Math.ceil(this.measureLabel(l, fontSize)) + 40));
+    const gap = 14;
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (values.length - 1);
+    let x = R - total / 2;
+    for (let i = 0; i < values.length; i++) {
+      const v = values[i];
+      store.push(
+        this.makeButton(labels[i], y, () => onPick(v), {
+          x: x + widths[i] / 2,
+          active: isActive(v),
+          fontSize,
+        }),
+      );
+      x += widths[i] + gap;
+    }
+  }
+
+  private selectLevel(n: number): void {
+    this.level = clampLevel(n);
+    this.levelButtons.forEach((btn, i) => this.refreshButton(btn, t(`level.${i + 1}`), this.level === i + 1));
+  }
+
+  // ── Écran des paramètres (choix de la langue) ────────────────────────────
+
+  private showSettingsScreen(): void {
+    if (this.phase !== 'start') return;
+    this.phase = 'settings';
+    if (this.startScreen) {
+      this.fadeOutScreen(this.startScreen);
+      this.startScreen = undefined;
+    }
+    const dim = this.add.graphics().fillStyle(0x050811, 0.55).fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
+    const title = this.add
+      .text(R, 300, t('params.title'), { fontFamily: FONTS.title, fontSize: '40px', color: PALETTE.text })
+      .setOrigin(0.5);
+    const langLabel = this.add
+      .text(R, 372, t('params.language'), {
+        fontFamily: FONTS.hud,
+        fontSize: '14px',
+        fontStyle: '700',
+        color: PALETTE.textDim,
+      })
+      .setOrigin(0.5);
+    this.langButtons = [];
+    const langs: Lang[] = ['fr', 'en'];
+    this.layoutToggleRow(
+      langs,
+      (l) => t(`params.lang.${l}`),
+      424,
+      (l) => this.selectLang(l),
+      this.langButtons,
+      (l) => getLang() === l,
+    );
+    const btnBack = this.makeButton(t('params.back'), 500, () => {
+      if (this.settingsScreen) {
+        this.fadeOutScreen(this.settingsScreen);
+        this.settingsScreen = undefined;
+      }
+      this.showStartScreen();
+    });
+    this.settingsScreen = this.add
+      .container(0, 0, [dim, title, langLabel, ...this.langButtons, btnBack])
+      .setAlpha(0);
+    this.tweens.add({ targets: this.settingsScreen, alpha: 1, duration: 300 });
+  }
+
+  private selectLang(lang: Lang): void {
+    setLang(lang);
+    const langs: Lang[] = ['fr', 'en'];
+    this.langButtons.forEach((btn, i) => this.refreshButton(btn, t(`params.lang.${langs[i]}`), getLang() === langs[i]));
+    this.lastLang = ''; // force la re-traduction du HUD au prochain rendu
   }
 
   /**
@@ -324,17 +535,17 @@ export class DeflectScene extends Phaser.Scene {
     this.starting = true;
     try {
       if (mode === 'webcam') {
-        this.showToast('Démarrage de la webcam…', 4000, PALETTE.textDim);
+        this.showToast(t('toast.webcamStarting'), 4000, PALETTE.textDim);
         try {
           this.webcam = await WebcamController.create();
           this.webcam.attachVignette();
           this.setControlMode('webcam');
-          this.showToast('Webcam active — bougez la main', 2200, '#61FFD2');
+          this.showToast(t('toast.webcamActive'), 2200, '#61FFD2');
         } catch (err) {
           this.webcam = null;
           this.setControlMode('mouse');
-          const why = err instanceof Error ? err.message : 'erreur inconnue';
-          this.showToast(`Webcam indisponible (${why}) — contrôle souris`, 3500, PALETTE.danger);
+          const why = err instanceof Error ? err.message : 'unknown error';
+          this.showToast(t('toast.webcamFallback', { why }), 3500, PALETTE.danger);
         }
       } else {
         this.setControlMode('mouse');
@@ -347,9 +558,9 @@ export class DeflectScene extends Phaser.Scene {
 
   private setControlMode(mode: ControlMode): void {
     this.controlMode = mode;
-    this.hudControl.setText(
-      `${mode === 'webcam' ? 'WEBCAM' : 'SOURIS'} · ${this.gameMode === 'free' ? 'BOUCLIER LIBRE' : 'CIRCULAIRE'}`,
-    );
+    const ctrl = mode === 'webcam' ? t('hud.control.webcam') : t('hud.control.mouse');
+    const md = this.gameMode === 'free' ? t('hud.mode.free') : t('hud.mode.circular');
+    this.hudControl.setText(`${ctrl} · ${md}`);
   }
 
   /** Message court en haut de l'arène, qui s'estompe (ex. fallback webcam → souris). */
@@ -381,34 +592,43 @@ export class DeflectScene extends Phaser.Scene {
     const newRecord = this.state.score >= this.best && this.state.score > 0;
     const dim = this.add.graphics().fillStyle(0x050811, 0.6).fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
     const title = this.add
-      .text(R, 296, 'GAME OVER', { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.danger })
+      .text(R, 296, t('over.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.danger })
       .setOrigin(0.5);
     const items: Phaser.GameObjects.GameObject[] = [dim, title];
     let y = 360;
     if (newRecord) {
       items.push(
         this.add
-          .text(R, y, 'NOUVEAU RECORD', { fontFamily: FONTS.title, fontSize: '16px', color: '#61FFD2' })
+          .text(R, y, t('over.newRecord'), { fontFamily: FONTS.title, fontSize: '16px', color: '#61FFD2' })
           .setOrigin(0.5),
       );
       y += 34;
     }
     items.push(
       this.add
-        .text(R, y, `Score : ${this.state.score}   ·   Survie : ${this.state.elapsed.toFixed(1)} s`, {
-          fontFamily: FONTS.hud,
-          fontSize: '19px',
-          color: PALETTE.text,
-        })
+        .text(
+          R,
+          y,
+          t('over.scoreLine', { score: this.state.score, s: this.state.elapsed.toFixed(1) }),
+          {
+            fontFamily: FONTS.hud,
+            fontSize: '19px',
+            color: PALETTE.text,
+          },
+        )
         .setOrigin(0.5),
     );
     y += 30;
     items.push(
       this.add
-        .text(R, y, `Record : ${this.best}`, { fontFamily: FONTS.hud, fontSize: '15px', color: PALETTE.textDim })
+        .text(R, y, t('over.record', { best: this.best }), {
+          fontFamily: FONTS.hud,
+          fontSize: '15px',
+          color: PALETTE.textDim,
+        })
         .setOrigin(0.5),
     );
-    items.push(this.makeButton('REJOUER', 492, () => this.startGame()));
+    items.push(this.makeButton(t('over.replay'), 492, () => this.startGame()));
     this.overScreen = this.add.container(0, 0, items).setAlpha(0);
     this.tweens.add({ targets: this.overScreen, alpha: 1, duration: 350 });
   }
@@ -428,7 +648,7 @@ export class DeflectScene extends Phaser.Scene {
     this.trailHistory = [];
     this.paddleFlash = 0;
     this.accumulator = 0;
-    this.state = createInitialState(this.seed++, this.gameMode);
+    this.state = createInitialState(this.seed++, this.gameMode, this.level);
     this.lastLives = -1; // force le HUD à repeindre les pastilles de vies
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
@@ -462,8 +682,9 @@ export class DeflectScene extends Phaser.Scene {
       this.snapshot();
       // Contrôle actif : webcam si disponible, sinon souris (fallback inclus).
       // La webcam dispatche elle-même selon le mode ; la souris adapte sa
-      // commande (angle en circulaire, cible 2D en bouclier libre).
-      const pointer = this.input.activePointer;
+      // commande (angle en circulaire, cible 2D en bouclier libre) et suit
+      // pointerWorld (fenêtre entière, pas seulement le canvas).
+      const pointer = this.pointerWorld;
       const cmd: Command =
         this.controlMode === 'webcam' && this.webcam
           ? this.webcam.getCommand(this.state)
@@ -743,17 +964,28 @@ export class DeflectScene extends Phaser.Scene {
 
   /** HUD mis à jour uniquement quand les valeurs changent (pas de re-rendu). */
   private renderHud(): void {
+    // Changement de langue (depuis les paramètres) : re-traduire les libellés.
+    const lang = getLang();
+    if (lang !== this.lastLang) {
+      this.lastLang = lang;
+      this.lastScoreText = '';
+      this.lastTimeText = '';
+      this.lastLevelText = '';
+      this.hudScoreLabel.setText(t('hud.score'));
+      this.hudBestLabel.setText(t('hud.record'));
+      this.setControlMode(this.controlMode);
+    }
     const scoreText = String(this.state.score);
     if (scoreText !== this.lastScoreText) {
       this.hudScore.setText(scoreText);
       this.lastScoreText = scoreText;
     }
-    const timeText = `SURVIE ${this.state.elapsed.toFixed(1)} s`;
+    const timeText = t('hud.time', { s: this.state.elapsed.toFixed(1) });
     if (timeText !== this.lastTimeText) {
       this.hudTime.setText(timeText);
       this.lastTimeText = timeText;
     }
-    const level = `NIVEAU ${1 + Math.floor(this.state.elapsed / 20)}`;
+    const level = `${t('hud.level', { n: this.level })} · ${t('hud.wave', { n: 1 + Math.floor(this.state.elapsed / 20) })}`;
     if (level !== this.lastLevelText) {
       this.hudLevel.setText(level);
       this.lastLevelText = level;

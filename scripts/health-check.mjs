@@ -33,7 +33,7 @@ try {
   // 2. Lancer une partie à la souris.
   const box = await page.locator('#game canvas').boundingBox();
   const sx = box.width / 800;
-  await page.mouse.click(box.x + 400 * sx, box.y + 466 * sx); // JOUER · SOURIS
+  await page.mouse.click(box.x + 400 * sx, box.y + 538 * sx); // JOUER · SOURIS
   await page.waitForTimeout(600);
   const s1 = await scene();
   note(

@@ -1,0 +1,39 @@
+{
+  "seq": 341,
+  "received_at": "2026-11-29T14:35:22.757081+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "t3ffzKyzK",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | tail -3 && echo \"=== TSC OK ===\" && npx vite build 2>&1 | tail -4"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | tail -3 && echo \"=== TSC OK ===\" && npx vite build 2>&1 | tail -4",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "> deflect@0.1.0 build",
+        "> tsc",
+        "",
+        "=== TSC OK ===",
+        "- Using dynamic import() to code-split the application",
+        "- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks",
+        "- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.\u001b[39m",
+        "\u001b[32m✓ built in 3.60s\u001b[39m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5416
+  }
+}

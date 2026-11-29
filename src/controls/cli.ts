@@ -3,6 +3,7 @@
 // ce qui permet la boucle agent : lire l'état, décider, avancer, relire.
 import * as fs from 'node:fs';
 import { Command, GameState, createInitialState, step } from '../engine';
+import { BALANCE, clampLevel } from '../engine/balance';
 
 /** Pas de simulation fixe — garantit un moteur déterministe. */
 export const DT = 1 / 60;
@@ -47,10 +48,11 @@ export function loadSession(seed: number = 1): CliSession {
       const data = JSON.parse(fs.readFileSync(path, 'utf-8'));
       const state = data?.state ?? data;
       if (isGameState(state)) {
-        // Sessions créées avant l'introduction de spawnTimer / du mode libre :
-        // reprise propre avec les valeurs par défaut.
+        // Sessions créées avant l'introduction de spawnTimer / du mode libre /
+        // du niveau : reprise propre avec les valeurs par défaut.
         if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;
         if (state.mode !== 'free') state.mode = 'circular';
+        if (typeof state.level !== 'number') state.level = BALANCE.defaultLevel;
         if (typeof state.shield?.pos?.x !== 'number' || typeof state.shield?.pos?.y !== 'number') {
           state.shield = { pos: { x: state.core.pos.x + state.paddle.distance, y: state.core.pos.y } };
         }

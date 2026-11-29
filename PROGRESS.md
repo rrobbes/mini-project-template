@@ -8,9 +8,10 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 - **Version actuelle** : `v0.1` jouable **+ rework visuel v0.2 « Neon Cyber /
   Cosmic Energy »** **+ contrôle webcam** (MediaPipe + fallback souris)
   **+ vies du noyau (3), invulnérabilité et difficulté progressive** (v0.3,
-  fusionnée). En cours sur la branche **`feat/free-shield-mode`** (non
-  fusionnée) : **second mode jouable « Bouclier libre »** — décision D1
-  débloquée, les deux styles de contrôle existent côte à côte.
+  fusionnée) **+ mode « Bouclier libre »** (v0.4, fusionnée). En cours sur la
+  branche **`feat/difficulty`** (non fusionnée) : **niveaux de difficulté
+  (3 niveaux au départ), i18n FR/EN avec écran paramètres, interface plein
+  écran et boutons à taille automatique** (v0.5, voir ci-dessous).
 - **Étape en cours** : validation humaine du mode bouclier libre (voir
   section v0.4) avant fusion, puis essais comparés des deux modes.
 - **Prochaines actions prioritaires** :
@@ -44,6 +45,9 @@ uniquement sur preuve (test, exécution, code présent dans le dépôt).
 | Rendu du jeu (arène, projectiles, HUD) | **Fonctionnel** (v0.2-rework : rendu procédural « Neon Cyber ») | `scripts/visual-check.mjs` exit 0 : noyau, bouclier, projectiles, HUD et écrans vérifiés par lecture du framebuffer ; assets procéduraux, voir `ASSETS.md` |
 | Écran de fin / recommencer | **Fonctionnel** | Overlay + clic/Espace → `startGame()` |
 | Meilleur score persistant | **Fonctionnel** (hors moteur, `localStorage`) | `BEST_KEY` dans `src/ui/game.ts`, HUD « RECORD » mis à jour au game over |
+| Niveaux de difficulté (FACILE/NORMAL/DIFFICILE au départ, `state.level`, CLI `reset … [niveau]`) | **Fonctionnel** (branche `feat/difficulty`) | 6 tests dans `difficulty.test.ts` ; smoke headless : `selectLevel(3)` → `state.level = 3`, HUD « NIVEAU 3 » |
+| Interface plein écran + boutons à taille auto | **Fonctionnel** (branche `feat/difficulty`) | smoke headless 1280×720 : canvas centré + fond CSS sur toute la fenêtre, `bgRect` 800×800, souris en bande → angle π/0, tous les boutons `btnW ≥ txtW` ; `visual-check.mjs` exit 0 |
+| Langues FR/EN (écran paramètres, `localStorage`) | **Fonctionnel** (branche `feat/difficulty`) | 5 tests `src/ui/__tests__/i18n.test.ts` ; smoke headless : `selectLang('en')` → HUD et écrans en anglais, `deflect.lang=en` persisté |
 
 Vérifié le commit `67cea3d` sur `feat/architecture-base` : moteur + tests + CLI
 committés ; la tranche Phaser/Vite est en working tree, non committée.
@@ -418,6 +422,53 @@ aux deux modes (vies, dégâts, difficulté, score).
      main → cible 2D sont testées.
   4. Équilibre du mode libre vs circulaire (le bouclier couvre moins
      d'angle, il est peut-être plus difficile) — à ajuster après essais.
+
+### v0.5 — Niveaux de difficulté, i18n FR/EN, interface plein écran (branche `feat/difficulty`)
+
+- **N1. Niveaux de difficulté dans le moteur** — `DONE`. `BALANCE.levels`
+  (FACILE ×0,8 vitesse / spawn ×1,4 / grâce +1,5 s ; NORMAL ×1 ; DIFFICILE
+  ×1,35 / ×0,7 / grâce −0,5 s), `GameState.level`,
+  `createInitialState(seed, mode, level)`, `difficulty(elapsed, level)`,
+  `gracePeriod(level)` — le niveau fait partie de l'état, le déterminisme
+  est conservé. CLI : `reset [circular|free] [niveau 1-3]`. Sélecteur de 3
+  boutons sur l'écran de départ (NORMAL actif par défaut), HUD
+  « NIVEAU n · VAGUE n ».
+  Preuve : 6 tests nouveaux dans `difficulty.test.ts` (défaut = normal,
+  bornes 1..3, ordre des niveaux, niveau normal = courbe de base, grâce,
+  intégration via `step`) ; smoke headless : `selectLevel(3)` puis départ →
+  `state.level = 3`, HUD « LEVEL 3 · WAVE 1 ».
+- **N2. Boutons à taille automatique** — `DONE`. `makeButton` mesure le
+  libellé (sonde texte Phaser) et dimensionne le bouton
+  (`w = max(160, texte + 56)`), texture mise en cache par taille et état
+  actif ; `refreshButton` pour les libellés changeants (MODE, niveaux,
+  langues). Plus de texte tronqué.
+  Preuve : smoke headless — tous les boutons de l'écran de départ vérifiés
+  `btnW ≥ txtW + 8` (PLAY·WEBCAM 245 px, MODE: CIRCULAR PADDLE 356 px…) ;
+  `visual-check.mjs` exit 0 après mise à jour du clic vers la nouvelle
+  position du bouton.
+- **N3. Jeu jouable sur tout l'écran** — `DONE`. Le canvas carré (Scale.FIT)
+  reste centré, mais : les couches de fond couvrent tout le canvas
+  (`bgRect` 800×800), les bandes autour du canvas sont remplies par un
+  dégradé CSS sur `#game` (index.html), et la souris est suivie sur toute
+  la fenêtre (`window.pointermove` → coordonnées jeu via
+  `toGameCoords`), donc jouable même hors du canvas.
+  Preuve : smoke headless 1280×720 — canvas 720×720 centré en x=280, fond CSS
+  présent, `bgRect` 800×800, souris en bande gauche (x=40) → angle π,
+  bande droite (x=1240) → angle 0, 0 erreur console ; captures relues.
+- **N4. Langues FR/EN + écran paramètres** — `DONE`. `src/ui/i18n.ts`
+  (dictionnaire FR/EN complet, `t(key, params)`, langue persistée
+  `localStorage` `deflect.lang`, défaut = langue du navigateur) ; tous les
+  textes de l'UI passent par `t()` (écrans, HUD, toasts) ; bouton PARAMÈTRES
+  sur l'écran de départ → écran avec FRANÇAIS/ENGLISH + RETOUR, HUD re-traduit
+  à la volée.
+  Preuve : 5 tests `src/ui/__tests__/i18n.test.ts` (roundtrip setLang/getLang,
+  placeholders, clé inconnue, parité des clés FR/EN) ; smoke headless :
+  `selectLang('en')` → HUD « MOUSE · CIRCULAR », retour à l'écran de départ
+  avec libellés EN (EASY/NORMAL/HARD, PLAY·MOUSE…), `deflect.lang = en`.
+- **Vérifications globales** — `npm test` **84/84** ; `npm run build` (tsc)
+  vert ; `vite build` vert ; `visual-check.mjs` exit 0, `health-check.mjs`
+  6/6, `mode-check.mjs` 11/11 (positions de clic mises à jour : JOUER·SOURIS
+  y=538, MODE y=694, REJOUER y=492 inchangé).
 
 ### Idées hors périmètre (non décidées)
 

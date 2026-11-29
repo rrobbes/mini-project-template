@@ -7,9 +7,9 @@ Mini-projet de jeu d'arcade 2D contrôlé à la main via une webcam.
 - `npm install` (une seule fois), puis `npm start` : le jeu s'ouvre dans le
   navigateur sur http://localhost:5173. Cliquez sur « JOUER · SOURIS » ou
   « JOUER · WEBCAM », ou appuyez sur Espace pour démarrer.
-- `npm run cli -- reset | move <angle> | shield <x> <y> | mode <circular|free>
-  | step [n] | state` : jouer en ligne de commande (mode agent), sans fenêtre
-  graphique.
+- `npm run cli -- reset [circular|free] [niveau 1-3] | move <angle> |
+  shield <x> <y> | mode <circular|free> | step [n] | state` : jouer en ligne
+  de commande (mode agent), sans fenêtre graphique.
 - `npm test` : lancer les tests (Vitest).
 
 ## Deux modes de jeu
@@ -34,6 +34,28 @@ Si la caméra est refusée, absente ou si le modèle MediaPipe ne se charge
 pas, le jeu retombe automatiquement sur la souris avec un message à
 l'écran, et une vignette du flux webcam s'affiche en coin d'écran quand le
 mode webcam est actif.
+
+## Niveaux de difficulté
+
+Trois niveaux au choix sur l'écran de départ — **FACILE / NORMAL / DIFFICILE**
+(NORMAL par défaut) : multiplicateurs sur la vitesse des projectiles,
+l'intervalle de spawn et le délai de grâce (voir `BALANCE.levels` dans
+`src/engine/balance.ts`). Le niveau fait partie de l'état du moteur
+(`state.level`), le jeu reste déterministe. En CLI :
+`npm run cli -- reset circular 3` (niveau 3).
+
+## Langues (FR/EN)
+
+Bouton « PARAMÈTRES » sur l'écran de départ : choix **FRANÇAIS / ENGLISH**,
+persisté dans le navigateur (`localStorage`). Par défaut, la langue du
+navigateur est utilisée.
+
+## Interface plein écran
+
+L'application occupe toute la fenêtre : le canvas de jeu (carré) est centré,
+le fond (dégradé + champ d'étoiles) couvre l'écran entier, et la souris
+pilote le bouclier sur toute la fenêtre, même en dehors du canvas. Les
+boutons s'ajustent automatiquement à la taille de leur texte.
 
 ## Concept
 

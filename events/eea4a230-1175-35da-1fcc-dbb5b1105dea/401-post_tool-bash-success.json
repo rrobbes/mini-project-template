@@ -1,0 +1,51 @@
+{
+  "seq": 401,
+  "received_at": "2026-11-29T14:38:34.293197+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sIxwS7TvL",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-ui2.mjs ./smoke-ui2.tmp.mjs && timeout 100 node smoke-ui2.tmp.mjs http://localhost:5173 2>&1 | tail -20; rm -f smoke-ui2.tmp.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-ui2.mjs ./smoke-ui2.tmp.mjs && timeout 100 node smoke-ui2.tmp.mjs http://localhost:5173 2>&1 | tail -20; rm -f smoke-ui2.tmp.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "LAYOUT 1280x720: {",
+        " \"canvasRect\": {",
+        "  \"x\": 280,",
+        "  \"y\": 0,",
+        "  \"w\": 720,",
+        "  \"h\": 720",
+        " },",
+        " \"bgRect\": {",
+        "  \"w\": 800,",
+        "  \"h\": 800",
+        " },",
+        " \"gameSize\": {",
+        "  \"w\": 800,",
+        "  \"h\": 800",
+        " },",
+        " \"bodyBg\": \"radial-gradient(rgb(13, 25, 41) 0%, rgb(5, 8, 17) 70%)\"",
+        "}",
+        "angle raquette avec souris en bande gauche (x=40): 3.141592653589793 (attendu ≈ ±π = 3.141592653589793 )",
+        "angle raquette avec souris en bande droite (x=1240): 0 (attendu ≈ 0)",
+        "errors: []",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 8421
+  }
+}

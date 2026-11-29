@@ -1,0 +1,49 @@
+{
+  "seq": 326,
+  "received_at": "2026-11-29T14:35:03.810418+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "IhhL1msQt",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "      if (mode === 'webcam') {",
+        "        this.showToast('Démarrage de la webcam…', 4000, PALETTE.textDim);",
+        "        try {",
+        "          this.webcam = await WebcamController.create();",
+        "          this.webcam.attachVignette();",
+        "          this.setControlMode('webcam');",
+        "          this.showToast('Webcam active — bougez la main', 2200, '#61FFD2');",
+        "        } catch (err) {",
+        "          this.webcam = null;",
+        "          this.setControlMode('mouse');",
+        "          const why = err instanceof Error ? err.message : 'erreur inconnue';",
+        "          this.showToast(`Webcam indisponible (${why}) — contrôle souris`, 3500, PALETTE.danger);",
+        "        }",
+        "      } else {"
+      ],
+      "new_string": [
+        "      if (mode === 'webcam') {",
+        "        this.showToast(t('toast.webcamStarting'), 4000, PALETTE.textDim);",
+        "        try {",
+        "          this.webcam = await WebcamController.create();",
+        "          this.webcam.attachVignette();",
+        "          this.setControlMode('webcam');",
+        "          this.showToast(t('toast.webcamActive'), 2200, '#61FFD2');",
+        "        } catch (err) {",
+        "          this.webcam = null;",
+        "          this.setControlMode('mouse');",
+        "          const why = err instanceof Error ? err.message : 'unknown error';",
+        "          this.showToast(t('toast.webcamFallback', { why }), 3500, PALETTE.danger);",
+        "        }",
+        "      } else {"
+      ]
+    }
+  }
+}
