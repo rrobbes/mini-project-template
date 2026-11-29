@@ -49,6 +49,20 @@ export function webcamCommand(state: GameState, hand: HandPoint): Command {
   return { paddleAngle: handToPaddleAngle(state, hand) };
 }
 
+/**
+ * Mode « Bouclier libre » : la main pilote une position 2D dans l'arène.
+ * Même miroir horizontal que handToPaddleAngle. L'anti-camping et la limite
+ * de vitesse restent la responsabilité du moteur.
+ */
+export function handToShieldTarget(state: GameState, hand: HandPoint): { x: number; y: number } {
+  return { x: (1 - hand.x) * state.worldSize, y: hand.y * state.worldSize };
+}
+
+/** Commande « Bouclier libre » : viser la position de la main. */
+export function webcamFreeCommand(state: GameState, hand: HandPoint): Command {
+  return { shieldTarget: handToShieldTarget(state, hand) };
+}
+
 // ── Partie runtime : caméra + HandLandmarker + vignette ─────────────────────
 
 // CDN épinglés sur la version installée du paquet npm (voir ASSETS.md).
@@ -140,7 +154,10 @@ export class WebcamController {
 
   /** Dernière commande connue : main détectée → angle visé, sinon {} (la raquette reste). */
   getCommand(state: GameState): Command {
-    return this.lastHand ? webcamCommand(state, this.lastHand) : {};
+    if (!this.lastHand) return {};
+    return state.mode === 'free'
+      ? webcamFreeCommand(state, this.lastHand)
+      : webcamCommand(state, this.lastHand);
   }
 
   /** Vignette du flux webcam dans le coin inférieur droit (miroir, comme le contrôle). */

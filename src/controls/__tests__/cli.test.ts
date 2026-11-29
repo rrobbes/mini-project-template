@@ -11,7 +11,7 @@ import {
   applyCommand,
   advance,
 } from '../cli';
-import { createInitialState } from '../../engine';
+import { createInitialState, step } from '../../engine';
 
 const DT = 1 / 60;
 const SESSION = path.join(os.tmpdir(), `deflect-test-session-${process.pid}.json`);
@@ -38,6 +38,7 @@ describe('session persistante', () => {
     const session: CliSession = {
       state: createInitialState(5),
       targetAngle: null,
+      targetPos: null,
     };
     applyCommand(session, { paddleAngle: 1.5 });
     advance(session, 90);
@@ -105,5 +106,77 @@ describe('commande d\'angle cible', () => {
     advance(session, 10);
     expect(session.state.lives).toBe(0);
     expect(session.state.gameOver).toBe(true); // game over à la 3e vie perdue
+  });
+});
+
+describe('session CLI en mode bouclier libre', () => {
+  it('la cible 2D est conservée entre save et load', () => {
+    const session: CliSession = {
+      state: createInitialState(1, 'free'),
+      targetAngle: null,
+      targetPos: { x: 200, y: 300 },
+    };
+    saveSession(session);
+    const reloaded = loadSession();
+    expect(reloaded.state.mode).toBe('free');
+    expect(reloaded.targetPos).toEqual({ x: 200, y: 300 });
+  });
+
+  it('shieldTarget est appliqué par le moteur au pas suivant (vitesse bornée)', () => {
+    const session: CliSession = {
+      state: createInitialState(1, 'free'),
+      targetAngle: null,
+      targetPos: null,
+    };
+    applyCommand(session, { shieldTarget: { x: 60, y: 60 } });
+    const before = { ...session.state.shield.pos };
+    advance(session, 1);
+    const moved = Math.hypot(
+      session.state.shield.pos.x - before.x,
+      session.state.shield.pos.y - before.y,
+    );
+    expect(moved).toBeGreaterThan(0);
+    expect(moved).toBeLessThanOrEqual(7.01); // speed 420 px/s × 1/60 ≈ 7 px
+  });
+
+  it('une session circulaire antérieure (sans mode ni bouclier) reprend proprement', () => {
+    const old = {
+      state: { ...createInitialState(1), mode: undefined, shield: undefined },
+      targetAngle: 1.5,
+    };
+    fs.writeFileSync(SESSION, JSON.stringify(old));
+    const reloaded = loadSession();
+    expect(reloaded.state.mode).toBe('circular');
+    expect(reloaded.state.shield.pos).toBeDefined();
+    expect(reloaded.targetPos).toBeNull();
+    expect(reloaded.targetAngle).toBeCloseTo(1.5, 10);
+  });
+
+  it('parité moteur direct ↔ session CLI en mode libre (même seed, mêmes commandes)', () => {
+    const direct = createInitialState(7, 'free');
+    const cmds = [
+      { x: 100, y: 100 },
+      { x: 700, y: 650 },
+      { x: 400, y: 120 },
+    ];
+    for (const c of cmds) step(direct, { shieldTarget: c }, DT);
+    // La cible persiste dans la session comme l'angle cible : le pas final
+    // du moteur direct doit donc réutiliser la dernière commande.
+    step(direct, { shieldTarget: cmds[cmds.length - 1] }, DT);
+
+    const session: CliSession = {
+      state: createInitialState(7, 'free'),
+      targetAngle: null,
+      targetPos: null,
+    };
+    for (const c of cmds) {
+      applyCommand(session, { shieldTarget: c });
+      advance(session, 1);
+    }
+    advance(session, 1); // commande vide, comme step(direct, {}, DT)
+
+    expect(session.state.shield.pos.x).toBeCloseTo(direct.shield.pos.x, 10);
+    expect(session.state.shield.pos.y).toBeCloseTo(direct.shield.pos.y, 10);
+    expect(session.state.elapsed).toBeCloseTo(direct.elapsed, 10);
   });
 });

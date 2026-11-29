@@ -11,6 +11,8 @@ export interface CliSession {
   state: GameState;
   /** Angle cible de la raquette (commande en attente), ou null. */
   targetAngle: number | null;
+  /** Position cible du bouclier libre (commande en attente), ou null. */
+  targetPos: { x: number; y: number } | null;
 }
 
 /** Chemin du fichier de session (personnalisable via DEFLECT_SESSION). */
@@ -45,15 +47,28 @@ export function loadSession(seed: number = 1): CliSession {
       const data = JSON.parse(fs.readFileSync(path, 'utf-8'));
       const state = data?.state ?? data;
       if (isGameState(state)) {
-        // Sessions créées avant l'introduction de spawnTimer : reprise propre.
+        // Sessions créées avant l'introduction de spawnTimer / du mode libre :
+        // reprise propre avec les valeurs par défaut.
         if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;
-        return { state, targetAngle: typeof data?.targetAngle === 'number' ? data.targetAngle : null };
+        if (state.mode !== 'free') state.mode = 'circular';
+        if (typeof state.shield?.pos?.x !== 'number' || typeof state.shield?.pos?.y !== 'number') {
+          state.shield = { pos: { x: state.core.pos.x + state.paddle.distance, y: state.core.pos.y } };
+        }
+        const targetPos =
+          typeof data?.targetPos?.x === 'number' && typeof data?.targetPos?.y === 'number'
+            ? { x: data.targetPos.x, y: data.targetPos.y }
+            : null;
+        return {
+          state,
+          targetAngle: typeof data?.targetAngle === 'number' ? data.targetAngle : null,
+          targetPos,
+        };
       }
     } catch {
       // Fichier corrompu : on repart d'une nouvelle partie.
     }
   }
-  return { state: createInitialState(seed), targetAngle: null };
+  return { state: createInitialState(seed), targetAngle: null, targetPos: null };
 }
 
 /** Écrit la session sur disque (atomic write pour éviter les sessions à moitié écrites). */
@@ -64,19 +79,26 @@ export function saveSession(session: CliSession): void {
 }
 
 /**
- * Enregistre un déplacement : angle cible absolu sur l'arc.
+ * Enregistre une commande de déplacement (angle ou position cible).
  * Le mouvement effectif est appliqué par le moteur au pas suivant
- * (orientation instantanée) — la CLI ne contourne pas le moteur.
+ * (orientation instantanée ou vitesse bornée) — la CLI ne contourne
+ * pas le moteur.
  */
 export function applyCommand(session: CliSession, cmd: Command): void {
-  if (cmd.paddleAngle === undefined) return;
-  session.targetAngle = cmd.paddleAngle;
+  if (cmd.paddleAngle !== undefined) session.targetAngle = cmd.paddleAngle;
+  if (cmd.shieldTarget !== undefined) session.targetPos = { ...cmd.shieldTarget };
 }
 
 /** Avance la simulation de n pas (dt fixe), avec la commande en attente. */
 export function advance(session: CliSession, n: number): void {
   const cmd: Command =
-    session.targetAngle === null ? {} : { paddleAngle: session.targetAngle };
+    session.state.mode === 'free'
+      ? session.targetPos === null
+        ? {}
+        : { shieldTarget: session.targetPos }
+      : session.targetAngle === null
+        ? {}
+        : { paddleAngle: session.targetAngle };
   for (let i = 0; i < n && !session.state.gameOver; i++) {
     step(session.state, cmd, DT);
   }
