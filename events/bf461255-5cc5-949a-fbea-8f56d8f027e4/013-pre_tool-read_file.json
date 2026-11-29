@@ -1,0 +1,18 @@
+{
+  "seq": 13,
+  "received_at": "2026-11-29T16:27:44.732978+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "n3KUYvZra",
+    "tool_input": {
+      "file_path": "src/engine/spawner.ts",
+      "limit": 50
+    }
+  }
+}

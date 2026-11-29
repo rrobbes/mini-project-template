@@ -1,0 +1,18 @@
+{
+  "seq": 13,
+  "received_at": "2026-11-29T16:22:49.849446+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "05a7a95e-1bcb-73b8-46c7-bb6ce00e4e86",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\05a7a95e-1bcb-73b8-46c7-bb6ce00e4e86",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "X8MPpAGMz",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls /c/Users/Admin/mini-project-template/src/engine/ && grep -rn \"difficulty\\|level\" /c/Users/Admin/mini-project-template/src/engine/spawner.ts /c/Users/Admin/mini-project-template/src/engine/state.ts 2>/dev/null | head -40"
+    }
+  }
+}

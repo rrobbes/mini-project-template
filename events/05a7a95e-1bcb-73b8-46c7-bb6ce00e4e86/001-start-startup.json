@@ -1,0 +1,15 @@
+{
+  "seq": 1,
+  "received_at": "2026-11-29T16:22:24.241678+00:00",
+  "hook_event_name": "session_start",
+  "event": {
+    "hook_event_name": "session_start",
+    "session_id": "05a7a95e-1bcb-73b8-46c7-bb6ce00e4e86",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\05a7a95e-1bcb-73b8-46c7-bb6ce00e4e86",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "source": "startup",
+    "agent_name": "default",
+    "model": "mistral-large-4-0"
+  }
+}
