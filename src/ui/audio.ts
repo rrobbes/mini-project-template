@@ -29,6 +29,22 @@ export function playBounce(): void {
   osc.stop(t + 0.15);
 }
 
+/** Impact au noyau : perte d'une vie (bip descendant grave, court). */
+export function playHit(): void {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.setValueAtTime(300, t);
+  osc.frequency.exponentialRampToValueAtTime(70, t + 0.16);
+  gain.gain.setValueAtTime(0.22, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.22);
+}
+
 /** Explosion grave au game over (baisse de fréquence + bruit filtré). */
 export function playExplosion(): void {
   if (!ctx) return;

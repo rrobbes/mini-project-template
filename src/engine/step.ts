@@ -1,7 +1,8 @@
 import { GameState, Command } from './types';
 import { makeRng } from './rng';
 import { spawnProjectile, difficulty } from './spawner';
-import { hitPaddle, hitCore, reflect } from './collisions';
+import { hitPaddle, hitCore, reflect, movingTowardCore } from './collisions';
+import { BALANCE } from './balance';
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
 export function step(state: GameState, cmd: Command, dt: number): void {
@@ -20,13 +21,19 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     state.paddle.angle += diff;
   }
 
-  // 2. Spawn de projectiles selon l'intervalle de difficulté
-  const { spawnInterval } = difficulty(state.elapsed);
-  const sinceLast = state.elapsed % spawnInterval;
-  if (sinceLast + dt >= spawnInterval || state.projectiles.length === 0) {
-    const p = spawnProjectile(state, rng);
-    state.projectiles.push(p);
-    state.nextId++;
+  // 2. Spawn de projectiles selon l'intervalle de difficulté.
+  //    Délai de grâce : rien n'arrive pendant les premières secondes, le
+  //    temps de comprendre le jeu et le contrôle. Le compte à rebours
+  //    (plutôt qu'un modulo sur elapsed) garde un rythme régulier même
+  //    quand l'intervalle diminue au fil du temps.
+  if (state.elapsed >= BALANCE.difficulty.gracePeriod) {
+    state.spawnTimer -= dt;
+    if (state.spawnTimer <= 0) {
+      const p = spawnProjectile(state, rng);
+      state.projectiles.push(p);
+      state.nextId++;
+      state.spawnTimer += difficulty(state.elapsed).spawnInterval;
+    }
   }
 
   // 3. Déplacer les projectiles
@@ -35,17 +42,31 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     p.pos.y += p.vel.y * dt;
   }
 
-  // 4. Collisions
+  // 4. Invulnérabilité : décompte du bouclier du noyau après un dégât.
+  if (state.invulnerable > 0) {
+    state.invulnerable = Math.max(0, state.invulnerable - dt);
+  }
+
+  // 5. Collisions
   const survivors: typeof state.projectiles = [];
   for (const p of state.projectiles) {
     if (hitCore(state, p)) {
-      state.gameOver = true;
-      return;
+      // Le projectile atteint le noyau : absorbé, il disparaît.
+      if (state.invulnerable <= 0) {
+        // Un dégât = exactement une vie perdue, puis courte invulnérabilité
+        // pour éviter qu'une salve ne vide toutes les vies d'un coup.
+        state.lives -= 1;
+        state.invulnerable = BALANCE.invulnerability;
+        if (state.lives <= 0) state.gameOver = true;
+      }
+      continue; // projectile détruit dans tous les cas
     }
-    if (hitPaddle(state, p)) {
+    if (hitPaddle(state, p) && movingTowardCore(state, p)) {
+      // Renvoi : le projectile reste en jeu et repart vers l'extérieur.
+      // La garde « se dirige vers le noyau » évite les re-rebonds tant qu'il
+      // traverse la bande de la raquette (le score ne compte qu'une fois).
       reflect(state, p);
       state.score++;
-      continue; // le projectile repart, il reste en jeu
     }
     // Supprimer les projectiles sortis du monde (ex: après rebond raté)
     if (p.pos.x < -50 || p.pos.x > state.worldSize + 50 || p.pos.y < -50 || p.pos.y > state.worldSize + 50) {
@@ -55,6 +76,6 @@ export function step(state: GameState, cmd: Command, dt: number): void {
   }
   state.projectiles = survivors;
 
-  // 5. Temps
+  // 6. Temps
   state.elapsed += dt;
 }

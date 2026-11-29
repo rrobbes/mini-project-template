@@ -1,13 +1,18 @@
 import { GameState, Projectile, WORLD_SIZE, PROJECTILE_RADIUS } from './types';
 import { makeRng } from './rng';
+import { BALANCE } from './balance';
 
 /**
- * Difficulté croissante : vitesse et fréquence augmentent avec le temps.
- * Retourne la vitesse de base et l'intervalle de spawn (en secondes).
+ * Difficulté progressive, pilotée par BALANCE.difficulty :
+ * - vitesse : baseSpeed + speedRamp × temps, plafonnée à maxSpeed ;
+ * - spawn : l'intervalle passe linéairement de baseSpawnInterval à
+ *   minSpawnInterval sur spawnRampTime secondes — pas de saut brutal.
  */
 export function difficulty(elapsed: number): { speed: number; spawnInterval: number } {
-  const speed = 80 + elapsed * 6;          // px/s, accélère avec le temps
-  const spawnInterval = Math.max(0.25, 1.2 - elapsed * 0.03); // spawn de plus en plus fréquent
+  const d = BALANCE.difficulty;
+  const speed = Math.min(d.maxSpeed, d.baseSpeed + elapsed * d.speedRamp);
+  const ramp = Math.min(1, elapsed / d.spawnRampTime);
+  const spawnInterval = d.baseSpawnInterval - (d.baseSpawnInterval - d.minSpawnInterval) * ramp;
   return { speed, spawnInterval };
 }
 

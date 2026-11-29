@@ -10,6 +10,7 @@ import {
   step,
   GameState,
   Command,
+  BALANCE,
   WORLD_SIZE,
   CORE_RADIUS,
   PADDLE_DISTANCE,
@@ -18,7 +19,7 @@ import { mouseCommand } from '../controls/mouse';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
-import { initAudio, playBounce, playExplosion, playUiClick } from './audio';
+import { initAudio, playBounce, playExplosion, playHit, playUiClick } from './audio';
 
 const DT = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
@@ -61,6 +62,7 @@ export class DeflectScene extends Phaser.Scene {
   private paddleFlash = 0;
   private lastAngle = 0;
   private prevThreat = new Map<number, boolean>();
+  private prevLives: number = BALANCE.coreLives;
 
   // ── HUD et écrans ────────────────────────────────────────────────────────
   private hudScore!: Phaser.GameObjects.Text;
@@ -72,6 +74,8 @@ export class DeflectScene extends Phaser.Scene {
   private lastScoreText = '';
   private lastTimeText = '';
   private lastLevelText = '';
+  private lastLives = -1;
+  private lifeDots: Phaser.GameObjects.Image[] = [];
   private best = 0;
 
   // ── Contrôles (souris / webcam) ──────────────────────────────────────────
@@ -186,6 +190,13 @@ export class DeflectScene extends Phaser.Scene {
     this.add
       .text(R, 30, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '21px', color: PALETTE.textDim })
       .setOrigin(0.5);
+    // Vies : une pastille cyan par vie restante, sous le titre.
+    this.lifeDots = Array.from({ length: BALANCE.coreLives }, (_, i) =>
+      this.add
+        .image(R + (i - (BALANCE.coreLives - 1) / 2) * 20, 52, 'particle')
+        .setScale(0.65)
+        .setTint(PALETTE.core),
+    );
     this.add.text(24, 18, 'SCORE', hudStyle(12, PALETTE.textDim)).setAlpha(0.85);
     this.hudScore = this.add.text(24, 32, '0', hudStyle(26, PALETTE.text));
     this.add.text(WORLD_SIZE - 24, 18, 'RECORD', hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
@@ -240,16 +251,23 @@ export class DeflectScene extends Phaser.Scene {
       .text(R, 300, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })
       .setOrigin(0.5);
     const sub = this.add
-      .text(R, 372, 'Protégez le noyau — renvoyez les projectiles', {
+      .text(R, 372, 'Protégez le noyau — renvoyez les projectiles avec le bouclier', {
         fontFamily: FONTS.hud,
         fontSize: '17px',
         color: PALETTE.textDim,
       })
       .setOrigin(0.5);
+    const livesInfo = this.add
+      .text(R, 400, '3 vies — chaque projectile qui touche le noyau en retire une', {
+        fontFamily: FONTS.hud,
+        fontSize: '15px',
+        color: PALETTE.danger,
+      })
+      .setOrigin(0.5);
     const hint = this.add
       .text(
         R,
-        402,
+        428,
         this.defaultControl === 'webcam'
           ? 'Webcam présélectionnée (?control=webcam) — Espace pour démarrer'
           : 'Souris ou webcam : bougez la main devant la caméra pour orienter le bouclier',
@@ -260,9 +278,11 @@ export class DeflectScene extends Phaser.Scene {
         },
       )
       .setOrigin(0.5);
-    const btnMouse = this.makeButton('JOUER · SOURIS', 460, () => void this.startWithControl('mouse'));
-    const btnWebcam = this.makeButton('JOUER · WEBCAM', 528, () => void this.startWithControl('webcam'));
-    this.startScreen = this.add.container(0, 0, [dim, title, sub, hint, btnMouse, btnWebcam]).setAlpha(0);
+    const btnMouse = this.makeButton('JOUER · SOURIS', 466, () => void this.startWithControl('mouse'));
+    const btnWebcam = this.makeButton('JOUER · WEBCAM', 532, () => void this.startWithControl('webcam'));
+    this.startScreen = this.add
+      .container(0, 0, [dim, title, sub, livesInfo, hint, btnMouse, btnWebcam])
+      .setAlpha(0);
     this.tweens.add({ targets: this.startScreen, alpha: 1, duration: 400 });
   }
 
@@ -374,13 +394,15 @@ export class DeflectScene extends Phaser.Scene {
     for (const img of this.projectiles.values()) img.destroy();
     this.projectiles.clear();
     this.prevThreat.clear();
+    this.prevLives = BALANCE.coreLives;
     this.trailHistory = [];
     this.paddleFlash = 0;
     this.accumulator = 0;
     this.state = createInitialState(this.seed++);
+    this.lastLives = -1; // force le HUD à repeindre les pastilles de vies
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
-    this.coreGlow.setAlpha(0.5).setScale(0.55);
+    this.coreGlow.setTint(PALETTE.core).setAlpha(0.5).setScale(0.55);
     this.cameras.main.resetFX();
     this.phase = 'playing';
   }
@@ -436,7 +458,48 @@ export class DeflectScene extends Phaser.Scene {
       if (prev === true && now === false) this.onIntercept(p.pos.x, p.pos.y);
       this.prevThreat.set(p.id, now);
     }
+    if (this.state.lives < this.prevLives) this.onDamage();
+    this.prevLives = this.state.lives;
     if (this.state.gameOver && this.phase === 'playing') this.onGameOver();
+  }
+
+  /** Le noyau vient de perdre une vie : flash, secousse, particules, « -1 ». */
+  private onDamage(): void {
+    const { x, y } = this.state.core.pos;
+    playHit();
+    this.cameras.main.shake(120, 0.004);
+
+    // Flash rouge du noyau, puis retour au cyan.
+    this.coreGlow.setTint(PALETTE.threat).setAlpha(0.85);
+    this.time.delayedCall(260, () => {
+      if (this.phase !== 'gameover') this.coreGlow.setTint(PALETTE.core).setAlpha(0.5);
+    });
+
+    // Éclat de particules rouges à l'impact.
+    const burst = this.add.particles(x, y, 'particle', {
+      speed: { min: 80, max: 260 },
+      lifespan: 480,
+      scale: { start: 1.2, end: 0 },
+      quantity: 16,
+      tint: PALETTE.threat,
+      blendMode: Phaser.BlendModes.ADD,
+      emitting: false,
+    });
+    burst.explode(16, x, y);
+    this.time.delayedCall(750, () => burst.destroy());
+
+    // Texte flottant « -1 ».
+    const minus = this.add
+      .text(x, y - CORE_RADIUS - 10, '-1', { fontFamily: FONTS.hud, fontSize: '18px', color: PALETTE.danger, fontStyle: '700' })
+      .setOrigin(0.5);
+    this.tweens.add({
+      targets: minus,
+      y: minus.y - 30,
+      alpha: 0,
+      duration: 600,
+      ease: 'Cubic.easeOut',
+      onComplete: () => minus.destroy(),
+    });
   }
 
   // ── Effets ───────────────────────────────────────────────────────────────
@@ -538,6 +601,12 @@ export class DeflectScene extends Phaser.Scene {
     this.coreGlow.setScale(0.55 * (1 + Math.sin(t * 1.6) * 0.08)); // halo
     this.coreRingA.rotation = t * 0.6;                             // anneaux
     this.coreRingB.rotation = -t * 0.4;
+    // Invulnérabilité : clignotement lent du noyau, lisible sans masquer les projectiles.
+    if (this.phase === 'playing' && this.state.invulnerable > 0) {
+      this.coreGroup.setAlpha(0.45 + 0.4 * (0.5 + 0.5 * Math.sin(t * 14)));
+    } else if (this.phase === 'playing') {
+      this.coreGroup.setAlpha(1);
+    }
   }
 
   private renderGame(alpha: number, dt: number): void {
@@ -637,6 +706,13 @@ export class DeflectScene extends Phaser.Scene {
     if (level !== this.lastLevelText) {
       this.hudLevel.setText(level);
       this.lastLevelText = level;
+    }
+    if (this.state.lives !== this.lastLives) {
+      this.lastLives = this.state.lives;
+      this.lifeDots.forEach((dot, i) => {
+        const alive = i < this.state.lives;
+        dot.setAlpha(alive ? 0.9 : 0.12).setScale(alive ? 0.65 : 0.45);
+      });
     }
   }
 
