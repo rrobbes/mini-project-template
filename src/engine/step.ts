@@ -1,6 +1,6 @@
 import { GameState, Command, Vec2 } from './types';
 import { makeRng } from './rng';
-import { spawnProjectile, difficulty } from './spawner';
+import { spawnProjectile, difficulty, gracePeriod } from './spawner';
 import { hitPaddle, hitCore, reflect, movingTowardCore, hitShield } from './collisions';
 import { BALANCE } from './balance';
 
@@ -11,8 +11,8 @@ import { BALANCE } from './balance';
 function clampShieldTarget(state: GameState, target: Vec2): Vec2 {
   const { arenaMargin, minCoreDistance } = BALANCE.freeShield;
   const m = arenaMargin + BALANCE.freeShield.halfLength;
-  const x = Math.max(m, Math.min(state.worldSize - m, target.x));
-  const y = Math.max(m, Math.min(state.worldSize - m, target.y));
+  const x = Math.max(m, Math.min(state.world.width - m, target.x));
+  const y = Math.max(m, Math.min(state.world.height - m, target.y));
   const dx = x - state.core.pos.x;
   const dy = y - state.core.pos.y;
   const dist = Math.hypot(dx, dy);
@@ -67,8 +67,8 @@ function moveShield(state: GameState, target: Vec2, dt: number): void {
 
   // Bornes de l'arène (marge + demi-longueur du bouclier).
   const m = arenaMargin + halfLength;
-  pos.x = Math.max(m, Math.min(state.worldSize - m, nx));
-  pos.y = Math.max(m, Math.min(state.worldSize - m, ny));
+  pos.x = Math.max(m, Math.min(state.world.width - m, nx));
+  pos.y = Math.max(m, Math.min(state.world.height - m, ny));
 }
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
@@ -96,13 +96,13 @@ export function step(state: GameState, cmd: Command, dt: number): void {
   //    temps de comprendre le jeu et le contrôle. Le compte à rebours
   //    (plutôt qu'un modulo sur elapsed) garde un rythme régulier même
   //    quand l'intervalle diminue au fil du temps.
-  if (state.elapsed >= BALANCE.difficulty.gracePeriod) {
+  if (state.elapsed >= gracePeriod(state.level)) {
     state.spawnTimer -= dt;
     if (state.spawnTimer <= 0) {
       const p = spawnProjectile(state, rng);
       state.projectiles.push(p);
       state.nextId++;
-      state.spawnTimer += difficulty(state.elapsed).spawnInterval;
+      state.spawnTimer += difficulty(state.elapsed, state.level).spawnInterval;
     }
   }
 
@@ -142,7 +142,7 @@ export function step(state: GameState, cmd: Command, dt: number): void {
       state.score++;
     }
     // Supprimer les projectiles sortis du monde (ex: après rebond raté)
-    if (p.pos.x < -50 || p.pos.x > state.worldSize + 50 || p.pos.y < -50 || p.pos.y > state.worldSize + 50) {
+    if (p.pos.x < -50 || p.pos.x > state.world.width + 50 || p.pos.y < -50 || p.pos.y > state.world.height + 50) {
       continue;
     }
     survivors.push(p);

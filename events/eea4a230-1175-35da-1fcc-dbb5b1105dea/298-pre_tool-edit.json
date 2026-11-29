@@ -1,0 +1,27 @@
+{
+  "seq": 298,
+  "received_at": "2026-11-29T14:32:11.642328+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "lFtDz54ft",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/__tests__/difficulty.test.ts",
+      "old_string": [
+        "import { describe, expect, it } from 'vitest';",
+        "import { createInitialState, step, BALANCE } from '../index';",
+        "import { difficulty } from '../spawner';"
+      ],
+      "new_string": [
+        "import { describe, expect, it } from 'vitest';",
+        "import { createInitialState, step, BALANCE } from '../index';",
+        "import { difficulty, gracePeriod } from '../spawner';"
+      ]
+    }
+  }
+}

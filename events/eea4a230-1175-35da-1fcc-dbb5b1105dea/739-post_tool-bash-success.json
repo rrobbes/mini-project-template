@@ -1,0 +1,52 @@
+{
+  "seq": 739,
+  "received_at": "2026-11-29T15:18:01.813118+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "u8tHX1JUk",
+    "tool_input": {
+      "timeout": 120,
+      "command": "sleep 3; cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/debug-sizes.mjs ./dbg.tmp.mjs && timeout 150 node dbg.tmp.mjs 2>&1 | tail -40; rm -f dbg.tmp.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sleep 3; cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/debug-sizes.mjs ./dbg.tmp.mjs && timeout 150 node dbg.tmp.mjs 2>&1 | tail -40; rm -f dbg.tmp.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "=== 1366x640 ===",
+        "world: {\"width\":1366,\"height\":640} canvas: {\"x\":0,\"y\":0,\"w\":1366,\"h\":640} core@screen: {\"x\":683,\"y\":320} center: {\"x\":683,\"y\":320}",
+        "overlaps: [\"EASY x NORMAL\",\"EASY x PLAY · MOUSE\",\"NORMAL x HARD\",\"NORMAL x PLAY · MOUSE\",\"HARD x PLAY · MOUSE\",\"PLAY · MOUSE x PLAY · WEBCAM\",\"MODE: CIRCULAR PADDLE x SETTINGS\"]",
+        "buttons: [\"EASY@541,384 180x44\",\"NORMAL@683,384 180x44\",\"HARD@825,384 180x44\",\"PLAY · MOUSE@683,430 229x54\",\"PLAY · WEBCAM@683,480 253x54\",\"MODE: CIRCULAR PADDLE@683,555 364x54\",\"SETTINGS@683,602 181x54\"]",
+        "phase: playing angle droite: 0.00 (attendu ~0) angle haut: -1.57 (attendu ~-1.57) pointerWorld: {\"x\":683,\"y\":120}",
+        "errors: []",
+        "",
+        "=== 1920x1080 ===",
+        "world: {\"width\":1920,\"height\":1080} canvas: {\"x\":0,\"y\":0,\"w\":1920,\"h\":1080} core@screen: {\"x\":960,\"y\":540} center: {\"x\":960,\"y\":540}",
+        "overlaps: [\"EASY x NORMAL\",\"NORMAL x HARD\"]",
+        "buttons: [\"EASY@818,648 180x44\",\"NORMAL@960,648 180x44\",\"HARD@1102,648 180x44\",\"PLAY · MOUSE@960,726 229x54\",\"PLAY · WEBCAM@960,810 253x54\",\"MODE: CIRCULAR PADDLE@960,937 364x54\",\"SETTINGS@960,1015 181x54\"]",
+        "phase: playing angle droite: 0.00 (attendu ~0) angle haut: -1.57 (attendu ~-1.57) pointerWorld: {\"x\":960,\"y\":340}",
+        "errors: []",
+        "",
+        "=== 800x600 ===",
+        "world: {\"width\":800,\"height\":600} canvas: {\"x\":0,\"y\":0,\"w\":800,\"h\":600} core@screen: {\"x\":400,\"y\":300} center: {\"x\":400,\"y\":300}",
+        "overlaps: [\"EASY x NORMAL\",\"EASY x PLAY · MOUSE\",\"NORMAL x HARD\",\"NORMAL x PLAY · MOUSE\",\"HARD x PLAY · MOUSE\",\"PLAY · MOUSE x PLAY · WEBCAM\",\"MODE: CIRCULAR PADDLE x SETTINGS\"]",
+        "buttons: [\"EASY@258,360 180x44\",\"NORMAL@400,360 180x44\",\"HARD@542,360 180x44\",\"PLAY · MOUSE@400,404 229x54\",\"PLAY · WEBCAM@400,450 253x54\",\"MODE: CIRCULAR PADDLE@400,521 364x54\",\"SETTINGS@400,564 181x54\"]",
+        "phase: playing angle droite: 0.00 (attendu ~0) angle haut: -1.57 (attendu ~-1.57) pointerWorld: {\"x\":400,\"y\":100}",
+        "errors: []",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 18248
+  }
+}

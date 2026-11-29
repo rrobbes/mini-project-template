@@ -1,0 +1,18 @@
+{
+  "seq": 868,
+  "received_at": "2026-11-29T15:38:03.081451+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "CkyGnhp4p",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ ; cd /home/amine/3A/Projet_Agentic/mini-project-template && (nohup npx vite --port 5174 --strictPort > /tmp/vite2.log 2>&1 &) ; sleep 4; curl -s -o /dev/null -w \"5174: %{http_code}\\n\" http://localhost:5174/"
+    }
+  }
+}

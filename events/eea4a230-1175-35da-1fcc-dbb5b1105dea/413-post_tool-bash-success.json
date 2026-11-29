@@ -1,0 +1,74 @@
+{
+  "seq": 413,
+  "received_at": "2026-11-29T14:39:31.426070+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nC2wkOodW",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && python3 -c \"",
+        "import json,re",
+        "raw=open('/tmp/vc2.json').read()",
+        "# le fichier peut contenir des logs avant le JSON",
+        "start=raw.find('{')",
+        "d=json.loads(raw[start:])",
+        "for k in ['consoleErrors','pageErrors','loaded','dpr','fps','phaseStart','phasePlaying','scoreObserved','paddleFollowedMouse','gameOverReached']:",
+        "    print(k,'=',d.get(k))",
+        "print('screens:', {k:(v if not isinstance(v,dict) else {kk:vv for kk,vv in v.items()}) for k,v in d.get('screens',{}).items()})",
+        "\" 2>&1 | head -20; grep -n \"gameOverReached\\|consoleErrors\\|pageErrors\" scripts/visual-check.mjs | head"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && python3 -c \"",
+        "import json,re",
+        "raw=open('/tmp/vc2.json').read()",
+        "# le fichier peut contenir des logs avant le JSON",
+        "start=raw.find('{')",
+        "d=json.loads(raw[start:])",
+        "for k in ['consoleErrors','pageErrors','loaded','dpr','fps','phaseStart','phasePlaying','scoreObserved','paddleFollowedMouse','gameOverReached']:",
+        "    print(k,'=',d.get(k))",
+        "print('screens:', {k:(v if not isinstance(v,dict) else {kk:vv for kk,vv in v.items()}) for k,v in d.get('screens',{}).items()})",
+        "\" 2>&1 | head -20; grep -n \"gameOverReached\\|consoleErrors\\|pageErrors\" scripts/visual-check.mjs | head"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "consoleErrors = None",
+        "pageErrors = None",
+        "loaded = True",
+        "dpr = None",
+        "fps = avg 48.2 / min 37.8",
+        "phaseStart = None",
+        "phasePlaying = None",
+        "scoreObserved = None",
+        "paddleFollowedMouse = True",
+        "gameOverReached = None",
+        "screens: {}",
+        "16:  consoleErrors: [],",
+        "17:  pageErrors: [],",
+        "28:  gameOverReached: false,",
+        "93:  if (msg.type() === 'error') report.consoleErrors.push(msg.text());",
+        "95:page.on('pageerror', (err) => report.pageErrors.push(String(err)));",
+        "174:    report.gameOverReached = true;",
+        "176:    report.gameOverReached = false;",
+        "191:  errors: report.consoleErrors.length + report.pageErrors.length,",
+        "193:  phases: `${report.phaseStart} -> ${report.phasePlaying} | gameover=${report.gameOverReached}`,",
+        "205:  report.consoleErrors.length === 0 &&",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 4204
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 787,
+  "received_at": "2026-11-29T15:28:30.902944+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sAFSUZvds",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | tail -1 && echo TSC-OK && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc8.json 2>&1; echo \"visual exit=$?\"; grep -E '\"loaded\"|\"errors\"|\"phases\"|paddleFollowed' /tmp/vc8.json | head -6"
+    }
+  }
+}

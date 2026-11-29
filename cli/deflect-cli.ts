@@ -5,9 +5,10 @@
 //   shield <x> <y>        fixe la position cible du bouclier (mode libre)
 //   mode <circular|free>  change de mode (repart d'une nouvelle partie)
 //   step [n]              avance la simulation de n pas (défaut 1, 1 pas = 1/60 s)
-//   reset [circular|free] repart d'une nouvelle partie (mode défaut : circulaire)
+//   reset [circular|free] [niveau 1-3]  repart d'une nouvelle partie
+//                                       (mode défaut : circulaire, niveau défaut : 2)
 // Fichier de session : .deflect-session.json (ou $DEFLECT_SESSION).
-import { createInitialState, GameMode } from '../src/engine';
+import { createInitialState, GameMode, clampLevel, BALANCE } from '../src/engine';
 import { advance, applyCommand, loadSession, saveSession } from '../src/controls/cli';
 
 const args = process.argv.slice(2);
@@ -65,12 +66,13 @@ switch (cmd) {
   }
   case 'reset': {
     const mode = parseMode(args[1]) ?? 'circular';
-    const fresh = { state: createInitialState(1, mode), targetAngle: null, targetPos: null };
+    const level = args[2] !== undefined ? clampLevel(parseInt(args[2], 10) || BALANCE.defaultLevel) : BALANCE.defaultLevel;
+    const fresh = { state: createInitialState(1, mode, level), targetAngle: null, targetPos: null };
     saveSession(fresh);
-    console.log(JSON.stringify({ ok: true, mode }));
+    console.log(JSON.stringify({ ok: true, mode, level: fresh.state.level }));
     break;
   }
   default:
-    console.log('Usage: deflect-cli <state|move <angle>|shield <x> <y>|mode <circular|free>|step [n]|reset [circular|free]>');
+    console.log('Usage: deflect-cli <state|move <angle>|shield <x> <y>|mode <circular|free>|step [n]|reset [circular|free] [niveau 1-3]>');
     process.exit(cmd ? 1 : 0);
 }

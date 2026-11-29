@@ -34,4 +34,24 @@ export const BALANCE = {
     /** Durée de la rampe de fréquence : de l'intervalle initial au plancher (s). */
     spawnRampTime: 90,
   },
+  /** Niveau choisi au départ par défaut (2 = normal). */
+  defaultLevel: 2,
+  /**
+   * Niveaux de difficulté choisis à l'écran de départ (index 0 = niveau 1).
+   * Multiplicateurs appliqués à la courbe de base : vitesse, intervalle de
+   * spawn, et bonus/malus sur le délai de grâce.
+   */
+  levels: [
+    { speedMult: 0.8, spawnMult: 1.4, graceBonus: 1.5 }, // 1 — facile
+    { speedMult: 1, spawnMult: 1, graceBonus: 0 }, // 2 — normal
+    { speedMult: 1.35, spawnMult: 0.7, graceBonus: -0.5 }, // 3 — difficile
+  ] as const,
 } as const;
+
+/** Niveau par défaut (normal). */
+export const DEFAULT_LEVEL = BALANCE.defaultLevel;
+
+/** Ramène un niveau demandé dans [1, BALANCE.levels.length]. */
+export function clampLevel(level: number): number {
+  return Math.max(1, Math.min(BALANCE.levels.length, Math.round(level)));
+}

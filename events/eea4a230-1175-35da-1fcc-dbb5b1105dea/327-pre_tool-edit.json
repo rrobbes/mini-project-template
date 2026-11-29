@@ -1,0 +1,33 @@
+{
+  "seq": 327,
+  "received_at": "2026-11-29T14:35:03.818719+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "yX9DaN7Nb",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "  private setControlMode(mode: ControlMode): void {",
+        "    this.controlMode = mode;",
+        "    this.hudControl.setText(",
+        "      `${mode === 'webcam' ? 'WEBCAM' : 'SOURIS'} · ${this.gameMode === 'free' ? 'BOUCLIER LIBRE' : 'CIRCULAIRE'}`,",
+        "    );",
+        "  }"
+      ],
+      "new_string": [
+        "  private setControlMode(mode: ControlMode): void {",
+        "    this.controlMode = mode;",
+        "    const ctrl = mode === 'webcam' ? t('hud.control.webcam') : t('hud.control.mouse');",
+        "    const md = this.gameMode === 'free' ? t('hud.mode.free') : t('hud.mode.circular');",
+        "    this.hudControl.setText(`${ctrl} · ${md}`);",
+        "  }"
+      ]
+    }
+  }
+}

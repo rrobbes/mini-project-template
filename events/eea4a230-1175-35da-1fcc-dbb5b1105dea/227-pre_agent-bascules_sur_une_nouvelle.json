@@ -1,0 +1,15 @@
+{
+  "seq": 227,
+  "received_at": "2026-11-29T14:25:01.206332+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-0ac8d6b00c31d5354e5373367e396953",
+    "prompt": "bascules sur une nouvelle branche de feat/difficulty améliore le front de l'application, les bouttons ne sont pas tous en bonne taille pour leur texte, rends le jeu jouable sur l'écran entière, et ajoutes un choix de niveau au débu ainsi que le choix de langue dans les paramètres"
+  }
+}

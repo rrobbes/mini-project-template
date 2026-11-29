@@ -1,0 +1,37 @@
+{
+  "seq": 815,
+  "received_at": "2026-11-29T15:33:38.142152+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-883ee50838df889fc07aeae561d390c8",
+    "response_text": [
+      "Corrigé et vérifié. Voici ce qui cassait et ce que j'ai fixé :",
+      "",
+      "## Les deux vrais bugs",
+      "",
+      "1. **Boutons superposés** — deux causes :",
+      "   - `layoutToggleRow` calculait les largeurs avec `min 120 px` mais `makeButton` fabriquait des boutons de `min 180 px` → les boutons EASY/NORMAL/HARD se chevauchaient horizontalement (même à 1920×1080). Corrigé : une seule règle de largeur `btnWidth()` utilisée partout.",
+      "   - Les positions verticales en fractions de la hauteur (0.6H, 0.6725H…) deviennent plus petites que la hauteur fixe des boutons (54 px) sur les écrans peu hauts → chevauchement vertical à 640/600 px de haut. Corrigé : les 4 écrans (départ, paramètres, game over, pause) utilisent maintenant un empilement adaptatif `stackY()` — centré verticalement, gap compressé sur les petits écrans, **plus jamais de chevauchement**.",
+      "",
+      "2. **Clics qui ne lancent pas le jeu** — à cause des chevauchements, le clic sur « PLAY » tombait sur le bouton du dessus. Vérifié avec de vrais clics souris : HARD → niveau 3, SETTINGS → paramètres, BACK → retour, PLAY·MOUSE → partie lancée.",
+      "",
+      "3. Bonus : guard `onResize` si la scène n'est pas encore prête, et `pointerWorld` remis à (0,0) (comme le pointer Phaser) pour ne pas fausser le premier angle.",
+      "",
+      "## Vérifications (tout en headless Firefox)",
+      "",
+      "- **6 tailles testées** : 1366×640, 800×600, 1920×1080, 1280×720 avec DPR 2 (retina), 900×1200 (portrait), + resize 1000×500 après chargement → **0 chevauchement de boutons**, noyau parfaitement centré, monde = taille fenêtre exacte, 0 erreur console.",
+      "- **Contrôle souris** à chaque taille : souris à droite → angle 0.00, en haut → -1.57. Le jeu répond partout.",
+      "- `npm test` **87/87**, `tsc` vert, `vite build` vert.",
+      "- `visual-check.mjs` **exit 0** (`paddleFollowedMouse: true`), `health-check.mjs` **6/6**, `mode-check.mjs` **11/11** — leurs clics passent maintenant par libellé de bouton (plus de coordonnées en dur), donc ils ne casseront plus si le layout bouge.",
+      "- Captures d'écran relues à 1366×640 : plein écran rectangulaire, boutons bien espacés et lisibles.",
+      "",
+      "Le fix est noté dans `PROGRESS.md` (N8). Toujours sur `feat/difficulty`, non commité. Si tu vois encore un décalage chez toi, dis-moi la taille de ta fenêtre (ou envoie une capture) — mais à 640 px de haut et moins c'est maintenant testé et propre."
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 660,
+  "received_at": "2026-11-29T15:06:14.535226+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eGYGlJrqW",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc2.json 2>&1; echo \"health exit=$?\"; tail -3 /tmp/hc2.json; timeout 170 node scripts/mode-check.mjs http://localhost:5173 > /tmp/mc2.json 2>&1; echo \"mode exit=$?\"; tail -3 /tmp/mc2.json"
+    }
+  }
+}

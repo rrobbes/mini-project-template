@@ -1,0 +1,42 @@
+{
+  "seq": 478,
+  "received_at": "2026-11-29T14:46:16.581182+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "5kuMhTQE7",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "new_string": [
+        "- **Version actuelle** : `v0.1` jouable **+ rework visuel v0.2 « Neon Cyber /",
+        "  Cosmic Energy »** **+ contrôle webcam** (MediaPipe + fallback souris)",
+        "  **+ vies du noyau (3), invulnérabilité et difficulté progressive** (v0.3,",
+        "  fusionnée) **+ mode « Bouclier libre »** (v0.4, fusionnée). En cours sur la",
+        "  branche **`feat/difficulty`** (non fusionnée) : **niveaux de difficulté",
+        "  (3 niveaux au départ), i18n FR/EN avec écran paramètres, interface plein",
+        "  écran et boutons à taille automatique** (v0.5, voir ci-dessous)."
+      ],
+      "old_string": [
+        "- **Version actuelle** : `v0.1` jouable **+ rework visuel v0.2 « Neon Cyber /",
+        "  Cosmic Energy »** **+ contrôle webcam** (MediaPipe + fallback souris)",
+        "  **+ vies du noyau (3), invulnérabilité et difficulté progressive** (v0.3,",
+        "  fusionnée). En cours sur la branche **`feat/free-shield-mode`** (non",
+        "  fusionnée) : **second mode jouable « Bouclier libre »** — décision D1",
+        "  débloquée, les deux styles de contrôle existent côte à côte."
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "lines_changed": 7,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 90
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "seq": 873,
+  "received_at": "2026-11-29T15:38:30.047428+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "izsAIrEnE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && sed 's|localhost:5173|localhost:5173|' /tmp/verify-center.mjs > verify.tmp.mjs && timeout 100 node verify.tmp.mjs 2>&1 | tail -12; rm -f verify.tmp.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && sed 's|localhost:5173|localhost:5173|' /tmp/verify-center.mjs > verify.tmp.mjs && timeout 100 node verify.tmp.mjs 2>&1 | tail -12; rm -f verify.tmp.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "objets: {\"world\":{\"width\":1366,\"height\":640},\"CX\":683,\"CY\":320,\"coreGroup\":{\"x\":683,\"y\":320},\"coreGlow\":{\"x\":683,\"y\":320},\"ringsImg\":{\"x\":683,\"y\":320}}",
+        "souris haut -> angle: -1.57 bouclier attendu à: 683 200 (haut si y < 320 )",
+        "pixel au bouclier (haut): [ 221, 249, 254, 255 ]  pixel au centre noyau: [ 199, 240, 247, 255 ]  pixel là où était le bug (bas, y=CX): [ 0, 0, 0, 0 ]",
+        "souris droite -> angle: 0.00 bouclier à: 803 320 pixel: [ 221, 249, 254, 255 ]",
+        "errors: []",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 13471
+  }
+}

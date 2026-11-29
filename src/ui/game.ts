@@ -15,19 +15,20 @@ import {
   WORLD_SIZE,
   CORE_RADIUS,
   PADDLE_DISTANCE,
+  clampLevel,
 } from '../engine';
 import { mouseCommand, freeMouseCommand } from '../controls/mouse';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
-import { initAudio, playBounce, playExplosion, playHit, playUiClick } from './audio';
+import { initAudio, isSoundEnabled, setSoundEnabled, playBounce, playExplosion, playHit, playUiClick } from './audio';
+import { t, getLang, setLang, Lang } from './i18n';
 
 const DT = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
-const R = WORLD_SIZE / 2;
 const BEST_KEY = 'deflect.best';
 
-type Phase = 'start' | 'playing' | 'gameover';
+type Phase = 'start' | 'settings' | 'playing' | 'paused' | 'gameover';
 type ControlMode = 'mouse' | 'webcam';
 
 /** Un projectile menace-t-il le noyau (s'en rapproche) ? Purement visuel. */
@@ -40,6 +41,18 @@ function isThreat(state: GameState, id: number): boolean {
 }
 
 export class DeflectScene extends Phaser.Scene {
+  // ── Monde courant (plein écran, rectangulaire) ───────────────────────────
+  private W = WORLD_SIZE;
+  private H = WORLD_SIZE;
+  /** Centre du monde en x (mis à jour à chaque changement de taille). */
+  private get CX(): number {
+    return this.W / 2;
+  }
+  /** Centre du monde en y — ne PAS confondre avec CX sur un écran non carré. */
+  private get CY(): number {
+    return this.H / 2;
+  }
+
   // ── Simulation (lecture seule) ────────────────────────────────────────────
   private state!: GameState;
   private accumulator = 0;
@@ -47,6 +60,8 @@ export class DeflectScene extends Phaser.Scene {
   private phase: Phase = 'start';
   /** Mode de jeu choisi à l'écran de départ (décision D1 : les deux existent). */
   private gameMode: GameMode = 'circular';
+  /** Niveau de difficulté choisi à l'écran de départ (1..N, voir BALANCE.levels). */
+  private level: number = BALANCE.defaultLevel;
 
   // État interpolé pour le rendu (état juste avant le dernier pas).
   private prevAngle = 0;
@@ -69,18 +84,33 @@ export class DeflectScene extends Phaser.Scene {
   private prevLives: number = BALANCE.coreLives;
 
   // ── HUD et écrans ────────────────────────────────────────────────────────
+  private hudScoreLabel!: Phaser.GameObjects.Text;
   private hudScore!: Phaser.GameObjects.Text;
+  private hudBestLabel!: Phaser.GameObjects.Text;
   private hudBest!: Phaser.GameObjects.Text;
   private hudTime!: Phaser.GameObjects.Text;
   private hudLevel!: Phaser.GameObjects.Text;
   private startScreen?: Phaser.GameObjects.Container;
+  private settingsScreen?: Phaser.GameObjects.Container;
   private overScreen?: Phaser.GameObjects.Container;
+  private levelButtons: Phaser.GameObjects.Container[] = [];
+  private langButtons: Phaser.GameObjects.Container[] = [];
   private lastScoreText = '';
   private lastTimeText = '';
   private lastLevelText = '';
+  private lastLang = '';
   private lastLives = -1;
   private lifeDots: Phaser.GameObjects.Image[] = [];
   private best = 0;
+
+  // ── Fond plein écran ─────────────────────────────────────────────────────
+  private bgRect!: Phaser.GameObjects.Rectangle;
+  private bgGlow!: Phaser.GameObjects.Image;
+  private bgStars!: Phaser.GameObjects.Image;
+  private gridImg!: Phaser.GameObjects.Image;
+  private ringsImg!: Phaser.GameObjects.Image;
+  private pauseScreen?: Phaser.GameObjects.Container;
+  private soundButtons: Phaser.GameObjects.Container[] = [];
 
   // ── Contrôles (souris / webcam) ──────────────────────────────────────────
   private controlMode: ControlMode = 'mouse';
@@ -89,9 +119,20 @@ export class DeflectScene extends Phaser.Scene {
   private starting = false;
   private hudControl!: Phaser.GameObjects.Text;
   private toast?: Phaser.GameObjects.Text;
+  /**
+   * Dernière position de la souris en coordonnées jeu, suivie sur toute la
+   * fenêtre (window) et pas seulement sur le canvas carré : toute la zone
+   * d'écran reste jouable, même dans les bandes autour du canvas (Scale.FIT).
+   */
+  private pointerWorld = { x: 0, y: 0 };
 
   constructor() {
     super('deflect');
+  }
+
+  /** Monde d'une nouvelle partie = taille courante de la fenêtre (plein écran). */
+  private currentWorld(): { width: number; height: number } {
+    return { width: this.scale.gameSize.width, height: this.scale.gameSize.height };
   }
 
   create(): void {
@@ -103,36 +144,105 @@ export class DeflectScene extends Phaser.Scene {
     if (new URLSearchParams(window.location.search).get('mode') === 'free') {
       this.gameMode = 'free';
     }
-    buildTextures(this);
     this.loadBest();
+    // Le monde affiché = la fenêtre entière (Scale.RESIZE, canvas plein écran).
+    this.state = createInitialState(this.seed++, this.gameMode, this.level, this.currentWorld());
+    this.W = this.state.world.width;
+    this.H = this.state.world.height;
+    buildTextures(this, this.scale.gameSize.width, this.scale.gameSize.height); // fonds écran
+    buildTextures(this, this.W, this.H); // arène
     this.buildArena();
     this.buildCore();
     this.paddleGfx = this.add.graphics();
     this.trailGfx = this.add.graphics();
     this.buildHud();
-    this.state = createInitialState(this.seed++, this.gameMode);
     this.showStartScreen();
 
     // Clic n'importe où : initialise l'audio (politique d'autoplay),
-    // espace : démarrage rapide avec le contrôle par défaut.
+    // espace : démarrage rapide avec le contrôle par défaut,
+    // Échap / P : pause pendant la partie.
     this.input.on('pointerdown', () => initAudio());
     this.input.keyboard?.on('keydown-SPACE', () => {
       if (this.phase === 'start') void this.startWithControl(this.defaultControl);
     });
+    this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
+    this.input.keyboard?.on('keydown-P', () => this.togglePause());
+    // Souris suivie sur toute la fenêtre : jouable partout, pas seulement sur
+    // une zone carrée.
+    window.addEventListener('pointermove', (e) => {
+      this.pointerWorld = this.toGameCoords(e.clientX, e.clientY);
+    });
+    this.scale.on('resize', () => this.onResize());
+  }
+
+  /** Convertit une position client (fenêtre) en coordonnées jeu du monde courant. */
+  private toGameCoords(clientX: number, clientY: number): { x: number; y: number } {
+    const rect = this.game.canvas.getBoundingClientRect();
+    return {
+      x: (clientX - rect.left) * (this.W / rect.width),
+      y: (clientY - rect.top) * (this.H / rect.height),
+    };
+  }
+
+  /**
+   * Redimensionnement de la fenêtre : les fonds couvrent toujours tout
+   * l'écran ; en cours de partie, la caméra couvre le monde (zoom + centrage) ;
+   * au menu, le monde reprend la taille de la fenêtre et l'écran est recréé.
+   */
+  private onResize(): void {
+    if (!this.bgRect) return; // scène pas encore prête (resize au boot)
+    const gs = this.scale.gameSize;
+    this.layoutBackground();
+    if (this.phase === 'playing' || this.phase === 'paused') {
+      const z = Math.max(gs.width / this.W, gs.height / this.H);
+      this.cameras.main.setZoom(z);
+      this.cameras.main.centerOn(this.W / 2, this.H / 2);
+      if (this.phase === 'playing') this.pauseGame();
+      return;
+    }
+    this.W = gs.width;
+    this.H = gs.height;
+    this.cameras.main.setZoom(1);
+    this.cameras.main.centerOn(this.W / 2, this.H / 2);
+    this.state = createInitialState(this.seed, this.gameMode, this.level, { width: gs.width, height: gs.height });
+    this.relayoutArena();
+    if (this.phase === 'start' && this.startScreen) {
+      this.startScreen.destroy();
+      this.startScreen = undefined;
+      this.showStartScreen();
+    } else if (this.phase === 'settings' && this.settingsScreen) {
+      this.settingsScreen.destroy();
+      this.settingsScreen = undefined;
+      this.showSettingsScreen();
+    } else if (this.phase === 'gameover' && this.overScreen) {
+      this.overScreen.destroy();
+      this.overScreen = undefined;
+      this.showGameOverScreen();
+    }
   }
 
   // ── Construction des couches visuelles ───────────────────────────────────
 
   private buildArena(): void {
-    this.add.image(R, R, 'bg-glow');
-    const stars = this.add.image(R, R, 'starfield').setScale(1.15).setAlpha(0.9);
-    this.add.image(R, R, 'grid');
-    this.add.image(R, R, 'rings');
+    // Fonds plein écran (taille fenêtre) + arène (taille du monde courant).
+    const gs = this.scale.gameSize;
+    this.bgRect = this.add.rectangle(this.W / 2, this.H / 2, gs.width, gs.height, 0x050811).setDepth(-10);
+    this.bgGlow = this.add
+      .image(this.W / 2, this.H / 2, `bg-glow@${gs.width}x${gs.height}`)
+      .setDepth(-9)
+      .setDisplaySize(gs.width, gs.height);
+    this.bgStars = this.add
+      .image(this.W / 2, this.H / 2, `starfield@${gs.width}x${gs.height}`)
+      .setAlpha(0.9)
+      .setDepth(-8)
+      .setDisplaySize(gs.width * 1.15, gs.height * 1.15);
+    this.gridImg = this.add.image(this.W / 2, this.H / 2, `grid@${this.W}x${this.H}`).setDepth(-7);
+    this.ringsImg = this.add.image(this.W / 2, this.H / 2, `rings@${this.W}x${this.H}`).setDepth(-7);
     // Léger mouvement parallaxe du champ d'étoiles.
     this.tweens.add({
-      targets: stars,
-      x: R - 10,
-      y: R - 6,
+      targets: this.bgStars,
+      x: this.W / 2 - 10,
+      y: this.H / 2 - 6,
       duration: 9000,
       yoyo: true,
       repeat: -1,
@@ -140,30 +250,77 @@ export class DeflectScene extends Phaser.Scene {
     });
   }
 
-  private buildCore(): void {
-    const ring = (radius: number, alpha: number): Phaser.GameObjects.Image => {
-      const key = `core-ring-${radius}`;
+  /** Les couches de fond couvrent toute la fenêtre (canvas plein écran). */
+  private layoutBackground(): void {
+    const gs = this.scale.gameSize;
+    this.bgRect.setPosition(this.W / 2, this.H / 2).setSize(gs.width, gs.height);
+    this.bgGlow.setPosition(this.W / 2, this.H / 2).setDisplaySize(gs.width, gs.height);
+    this.bgStars.setDisplaySize(gs.width * 1.15, gs.height * 1.15);
+  }
+
+  /**
+   * Repositionne l'arène (grille, anneaux, noyau) sur le monde courant et
+   * recalcule HUD + fonds + caméra. Appelé à chaque nouvelle partie.
+   */
+  private relayoutArena(): void {
+    const { width: ww, height: wh } = this.state.world;
+    this.W = ww;
+    this.H = wh;
+    if (!this.textures.exists(`rings@${ww}x${wh}`)) buildTextures(this, ww, wh);
+    this.gridImg.setTexture(`grid@${ww}x${wh}`).setPosition(ww / 2, wh / 2);
+    this.ringsImg.setTexture(`rings@${ww}x${wh}`).setPosition(ww / 2, wh / 2);
+    for (const [img, radius] of [
+      [this.coreRingA, 52],
+      [this.coreRingB, 66],
+    ] as const) {
+      const key = `core-ring-${radius}@${ww}x${wh}`;
       if (!this.textures.exists(key)) {
         const g = this.make.graphics({ x: 0, y: 0 }, false);
         g.lineStyle(3, PALETTE.core, 1);
         g.beginPath();
-        g.arc(R, R, radius, 0, (Math.PI * 4) / 3, false);
+        g.arc(ww / 2, wh / 2, radius, 0, (Math.PI * 4) / 3, false);
         g.strokePath();
         g.lineStyle(2, PALETTE.core, 0.7);
         g.beginPath();
-        g.arc(R, R, radius - 6, Math.PI, (Math.PI * 7) / 3, false);
+        g.arc(ww / 2, wh / 2, radius - 6, Math.PI, (Math.PI * 7) / 3, false);
         g.strokePath();
-        g.generateTexture(key, WORLD_SIZE, WORLD_SIZE);
+        g.generateTexture(key, ww, wh);
         g.destroy();
       }
-      return this.add.image(R, R, key).setAlpha(alpha);
+      img.setTexture(key).setPosition(ww / 2, wh / 2);
+    }
+    this.coreGroup.setPosition(ww / 2, wh / 2);
+    this.coreGlow.setPosition(ww / 2, wh / 2);
+    this.layoutHud();
+    this.layoutBackground();
+    this.cameras.main.setZoom(1);
+    this.cameras.main.centerOn(ww / 2, wh / 2);
+  }
+
+  private buildCore(): void {
+    const ring = (radius: number, alpha: number): Phaser.GameObjects.Image => {
+      const key = `core-ring-${radius}@${this.W}x${this.H}`;
+      if (!this.textures.exists(key)) {
+        const g = this.make.graphics({ x: 0, y: 0 }, false);
+        g.lineStyle(3, PALETTE.core, 1);
+        g.beginPath();
+        g.arc(this.CX, this.CY, radius, 0, (Math.PI * 4) / 3, false);
+        g.strokePath();
+        g.lineStyle(2, PALETTE.core, 0.7);
+        g.beginPath();
+        g.arc(this.CX, this.CY, radius - 6, Math.PI, (Math.PI * 7) / 3, false);
+        g.strokePath();
+        g.generateTexture(key, this.W, this.H);
+        g.destroy();
+      }
+      return this.add.image(this.CX, this.CY, key).setAlpha(alpha);
     };
     this.coreRingA = ring(52, 0.5);
     this.coreRingB = ring(66, 0.3);
 
     // Sphère énergétique : halo large + orbe cyan + centre blanc.
-    this.coreGlow = this.add.image(R, R, 'glow').setScale(0.55).setTint(PALETTE.core).setAlpha(0.5);
-    this.coreGroup = this.add.container(R, R);
+    this.coreGlow = this.add.image(this.CX, this.CY, 'glow').setScale(0.55).setTint(PALETTE.core).setAlpha(0.5);
+    this.coreGroup = this.add.container(this.CX, this.CY);
     this.coreOrb = this.add.image(0, 0, 'glow').setScale(0.16).setTint(PALETTE.core);
     this.coreGroup.add([this.coreOrb, this.add.image(0, 0, 'glow').setScale(0.07)]);
 
@@ -188,6 +345,8 @@ export class DeflectScene extends Phaser.Scene {
     void CORE_RADIUS;
   }
 
+  private hudTitle!: Phaser.GameObjects.Text;
+
   private buildHud(): void {
     const hudStyle = (size: number, color: string) => ({
       fontFamily: FONTS.hud,
@@ -195,44 +354,119 @@ export class DeflectScene extends Phaser.Scene {
       color,
       fontStyle: '700',
     });
-    this.add
-      .text(R, 30, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '21px', color: PALETTE.textDim })
+    this.hudTitle = this.add
+      .text(0, 0, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '21px', color: PALETTE.textDim })
       .setOrigin(0.5);
     // Vies : une pastille cyan par vie restante, sous le titre.
-    this.lifeDots = Array.from({ length: BALANCE.coreLives }, (_, i) =>
-      this.add
-        .image(R + (i - (BALANCE.coreLives - 1) / 2) * 20, 52, 'particle')
-        .setScale(0.65)
-        .setTint(PALETTE.core),
+    this.lifeDots = Array.from({ length: BALANCE.coreLives }, () =>
+      this.add.image(0, 0, 'particle').setScale(0.65).setTint(PALETTE.core),
     );
-    this.add.text(24, 18, 'SCORE', hudStyle(12, PALETTE.textDim)).setAlpha(0.85);
-    this.hudScore = this.add.text(24, 32, '0', hudStyle(26, PALETTE.text));
-    this.add.text(WORLD_SIZE - 24, 18, 'RECORD', hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
-    this.hudBest = this.add.text(WORLD_SIZE - 24, 32, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);
-    this.hudTime = this.add.text(R, WORLD_SIZE - 26, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);
-    this.hudControl = this.add.text(24, WORLD_SIZE - 26, 'SOURIS', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
-    this.hudLevel = this.add.text(WORLD_SIZE - 24, WORLD_SIZE - 26, 'NIVEAU 1', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);
+    this.hudScoreLabel = this.add.text(0, 0, t('hud.score'), hudStyle(12, PALETTE.textDim)).setAlpha(0.85);
+    this.hudScore = this.add.text(0, 0, '0', hudStyle(26, PALETTE.text));
+    this.hudBestLabel = this.add.text(0, 0, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
+    this.hudBest = this.add.text(0, 0, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);
+    this.hudTime = this.add.text(0, 0, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);
+    this.hudControl = this.add.text(0, 0, '', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
+    this.hudLevel = this.add.text(0, 0, '', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);
+    this.layoutHud();
+    this.setControlMode(this.controlMode);
+  }
+
+  /** Positionne le HUD en fractions du monde (s'adapte à toute taille d'écran). */
+  private layoutHud(): void {
+    const m = Math.max(16, Math.min(this.W, this.H) * 0.03); // marge ~24 px sur 800
+    this.hudTitle.setPosition(this.W / 2, this.H * 0.0375);
+    this.lifeDots.forEach((dot, i) =>
+      dot.setPosition(this.W / 2 + (i - (BALANCE.coreLives - 1) / 2) * 20, this.H * 0.065),
+    );
+    this.hudScoreLabel.setPosition(m, this.H * 0.0225);
+    this.hudScore.setPosition(m, this.H * 0.04);
+    this.hudBestLabel.setPosition(this.W - m, this.H * 0.0225);
+    this.hudBest.setPosition(this.W - m, this.H * 0.04);
+    this.hudTime.setPosition(this.W / 2, this.H - m);
+    this.hudControl.setPosition(m, this.H - m);
+    this.hudLevel.setPosition(this.W - m, this.H - m);
   }
 
   // ── Écrans (démarrage / game over) ────────────────────────────────────────
 
-  private makeButton(label: string, y: number, onClick: () => void): Phaser.GameObjects.Container {
-    const w = 220;
-    const h = 54;
-    if (!this.textures.exists('btn-bg')) {
+  /** Texture de fond d'un bouton, mise en cache par taille et par état actif. */
+  private btnTexture(w: number, h: number, active: boolean): string {
+    const key = `btn-bg-${w}x${h}-${active ? 'on' : 'off'}`;
+    if (!this.textures.exists(key)) {
       const g = this.make.graphics({ x: 0, y: 0 }, false);
-      g.fillStyle(PALETTE.atmosphereHex, 0.9);
+      g.fillStyle(active ? PALETTE.core : PALETTE.atmosphereHex, active ? 1 : 0.9);
       g.fillRoundedRect(2, 2, w, h, 12);
       g.lineStyle(1, PALETTE.core, 0.8);
       g.strokeRoundedRect(2, 2, w, h, 12);
-      g.generateTexture('btn-bg', w + 4, h + 4);
+      g.generateTexture(key, w + 4, h + 4);
       g.destroy();
     }
-    const btnBg = this.add.image(2, 2, 'btn-bg');
+    return key;
+  }
+
+  /** Largeur réelle d'un libellé dans la police des boutons. */
+  private measureLabel(label: string, fontSize: number): number {
+    const probe = this.add.text(0, 0, label, { fontFamily: FONTS.title, fontSize: `${fontSize}px` });
+    const w = probe.width;
+    probe.destroy();
+    return w;
+  }
+
+  /**
+   * Largeur d'un bouton pour un libellé — règle UNIQUE utilisée partout
+   * (makeButton, refreshButton, layoutToggleRow) : la taille suit le texte,
+   * jamais l'inverse. min 180 px (boutons principaux) / 120 px (toggles).
+   */
+  private btnWidth(label: string, fontSize: number): number {
+    const min = fontSize > 18 ? 180 : 120;
+    return Math.max(min, Math.ceil(this.measureLabel(label, fontSize)) + 64);
+  }
+
+  /**
+   * Empile verticalement des éléments de hauteurs connues, centré dans
+   * [top, bottom], avec un gap compressé sur les petits écrans : les boutons
+   * ne se chevauchent plus jamais, quelle que soit la taille de la fenêtre.
+   * Retourne le y (centre) de chaque élément.
+   */
+  private stackY(heights: number[], top: number, bottom: number, gapMax: number): number[] {
+    const n = heights.length;
+    const sumH = heights.reduce((a, b) => a + b, 0);
+    const avail = Math.max(0, bottom - top - sumH);
+    const gap = n > 1 ? Math.max(4, Math.min(gapMax, avail / (n - 1))) : 0;
+    const total = sumH + gap * (n - 1);
+    let y = top + Math.max(0, (bottom - top - total) / 2) + heights[0] / 2;
+    const ys: number[] = [y];
+    for (let i = 1; i < n; i++) {
+      y += heights[i - 1] / 2 + gap + heights[i] / 2;
+      ys.push(y);
+    }
+    return ys;
+  }
+
+  /**
+   * Bouton dont la largeur s'ajuste au texte (plus de texte tronqué) :
+   * w = max(160, largeur du libellé + marge), hauteur selon la taille de police.
+   */
+  private makeButton(
+    label: string,
+    y: number,
+    onClick: () => void,
+    opts: { x?: number; active?: boolean; fontSize?: number } = {},
+  ): Phaser.GameObjects.Container {
+    const fontSize = opts.fontSize ?? 20;
+    const active = opts.active ?? false;
+    const h = fontSize > 18 ? 54 : 44;
+    const w = this.btnWidth(label, fontSize);
+    const btnBg = this.add.image(2, 2, this.btnTexture(w, h, active));
     const txt = this.add
-      .text(0, 0, label, { fontFamily: FONTS.title, fontSize: '20px', color: PALETTE.text })
+      .text(0, 0, label, {
+        fontFamily: FONTS.title,
+        fontSize: `${fontSize}px`,
+        color: active ? '#050811' : PALETTE.text,
+      })
       .setOrigin(0.5);
-    const container = this.add.container(R, y, [btnBg, txt]);
+    const container = this.add.container(opts.x ?? this.CX, y, [btnBg, txt]);
     container.setSize(w, h).setInteractive({ useHandCursor: true });
     container.on('pointerover', () => this.tweens.add({ targets: container, scale: 1.06, duration: 120 }));
     container.on('pointerout', () => this.tweens.add({ targets: container, scale: 1, duration: 120 }));
@@ -242,6 +476,18 @@ export class DeflectScene extends Phaser.Scene {
       onClick();
     });
     return container;
+  }
+
+  /** Met à jour le libellé et l'état actif d'un bouton (la taille suit le texte). */
+  private refreshButton(btn: Phaser.GameObjects.Container, label: string, active: boolean): void {
+    const bg = btn.list[0] as Phaser.GameObjects.Image;
+    const txt = btn.list[1] as Phaser.GameObjects.Text;
+    const fontSize = parseInt(String(txt.style.fontSize ?? '20px'), 10) || 20;
+    txt.setText(label);
+    txt.setColor(active ? '#050811' : PALETTE.text);
+    const w = this.btnWidth(label, fontSize);
+    bg.setTexture(this.btnTexture(w, btn.height, active));
+    btn.setSize(w, btn.height);
   }
 
   private fadeOutScreen(screen: Phaser.GameObjects.Container): void {
@@ -254,19 +500,30 @@ export class DeflectScene extends Phaser.Scene {
 
   private showStartScreen(): void {
     this.phase = 'start';
-    const dim = this.add.graphics().fillStyle(0x050811, 0.45).fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
+    // Layout empilé adaptatif : centré verticalement, gap compressé sur les
+    // petits écrans — les boutons ne se chevauchent jamais, quelle que soit
+    // la taille de la fenêtre (plein écran rectangulaire).
+    const H = this.H;
+    const ys = this.stackY(
+      [78, 24, 22, 20, 18, 44, 54, 54, 20, 54, 54], // title, sub, lives, hint, label, niveaux, playMouse, playWebcam, modeInfo, mode, settings
+      H * 0.05,
+      H * 0.95,
+      Math.max(8, H * 0.02),
+    );
+    const [yTitle, ySub, yLives, yHint, yLevelLabel, yLevels, yMouse, yWebcam, yModeInfo, yMode, ySettings] = ys;
+    const dim = this.add.graphics().fillStyle(0x050811, 0.45).fillRect(0, 0, this.W, this.H);
     const title = this.add
-      .text(R, 300, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })
+      .text(this.CX, yTitle, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })
       .setOrigin(0.5);
     const sub = this.add
-      .text(R, 372, 'Protégez le noyau — renvoyez les projectiles avec le bouclier', {
+      .text(this.CX, ySub, t('start.sub'), {
         fontFamily: FONTS.hud,
         fontSize: '17px',
         color: PALETTE.textDim,
       })
       .setOrigin(0.5);
     const livesInfo = this.add
-      .text(R, 400, '3 vies — chaque projectile qui touche le noyau en retire une', {
+      .text(this.CX, yLives, t('start.lives'), {
         fontFamily: FONTS.hud,
         fontSize: '15px',
         color: PALETTE.danger,
@@ -274,11 +531,9 @@ export class DeflectScene extends Phaser.Scene {
       .setOrigin(0.5);
     const hint = this.add
       .text(
-        R,
-        428,
-        this.defaultControl === 'webcam'
-          ? 'Webcam présélectionnée (?control=webcam) — Espace pour démarrer'
-          : 'Souris ou webcam : bougez la main devant la caméra pour orienter le bouclier',
+        this.CX,
+        yHint,
+        this.defaultControl === 'webcam' ? t('start.hintWebcam') : t('start.hintMouse'),
         {
           fontFamily: FONTS.hud,
           fontSize: '14px',
@@ -286,32 +541,177 @@ export class DeflectScene extends Phaser.Scene {
         },
       )
       .setOrigin(0.5);
-    const btnMouse = this.makeButton('JOUER · SOURIS', 466, () => void this.startWithControl('mouse'));
-    const btnWebcam = this.makeButton('JOUER · WEBCAM', 532, () => void this.startWithControl('webcam'));
+
+    // Choix du niveau de difficulté (1..N) — appliqué par le moteur.
+    const levelLabel = this.add
+      .text(this.CX, yLevelLabel, t('start.levelLabel'), {
+        fontFamily: FONTS.hud,
+        fontSize: '13px',
+        fontStyle: '700',
+        color: PALETTE.textDim,
+      })
+      .setOrigin(0.5);
+    this.levelButtons = [];
+    this.layoutToggleRow(
+      BALANCE.levels.map((_, i) => i + 1),
+      (n) => t(`level.${n}`),
+      yLevels,
+      (n) => this.selectLevel(n),
+      this.levelButtons,
+      (n) => this.level === n,
+    );
+
+    const btnMouse = this.makeButton(t('start.playMouse'), yMouse, () => void this.startWithControl('mouse'));
+    const btnWebcam = this.makeButton(t('start.playWebcam'), yWebcam, () => void this.startWithControl('webcam'));
+
     // Sélecteur de mode (décision D1) : circulaire par défaut, libre au choix.
     const modeInfo = this.add
-      .text(R, 584, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })
+      .text(this.CX, yModeInfo, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })
       .setOrigin(0.5);
     const modeLabel = () =>
-      this.gameMode === 'free' ? 'MODE : BOUCLIER LIBRE' : 'MODE : RAQUETTE CIRCULAIRE';
-    const btnMode = this.makeButton(modeLabel(), 640, () => {
+      this.gameMode === 'free' ? t('start.modeLabel.free') : t('start.modeLabel.circular');
+    const btnMode = this.makeButton(modeLabel(), yMode, () => {
       this.gameMode = this.gameMode === 'free' ? 'circular' : 'free';
-      (btnMode.list[1] as Phaser.GameObjects.Text).setText(modeLabel());
+      this.refreshButton(btnMode, modeLabel(), false);
       modeInfo.setText(
-        this.gameMode === 'free'
-          ? 'Bouclier libre : déplacez le bouclier en 2D là où vous le voulez'
-          : 'Raquette circulaire : pilotez l\'angle du bouclier autour du noyau',
+        this.gameMode === 'free' ? t('start.modeInfo.free') : t('start.modeInfo.circular'),
       );
     });
     modeInfo.setText(
-      this.gameMode === 'free'
-        ? 'Bouclier libre : déplacez le bouclier en 2D là où vous le voulez'
-        : 'Raquette circulaire : pilotez l\'angle du bouclier autour du noyau',
+      this.gameMode === 'free' ? t('start.modeInfo.free') : t('start.modeInfo.circular'),
     );
+
+    const btnSettings = this.makeButton(t('start.settings'), ySettings, () => this.showSettingsScreen());
+
     this.startScreen = this.add
-      .container(0, 0, [dim, title, sub, livesInfo, hint, btnMouse, btnWebcam, modeInfo, btnMode])
+      .container(0, 0, [
+        dim,
+        title,
+        sub,
+        livesInfo,
+        hint,
+        levelLabel,
+        ...this.levelButtons,
+        btnMouse,
+        btnWebcam,
+        modeInfo,
+        btnMode,
+        btnSettings,
+      ])
       .setAlpha(0);
     this.tweens.add({ targets: this.startScreen, alpha: 1, duration: 400 });
+  }
+
+  /** Rangée horizontale de petits boutons à sélection exclusive (niveau, langue). */
+  private layoutToggleRow<T>(
+    values: T[],
+    label: (v: T) => string,
+    y: number,
+    onPick: (v: T) => void,
+    store: Phaser.GameObjects.Container[],
+    isActive: (v: T) => boolean,
+  ): void {
+    const fontSize = 15;
+    const labels = values.map(label);
+    const widths = labels.map((l) => this.btnWidth(l, fontSize));
+    const gap = 20;
+    const total = widths.reduce((a, b) => a + b, 0) + gap * (values.length - 1);
+    let x = this.CX - total / 2;
+    for (let i = 0; i < values.length; i++) {
+      const v = values[i];
+      store.push(
+        this.makeButton(labels[i], y, () => onPick(v), {
+          x: x + widths[i] / 2,
+          active: isActive(v),
+          fontSize,
+        }),
+      );
+      x += widths[i] + gap;
+    }
+  }
+
+  private selectLevel(n: number): void {
+    this.level = clampLevel(n);
+    this.levelButtons.forEach((btn, i) => this.refreshButton(btn, t(`level.${i + 1}`), this.level === i + 1));
+  }
+
+  // ── Écran des paramètres (choix de la langue) ────────────────────────────
+
+  private showSettingsScreen(): void {
+    if (this.phase !== 'start' && this.phase !== 'settings') return;
+    this.phase = 'settings';
+    if (this.startScreen) {
+      this.fadeOutScreen(this.startScreen);
+      this.startScreen = undefined;
+    }
+    const H = this.H;
+    const ys = this.stackY([48, 20, 44, 20, 44, 54], H * 0.08, H * 0.92, Math.max(8, H * 0.03));
+    const [yTitle, yLangLabel, yLangs, ySoundLabel, ySound, yBack] = ys;
+    const dim = this.add.graphics().fillStyle(0x050811, 0.55).fillRect(0, 0, this.W, this.H);
+    const title = this.add
+      .text(this.CX, yTitle, t('params.title'), { fontFamily: FONTS.title, fontSize: '40px', color: PALETTE.text })
+      .setOrigin(0.5);
+    const langLabel = this.add
+      .text(this.CX, yLangLabel, t('params.language'), {
+        fontFamily: FONTS.hud,
+        fontSize: '14px',
+        fontStyle: '700',
+        color: PALETTE.textDim,
+      })
+      .setOrigin(0.5);
+    this.langButtons = [];
+    const langs: Lang[] = ['fr', 'en'];
+    this.layoutToggleRow(
+      langs,
+      (l) => t(`params.lang.${l}`),
+      yLangs,
+      (l) => this.selectLang(l),
+      this.langButtons,
+      (l) => getLang() === l,
+    );
+    // Choix du son (effets sonores activables/désactivables).
+    const soundLabel = this.add
+      .text(this.CX, ySoundLabel, t('params.sound'), {
+        fontFamily: FONTS.hud,
+        fontSize: '14px',
+        fontStyle: '700',
+        color: PALETTE.textDim,
+      })
+      .setOrigin(0.5);
+    this.soundButtons = [];
+    this.layoutToggleRow(
+      [true, false],
+      (on) => t(on ? 'params.on' : 'params.off'),
+      ySound,
+      (on) => this.selectSound(on),
+      this.soundButtons,
+      (on) => isSoundEnabled() === on,
+    );
+    const btnBack = this.makeButton(t('params.back'), yBack, () => {
+      if (this.settingsScreen) {
+        this.fadeOutScreen(this.settingsScreen);
+        this.settingsScreen = undefined;
+      }
+      this.showStartScreen();
+    });
+    this.settingsScreen = this.add
+      .container(0, 0, [dim, title, langLabel, ...this.langButtons, soundLabel, ...this.soundButtons, btnBack])
+      .setAlpha(0);
+    this.tweens.add({ targets: this.settingsScreen, alpha: 1, duration: 300 });
+  }
+
+  private selectLang(lang: Lang): void {
+    setLang(lang);
+    const langs: Lang[] = ['fr', 'en'];
+    this.langButtons.forEach((btn, i) => this.refreshButton(btn, t(`params.lang.${langs[i]}`), getLang() === langs[i]));
+    this.lastLang = ''; // force la re-traduction du HUD au prochain rendu
+  }
+
+  private selectSound(on: boolean): void {
+    setSoundEnabled(on);
+    this.soundButtons.forEach((btn, i) =>
+      this.refreshButton(btn, t(i === 0 ? 'params.on' : 'params.off'), isSoundEnabled() === (i === 0)),
+    );
   }
 
   /**
@@ -324,17 +724,17 @@ export class DeflectScene extends Phaser.Scene {
     this.starting = true;
     try {
       if (mode === 'webcam') {
-        this.showToast('Démarrage de la webcam…', 4000, PALETTE.textDim);
+        this.showToast(t('toast.webcamStarting'), 4000, PALETTE.textDim);
         try {
           this.webcam = await WebcamController.create();
           this.webcam.attachVignette();
           this.setControlMode('webcam');
-          this.showToast('Webcam active — bougez la main', 2200, '#61FFD2');
+          this.showToast(t('toast.webcamActive'), 2200, '#61FFD2');
         } catch (err) {
           this.webcam = null;
           this.setControlMode('mouse');
-          const why = err instanceof Error ? err.message : 'erreur inconnue';
-          this.showToast(`Webcam indisponible (${why}) — contrôle souris`, 3500, PALETTE.danger);
+          const why = err instanceof Error ? err.message : 'unknown error';
+          this.showToast(t('toast.webcamFallback', { why }), 3500, PALETTE.danger);
         }
       } else {
         this.setControlMode('mouse');
@@ -347,16 +747,16 @@ export class DeflectScene extends Phaser.Scene {
 
   private setControlMode(mode: ControlMode): void {
     this.controlMode = mode;
-    this.hudControl.setText(
-      `${mode === 'webcam' ? 'WEBCAM' : 'SOURIS'} · ${this.gameMode === 'free' ? 'BOUCLIER LIBRE' : 'CIRCULAIRE'}`,
-    );
+    const ctrl = mode === 'webcam' ? t('hud.control.webcam') : t('hud.control.mouse');
+    const md = this.gameMode === 'free' ? t('hud.mode.free') : t('hud.mode.circular');
+    this.hudControl.setText(`${ctrl} · ${md}`);
   }
 
   /** Message court en haut de l'arène, qui s'estompe (ex. fallback webcam → souris). */
   private showToast(text: string, duration: number, color: string): void {
     this.toast?.destroy();
     this.toast = this.add
-      .text(R, 64, text, {
+      .text(this.CX, 64, text, {
         fontFamily: FONTS.hud,
         fontSize: '15px',
         fontStyle: '700',
@@ -379,48 +779,129 @@ export class DeflectScene extends Phaser.Scene {
 
   private showGameOverScreen(): void {
     const newRecord = this.state.score >= this.best && this.state.score > 0;
-    const dim = this.add.graphics().fillStyle(0x050811, 0.6).fillRect(0, 0, WORLD_SIZE, WORLD_SIZE);
+    const H = this.H;
+    // Layout empilé adaptatif (title, [record], score, record, boutons).
+    const heights = [62];
+    if (newRecord) heights.push(22);
+    heights.push(27, 21, 54);
+    const ys = this.stackY(heights, H * 0.08, H * 0.92, Math.max(8, H * 0.03));
+    let yi = 0;
+    const yTitle = ys[yi++];
+    const dim = this.add.graphics().fillStyle(0x050811, 0.6).fillRect(0, 0, this.W, this.H);
     const title = this.add
-      .text(R, 296, 'GAME OVER', { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.danger })
+      .text(this.CX, yTitle, t('over.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.danger })
       .setOrigin(0.5);
     const items: Phaser.GameObjects.GameObject[] = [dim, title];
-    let y = 360;
     if (newRecord) {
       items.push(
         this.add
-          .text(R, y, 'NOUVEAU RECORD', { fontFamily: FONTS.title, fontSize: '16px', color: '#61FFD2' })
+          .text(this.CX, ys[yi++], t('over.newRecord'), { fontFamily: FONTS.title, fontSize: '16px', color: '#61FFD2' })
           .setOrigin(0.5),
       );
-      y += 34;
     }
+    const yScore = ys[yi++];
     items.push(
       this.add
-        .text(R, y, `Score : ${this.state.score}   ·   Survie : ${this.state.elapsed.toFixed(1)} s`, {
+        .text(
+          this.CX,
+          yScore,
+          t('over.scoreLine', { score: this.state.score, s: this.state.elapsed.toFixed(1) }),
+          {
+            fontFamily: FONTS.hud,
+            fontSize: '19px',
+            color: PALETTE.text,
+          },
+        )
+        .setOrigin(0.5),
+    );
+    items.push(
+      this.add
+        .text(this.CX, ys[yi++], t('over.record', { best: this.best }), {
           fontFamily: FONTS.hud,
-          fontSize: '19px',
-          color: PALETTE.text,
+          fontSize: '15px',
+          color: PALETTE.textDim,
         })
         .setOrigin(0.5),
     );
-    y += 30;
-    items.push(
-      this.add
-        .text(R, y, `Record : ${this.best}`, { fontFamily: FONTS.hud, fontSize: '15px', color: PALETTE.textDim })
-        .setOrigin(0.5),
-    );
-    items.push(this.makeButton('REJOUER', 492, () => this.startGame()));
+    // Deux boutons côte à côte : REJOUER et retour au MENU initial.
+    const labels = [t('over.replay'), t('over.menu')];
+    const ws = labels.map((l) => this.btnWidth(l, 20));
+    const gap = 24;
+    const total = ws[0] + gap + ws[1];
+    const yBtn = ys[yi++];
+    items.push(this.makeButton(labels[0], yBtn, () => this.startGame(), { x: this.W / 2 - total / 2 + ws[0] / 2 }));
+    items.push(this.makeButton(labels[1], yBtn, () => this.goToMenu(), { x: this.W / 2 + total / 2 - ws[1] / 2 }));
     this.overScreen = this.add.container(0, 0, items).setAlpha(0);
     this.tweens.add({ targets: this.overScreen, alpha: 1, duration: 350 });
+  }
+
+  /** Retour au menu initial (depuis l'écran de fin ou la pause). */
+  private goToMenu(): void {
+    for (const screen of [this.pauseScreen, this.overScreen]) {
+      if (screen) this.fadeOutScreen(screen);
+    }
+    this.pauseScreen = undefined;
+    this.overScreen = undefined;
+    const gs = this.scale.gameSize;
+    this.W = gs.width;
+    this.H = gs.height;
+    this.cameras.main.setZoom(1);
+    this.cameras.main.centerOn(this.W / 2, this.H / 2);
+    this.state = createInitialState(this.seed++, this.gameMode, this.level, { width: gs.width, height: gs.height });
+    this.relayoutArena();
+    this.showStartScreen();
+  }
+
+  // ── Pause ─────────────────────────────────────────────────────────────────
+
+  private togglePause(): void {
+    if (this.phase === 'playing') this.pauseGame();
+    else if (this.phase === 'paused') this.resumeGame();
+  }
+
+  private pauseGame(): void {
+    if (this.phase !== 'playing') return;
+    this.phase = 'paused';
+    this.accumulator = 0; // la sim ne rattrape pas le temps de pause
+    const H = this.H;
+    const [yTitle, yHint, yResume, yMenu] = this.stackY(
+      [62, 21, 54, 54],
+      H * 0.08,
+      H * 0.92,
+      Math.max(8, H * 0.03),
+    );
+    const dim = this.add.graphics().fillStyle(0x050811, 0.55).fillRect(0, 0, this.W, this.H);
+    const title = this.add
+      .text(this.CX, yTitle, t('pause.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.text })
+      .setOrigin(0.5);
+    const hint = this.add
+      .text(this.CX, yHint, t('pause.hint'), { fontFamily: FONTS.hud, fontSize: '15px', color: PALETTE.textDim })
+      .setOrigin(0.5);
+    const btnResume = this.makeButton(t('pause.resume'), yResume, () => this.resumeGame());
+    const btnMenu = this.makeButton(t('pause.menu'), yMenu, () => this.goToMenu());
+    this.pauseScreen = this.add.container(0, 0, [dim, title, hint, btnResume, btnMenu]).setAlpha(0);
+    this.tweens.add({ targets: this.pauseScreen, alpha: 1, duration: 200 });
+  }
+
+  private resumeGame(): void {
+    if (this.phase !== 'paused') return;
+    if (this.pauseScreen) {
+      this.fadeOutScreen(this.pauseScreen);
+      this.pauseScreen = undefined;
+    }
+    this.accumulator = 0; // pas de rattrapage en rafale après la pause
+    this.phase = 'playing';
   }
 
   // ── Cycle de jeu ─────────────────────────────────────────────────────────
 
   private startGame(): void {
-    for (const screen of [this.startScreen, this.overScreen]) {
+    for (const screen of [this.startScreen, this.overScreen, this.pauseScreen]) {
       if (screen) this.fadeOutScreen(screen);
     }
     this.startScreen = undefined;
     this.overScreen = undefined;
+    this.pauseScreen = undefined;
     for (const img of this.projectiles.values()) img.destroy();
     this.projectiles.clear();
     this.prevThreat.clear();
@@ -428,7 +909,9 @@ export class DeflectScene extends Phaser.Scene {
     this.trailHistory = [];
     this.paddleFlash = 0;
     this.accumulator = 0;
-    this.state = createInitialState(this.seed++, this.gameMode);
+    // Nouvelle partie dans le monde = taille courante de la fenêtre (plein écran).
+    this.state = createInitialState(this.seed++, this.gameMode, this.level, this.currentWorld());
+    this.relayoutArena();
     this.lastLives = -1; // force le HUD à repeindre les pastilles de vies
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
@@ -439,6 +922,11 @@ export class DeflectScene extends Phaser.Scene {
 
   update(time: number, delta: number): void {
     const dt = Math.min(delta, 50) / 1000; // clamp : jamais de rattrapage en rafale
+    if (this.phase === 'paused') {
+      // Pause : la simulation et le rendu du jeu sont figés.
+      this.renderHud();
+      return;
+    }
     this.ambient(time);
 
     if (this.phase === 'playing') {
@@ -462,8 +950,9 @@ export class DeflectScene extends Phaser.Scene {
       this.snapshot();
       // Contrôle actif : webcam si disponible, sinon souris (fallback inclus).
       // La webcam dispatche elle-même selon le mode ; la souris adapte sa
-      // commande (angle en circulaire, cible 2D en bouclier libre).
-      const pointer = this.input.activePointer;
+      // commande (angle en circulaire, cible 2D en bouclier libre) et suit
+      // pointerWorld (fenêtre entière, pas seulement le canvas).
+      const pointer = this.pointerWorld;
       const cmd: Command =
         this.controlMode === 'webcam' && this.webcam
           ? this.webcam.getCommand(this.state)
@@ -655,8 +1144,8 @@ export class DeflectScene extends Phaser.Scene {
     // bouclier (géométrie cohérente avec le segment de collision du moteur).
     const sx = Phaser.Math.Linear(this.prevShield.x, this.state.shield.pos.x, alpha);
     const sy = Phaser.Math.Linear(this.prevShield.y, this.state.shield.pos.y, alpha);
-    const shieldRadius = free ? Math.hypot(sx - R, sy - R) : PADDLE_DISTANCE;
-    const shieldAngle = free ? Math.atan2(sy - R, sx - R) : angle;
+    const shieldRadius = free ? Math.hypot(sx - this.CX, sy - this.CY) : PADDLE_DISTANCE;
+    const shieldAngle = free ? Math.atan2(sy - this.CY, sx - this.CX) : angle;
     const halfArc = free
       ? Math.asin(Math.min(1, BALANCE.freeShield.halfLength / Math.max(shieldRadius, 1)))
       : arcLength / 2;
@@ -673,7 +1162,7 @@ export class DeflectScene extends Phaser.Scene {
         const fade = (1 - (i + 1) / 7) * trailStrength;
         this.trailGfx.lineStyle(9, PALETTE.core, 0.28 * fade);
         this.trailGfx.beginPath();
-        this.trailGfx.arc(R, R, PADDLE_DISTANCE, a - arcLength / 2, a + arcLength / 2, false);
+        this.trailGfx.arc(this.CX, this.CY, PADDLE_DISTANCE, a - arcLength / 2, a + arcLength / 2, false);
         this.trailGfx.strokePath();
       });
     }
@@ -686,7 +1175,7 @@ export class DeflectScene extends Phaser.Scene {
       const shield = (width: number, color: number, alpha: number) => {
         this.paddleGfx.lineStyle(width, color, alpha);
         this.paddleGfx.beginPath();
-        this.paddleGfx.arc(R, R, shieldRadius, shieldAngle - halfArc, shieldAngle + halfArc, false);
+        this.paddleGfx.arc(this.CX, this.CY, shieldRadius, shieldAngle - halfArc, shieldAngle + halfArc, false);
         this.paddleGfx.strokePath();
       };
       shield(26, PALETTE.core, 0.1 + 0.18 * flash);
@@ -696,7 +1185,7 @@ export class DeflectScene extends Phaser.Scene {
       for (const dir of [-1, 1]) {
         const a = shieldAngle + dir * halfArc;
         this.paddleGfx.fillStyle(PALETTE.core, 0.95);
-        this.paddleGfx.fillCircle(R + Math.cos(a) * shieldRadius, R + Math.sin(a) * shieldRadius, 4.5);
+        this.paddleGfx.fillCircle(this.CX + Math.cos(a) * shieldRadius, this.CY + Math.sin(a) * shieldRadius, 4.5);
       }
       // Centre du bouclier libre (repère visuel du point contrôlé).
       if (free) {
@@ -743,17 +1232,28 @@ export class DeflectScene extends Phaser.Scene {
 
   /** HUD mis à jour uniquement quand les valeurs changent (pas de re-rendu). */
   private renderHud(): void {
+    // Changement de langue (depuis les paramètres) : re-traduire les libellés.
+    const lang = getLang();
+    if (lang !== this.lastLang) {
+      this.lastLang = lang;
+      this.lastScoreText = '';
+      this.lastTimeText = '';
+      this.lastLevelText = '';
+      this.hudScoreLabel.setText(t('hud.score'));
+      this.hudBestLabel.setText(t('hud.record'));
+      this.setControlMode(this.controlMode);
+    }
     const scoreText = String(this.state.score);
     if (scoreText !== this.lastScoreText) {
       this.hudScore.setText(scoreText);
       this.lastScoreText = scoreText;
     }
-    const timeText = `SURVIE ${this.state.elapsed.toFixed(1)} s`;
+    const timeText = t('hud.time', { s: this.state.elapsed.toFixed(1) });
     if (timeText !== this.lastTimeText) {
       this.hudTime.setText(timeText);
       this.lastTimeText = timeText;
     }
-    const level = `NIVEAU ${1 + Math.floor(this.state.elapsed / 20)}`;
+    const level = `${t('hud.level', { n: this.level })} · ${t('hud.wave', { n: 1 + Math.floor(this.state.elapsed / 20) })}`;
     if (level !== this.lastLevelText) {
       this.hudLevel.setText(level);
       this.lastLevelText = level;

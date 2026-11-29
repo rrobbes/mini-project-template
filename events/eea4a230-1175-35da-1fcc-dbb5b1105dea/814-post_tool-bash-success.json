@@ -1,0 +1,36 @@
+{
+  "seq": 814,
+  "received_at": "2026-11-29T15:33:29.295168+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "SVbptVOBg",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests |FAIL\" && npm run build 2>&1 | tail -1 && echo TSC-OK && npx vite build 2>&1 | grep \"built in\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests |FAIL\" && npm run build 2>&1 | tail -1 && echo TSC-OK && npx vite build 2>&1 | grep \"built in\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (9)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m87 passed\u001b[39m\u001b[22m\u001b[90m (87)\u001b[39m",
+        "",
+        "TSC-OK",
+        "\u001b[32m✓ built in 2.98s\u001b[39m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 6434
+  }
+}

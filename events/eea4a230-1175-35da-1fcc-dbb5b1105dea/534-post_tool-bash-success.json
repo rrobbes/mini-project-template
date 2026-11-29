@@ -1,0 +1,47 @@
+{
+  "seq": 534,
+  "received_at": "2026-11-29T14:57:44.583466+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9f6XSjkA3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine/__tests__/engine.test.ts 2>&1 | grep -B2 -A12 \"FAIL\\|AssertionError\" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine/__tests__/engine.test.ts 2>&1 | grep -B2 -A12 \"FAIL\\|AssertionError\" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[1m\u001b[7m Failed Tests 1 \u001b[27m\u001b[22m⎯⎯⎯⎯⎯⎯⎯\u001b[39m",
+        "",
+        "\u001b[31m\u001b[1m\u001b[7m FAIL \u001b[27m\u001b[22m\u001b[39m src/engine/__tests__/engine.test.ts\u001b[2m > \u001b[22mmonde rectangulaire (plein écran)\u001b[2m > \u001b[22mle noyau est au centre du monde et les bords suivent width/height",
+        "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected false to be true // Object.is equality\u001b[39m",
+        "",
+        "\u001b[32m- Expected\u001b[39m",
+        "\u001b[31m+ Received\u001b[39m",
+        "",
+        "\u001b[32m- true\u001b[39m",
+        "\u001b[31m+ false\u001b[39m",
+        "",
+        "\u001b[36m \u001b[2m❯\u001b[22m src/engine/__tests__/engine.test.ts:\u001b[2m146:22\u001b[22m\u001b[39m",
+        "    \u001b[90m144| \u001b[39m      p\u001b[33m.\u001b[39mpos\u001b[33m.\u001b[39my \u001b[33m<=\u001b[39m \u001b[33m-\u001b[39m\u001b[33mPROJECTILE_RADIUS\u001b[39m \u001b[33m+\u001b[39m \u001b[34m1e-6\u001b[39m \u001b[33m||\u001b[39m",
+        "    \u001b[90m145| \u001b[39m      p\u001b[33m.\u001b[39mpos\u001b[33m.\u001b[39my \u001b[33m>=\u001b[39m s\u001b[33m.\u001b[39mworld\u001b[33m.\u001b[39mheight \u001b[33m+\u001b[39m \u001b[33mPROJECTILE_RADIUS\u001b[39m \u001b[33m-\u001b[39m \u001b[34m1e-6\u001b[39m\u001b[33m;\u001b[39m",
+        "    \u001b[90m146| \u001b[39m    \u001b[34mexpect\u001b[39m(onBorder)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[35mtrue\u001b[39m)\u001b[33m;\u001b[39m",
+        "    \u001b[90m   | \u001b[39m                     \u001b[31m^\u001b[39m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 749
+  }
+}

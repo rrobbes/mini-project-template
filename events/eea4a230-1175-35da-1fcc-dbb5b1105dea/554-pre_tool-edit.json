@@ -1,0 +1,32 @@
+{
+  "seq": 554,
+  "received_at": "2026-11-29T14:59:17.773778+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "QYlVo0JMI",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/main.ts",
+      "old_string": [
+        "// Point d'entrée navigateur : charge les polices puis démarre la scène Phaser.",
+        "// Le moteur reste pur — l'UI lit son état, les contrôles envoient des Command.",
+        "import Phaser from 'phaser';",
+        "import { DeflectScene } from './ui/game';",
+        "import { WORLD_SIZE } from './engine';",
+        "import { PALETTE } from './ui/palette';"
+      ],
+      "new_string": [
+        "// Point d'entrée navigateur : charge les polices puis démarre la scène Phaser.",
+        "// Le moteur reste pur — l'UI lit son état, les contrôles envoient des Command.",
+        "import Phaser from 'phaser';",
+        "import { DeflectScene } from './ui/game';",
+        "import { PALETTE } from './ui/palette';"
+      ]
+    }
+  }
+}

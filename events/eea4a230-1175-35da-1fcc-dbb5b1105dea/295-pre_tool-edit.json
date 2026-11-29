@@ -1,0 +1,40 @@
+{
+  "seq": 295,
+  "received_at": "2026-11-29T14:31:48.603640+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "f5Bgnf8Eb",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/cli/deflect-cli.ts",
+      "old_string": [
+        "  case 'reset': {",
+        "    const mode = parseMode(args[1]) ?? 'circular';",
+        "    const fresh = { state: createInitialState(1, mode), targetAngle: null, targetPos: null };",
+        "    saveSession(fresh);",
+        "    console.log(JSON.stringify({ ok: true, mode }));",
+        "    break;",
+        "  }",
+        "  default:",
+        "    console.log('Usage: deflect-cli <state|move <angle>|shield <x> <y>|mode <circular|free>|step [n]|reset [circular|free]>');"
+      ],
+      "new_string": [
+        "  case 'reset': {",
+        "    const mode = parseMode(args[1]) ?? 'circular';",
+        "    const level = args[2] !== undefined ? clampLevel(parseInt(args[2], 10) || BALANCE.defaultLevel) : BALANCE.defaultLevel;",
+        "    const fresh = { state: createInitialState(1, mode, level), targetAngle: null, targetPos: null };",
+        "    saveSession(fresh);",
+        "    console.log(JSON.stringify({ ok: true, mode, level: fresh.state.level }));",
+        "    break;",
+        "  }",
+        "  default:",
+        "    console.log('Usage: deflect-cli <state|move <angle>|shield <x> <y>|mode <circular|free>|step [n]|reset [circular|free] [niveau 1-3]>');"
+      ]
+    }
+  }
+}

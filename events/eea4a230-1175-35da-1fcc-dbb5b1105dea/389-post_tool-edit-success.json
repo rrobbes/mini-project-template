@@ -1,0 +1,49 @@
+{
+  "seq": 389,
+  "received_at": "2026-11-29T14:38:03.481546+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "eM8oOvj6d",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "  // ── Contrôles (souris / webcam) ──────────────────────────────────────────",
+        "  private controlMode: ControlMode = 'mouse';",
+        "  private defaultControl: ControlMode = 'mouse';",
+        "  private webcam: WebcamController | null = null;",
+        "  private starting = false;",
+        "  private hudControl!: Phaser.GameObjects.Text;",
+        "  private toast?: Phaser.GameObjects.Text;",
+        "  /**",
+        "   * Dernière position de la souris en coordonnées jeu, suivie sur toute la",
+        "   * fenêtre (window) et pas seulement sur le canvas carré : toute la zone",
+        "   * d'écran reste jouable, même dans les bandes autour du canvas (Scale.FIT).",
+        "   */",
+        "  private pointerWorld = { x: R, y: R };"
+      ],
+      "old_string": [
+        "  // ── Contrôles (souris / webcam) ──────────────────────────────────────────",
+        "  private controlMode: ControlMode = 'mouse';",
+        "  private defaultControl: ControlMode = 'mouse';",
+        "  private webcam: WebcamController | null = null;",
+        "  private starting = false;",
+        "  private hudControl!: Phaser.GameObjects.Text;",
+        "  private toast?: Phaser.GameObjects.Text;"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 13,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

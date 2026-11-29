@@ -1,0 +1,62 @@
+{
+  "seq": 381,
+  "received_at": "2026-11-29T14:37:14.623048+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "pAuvsQb5w",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/textures.ts",
+      "offset": 60
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "  g.generateTexture('starfield', WORLD_SIZE, WORLD_SIZE);",
+        "  g.destroy();",
+        "",
+        "  // Dégradé radial discret du fond, centré sur le noyau.",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  radialGradient(g, WORLD_SIZE, PALETTE.atmosphereHex, 0.5, 28);",
+        "  g.generateTexture('bg-glow', WORLD_SIZE, WORLD_SIZE);",
+        "  g.destroy();",
+        "",
+        "  // Grille futuriste très peu opaque.",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  g.lineStyle(1, 0x81a6bb, 0.06);",
+        "  for (let p = 0; p <= WORLD_SIZE; p += WORLD_SIZE / 10) {",
+        "    g.lineBetween(p, 0, p, WORLD_SIZE);",
+        "    g.lineBetween(0, p, WORLD_SIZE, p);",
+        "  }",
+        "  g.generateTexture('grid', WORLD_SIZE, WORLD_SIZE);",
+        "  g.destroy();",
+        "",
+        "  // Anneaux concentriques autour du noyau (repères de distance).",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  for (const radius of [PADDLE_DISTANCE, 200, 280, 352]) {",
+        "    g.lineStyle(1, PALETTE.core, radius === PADDLE_DISTANCE ? 0.16 : 0.09);",
+        "    g.strokeCircle(R, R, radius);",
+        "  }",
+        "  g.generateTexture('rings', WORLD_SIZE, WORLD_SIZE);",
+        "  g.destroy();",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 3137,
+      "lines_read": 28,
+      "next_offset": null,
+      "offset": 60,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/textures.ts",
+      "returned_bytes": 1019,
+      "total_lines": 88,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

@@ -39,8 +39,8 @@ export function palmCenter(landmarks: readonly NormalizedLandmark[]): HandPoint 
  * du jeu. Convention moteur : atan2(dy, dx), x droite, y bas.
  */
 export function handToPaddleAngle(state: GameState, hand: HandPoint): number {
-  const px = (1 - hand.x) * state.worldSize;
-  const py = hand.y * state.worldSize;
+  const px = (1 - hand.x) * state.world.width;
+  const py = hand.y * state.world.height;
   return Math.atan2(py - state.core.pos.y, px - state.core.pos.x);
 }
 
@@ -55,7 +55,7 @@ export function webcamCommand(state: GameState, hand: HandPoint): Command {
  * de vitesse restent la responsabilité du moteur.
  */
 export function handToShieldTarget(state: GameState, hand: HandPoint): { x: number; y: number } {
-  return { x: (1 - hand.x) * state.worldSize, y: hand.y * state.worldSize };
+  return { x: (1 - hand.x) * state.world.width, y: hand.y * state.world.height };
 }
 
 /** Commande « Bouclier libre » : viser la position de la main. */

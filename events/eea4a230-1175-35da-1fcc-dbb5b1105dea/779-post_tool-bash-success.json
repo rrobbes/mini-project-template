@@ -1,0 +1,42 @@
+{
+  "seq": 779,
+  "received_at": "2026-11-29T15:27:21.281794+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "crYhqzx5t",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ ; cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc6.json 2>&1; echo \"visual exit=$?\"; head -8 /tmp/vc6.json | grep -E \"loaded|errors|phases|paddle\"; timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc3.json 2>&1; echo \"health exit=$?\"; tail -2 /tmp/hc3.json; timeout 170 node scripts/mode-check.mjs http://localhost:5173 > /tmp/mc3.json 2>&1; echo \"mode exit=$?\"; tail -2 /tmp/mc3.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ ; cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc6.json 2>&1; echo \"visual exit=$?\"; head -8 /tmp/vc6.json | grep -E \"loaded|errors|phases|paddle\"; timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc3.json 2>&1; echo \"health exit=$?\"; tail -2 /tmp/hc3.json; timeout 170 node scripts/mode-check.mjs http://localhost:5173 > /tmp/mc3.json 2>&1; echo \"mode exit=$?\"; tail -2 /tmp/mc3.json",
+      "returncode": -9,
+      "stderr": [
+        "",
+        "[The command timed out after 120s and was stopped. The output above is what it printed until then. To give it more time, start it with `tools.process.start` and read its output with `tools.process.output`.]"
+      ],
+      "stdout": [
+        "200",
+        "visual exit=1",
+        "  \"loaded\": true,",
+        "  \"errors\": 0,",
+        "  \"phases\": \"start -> playing | gameover=true\",",
+        "health exit=0",
+        "",
+        "6/6 étapes OK, 0 erreur(s) de page",
+        ""
+      ],
+      "timed_out": true,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 122108
+  }
+}

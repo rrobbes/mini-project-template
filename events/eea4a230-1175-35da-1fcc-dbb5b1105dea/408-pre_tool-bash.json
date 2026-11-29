@@ -1,0 +1,18 @@
+{
+  "seq": 408,
+  "received_at": "2026-11-29T14:38:48.641528+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "9XzOze1zE",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc2.json 2>&1; echo \"visual-check exit=$?\"; grep -E '\"(loaded|paddleFollowedMouse|gameOverReached)\"' /tmp/vc2.json; grep -A2 '\"consoleErrors\"\\|\"pageErrors\"' /tmp/vc2.json | head -6"
+    }
+  }
+}

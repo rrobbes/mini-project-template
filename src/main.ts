@@ -2,7 +2,6 @@
 // Le moteur reste pur — l'UI lit son état, les contrôles envoient des Command.
 import Phaser from 'phaser';
 import { DeflectScene } from './ui/game';
-import { WORLD_SIZE } from './engine';
 import { PALETTE } from './ui/palette';
 
 async function boot(): Promise<void> {
@@ -22,16 +21,18 @@ async function boot(): Promise<void> {
   const game = new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game',
-    width: WORLD_SIZE,
-    height: WORLD_SIZE,
+    // Plein écran : le canvas couvre toute la fenêtre (pas de forme carrée).
+    // Chaque partie est créée avec les dimensions courantes de la fenêtre :
+    // le monde du moteur devient rectangulaire, comme l'écran.
+    width: window.innerWidth,
+    height: window.innerHeight,
     backgroundColor: PALETTE.background,
     // Capture fiable du canvas (tests automatisés, captures d'écran).
     preserveDrawingBuffer: true,
-    // Arène responsive : la scène garde son carré 800x800 et s'adapte à la
-    // fenêtre, centrée — occupe la majeure partie de l'écran.
     scale: {
-      mode: Phaser.Scale.FIT,
-      autoCenter: Phaser.Scale.CENTER_BOTH,
+      mode: Phaser.Scale.RESIZE,
+      width: window.innerWidth,
+      height: window.innerHeight,
     },
     scene: [DeflectScene],
   });

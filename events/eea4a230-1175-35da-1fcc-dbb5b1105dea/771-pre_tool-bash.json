@@ -1,0 +1,27 @@
+{
+  "seq": 771,
+  "received_at": "2026-11-29T15:22:53.906340+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "0QNKKzvBF",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && cat > /tmp/patch-mode.py <<'EOF'",
+        "EOF",
+        "sed -i \\",
+        " -e 's|await page.mouse.click(b.x + (b.width / 2), b.y + (b.height \\* 538 / 800)); // JOUER · SOURIS|await page.evaluate(() => { const s = window.__deflect.game.scene.getScene(\"deflect\"); const b = s.startScreen.list.filter((o) => o.type === \"Container\").find((x) => /JOUER\\|PLAY/i.test(x.list[1].text)); b.emit(\"pointerdown\"); });|' \\",
+        " -e 's|await page.mouse.click(b.x + (b.width / 2), b.y + (b.height \\* 538 / 800));$|await page.evaluate(() => { const s = window.__deflect.game.scene.getScene(\"deflect\"); const b = s.startScreen.list.filter((o) => o.type === \"Container\").find((x) => /JOUER\\|PLAY/i.test(x.list[1].text)); b.emit(\"pointerdown\"); });|' \\",
+        " -e 's|await page.mouse.click(b.x + (b.width / 2), b.y + (b.height \\* 492 / 800)); // REJOUER|await page.evaluate(() => { const s = window.__deflect.game.scene.getScene(\"deflect\"); const b = s.overScreen.list.filter((o) => o.type === \"Container\").find((x) => /REJOUER\\|PLAY AGAIN/i.test(x.list[1].text)); b.emit(\"pointerdown\"); });|' \\",
+        " -e 's|await page.mouse.click(b.x + (b.width / 2), b.y + (b.height \\* 694 / 800)); // bouton MODE|await page.evaluate(() => { const s = window.__deflect.game.scene.getScene(\"deflect\"); const b = s.startScreen.list.filter((o) => o.type === \"Container\").find((x) => /MODE/i.test(x.list[1].text)); b.emit(\"pointerdown\"); });|' \\",
+        " scripts/mode-check.mjs && grep -n \"mouse.click\\|emit(\\\"pointerdown\\\")\" scripts/mode-check.mjs"
+      ]
+    }
+  }
+}

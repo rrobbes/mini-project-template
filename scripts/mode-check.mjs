@@ -14,7 +14,7 @@ const note = (step, ok, detail) => {
 };
 
 const browser = await firefox.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
 const errors = [];
 page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
 page.on('pageerror', (e) => errors.push(String(e)));
@@ -113,7 +113,7 @@ try {
   await page.goto(URL);
   await page.waitForFunction(() => window.__deflect?.game?.isRunning, { timeout: 20000 });
   let b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800)); // JOUER · SOURIS
+  await page.evaluate(() => { const s = window.__deflect.game.scene.getScene("deflect"); const b = s.startScreen.list.filter((o) => o.type === "Container").find((x) => /JOUER|PLAY/i.test(x.list[1].text)); b.emit("pointerdown"); });
   await page.waitForTimeout(500);
   let s = await read();
   note('circulaire : partie lancée', s.phase === 'playing' && s.mode === 'circular', `mode=${s.mode}`);
@@ -131,7 +131,7 @@ try {
   s = await sceneOf();
   note('?mode=free : écran de départ affiché', s?.phase === 'start', `phase=${s?.phase}`);
   b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800));
+  await page.evaluate(() => { const s = window.__deflect.game.scene.getScene("deflect"); const b = s.startScreen.list.filter((o) => o.type === "Container").find((x) => /JOUER|PLAY/i.test(x.list[1].text)); b.emit("pointerdown"); });
   await page.waitForTimeout(500);
   s = await read();
   note('libre : partie lancée en mode free', s.phase === 'playing' && s.mode === 'free', `mode=${s.mode}`);
@@ -168,7 +168,7 @@ try {
   }
   await page.waitForTimeout(1400);
   b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 492 / 800)); // REJOUER
+  await page.evaluate(() => { const s = window.__deflect.game.scene.getScene("deflect"); const b = s.overScreen.list.filter((o) => o.type === "Container").find((x) => /REJOUER|PLAY AGAIN/i.test(x.list[1].text)); b.emit("pointerdown"); });
   await page.waitForTimeout(700);
   s = await read();
   note(
@@ -181,9 +181,9 @@ try {
   await page.goto(URL);
   await page.waitForFunction(() => window.__deflect?.game?.isRunning, { timeout: 20000 });
   b = await box();
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 640 / 800)); // bouton MODE
+  await page.evaluate(() => { const s = window.__deflect.game.scene.getScene("deflect"); const b = s.startScreen.list.filter((o) => o.type === "Container").find((x) => /MODE/i.test(x.list[1].text)); b.emit("pointerdown"); });
   await page.waitForTimeout(300);
-  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800)); // JOUER · SOURIS
+  await page.evaluate(() => { const s = window.__deflect.game.scene.getScene("deflect"); const b = s.startScreen.list.filter((o) => o.type === "Container").find((x) => /JOUER|PLAY/i.test(x.list[1].text)); b.emit("pointerdown"); });
   await page.waitForTimeout(500);
   s = await read();
   note('sélecteur : un clic sur MODE bascule en libre', s.mode === 'free' && s.phase === 'playing', `mode=${s.mode}`);

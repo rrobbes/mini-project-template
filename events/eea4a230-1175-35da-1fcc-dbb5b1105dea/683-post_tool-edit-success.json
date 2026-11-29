@@ -1,0 +1,52 @@
+{
+  "seq": 683,
+  "received_at": "2026-11-29T15:10:32.021264+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "UsYBujpkB",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/README.md",
+      "new_string": [
+        "## Interface plein écran",
+        "",
+        "Le jeu occupe **toute la fenêtre**, sans forme carrée ni bandes : le monde du",
+        "moteur est rectangulaire et prend la taille de la fenêtre à chaque partie",
+        "(`Scale.RESIZE` côté Phaser, `state.world = {width, height}`). Les fonds, le",
+        "HUD et les écrans sont positionnés en fractions du monde ; la souris pilote",
+        "le bouclier sur toute la fenêtre. Les boutons s'ajustent automatiquement à",
+        "la taille de leur texte et sont espacés régulièrement.",
+        "",
+        "## Pause, menu et son",
+        "",
+        "- **Pause** pendant la partie : Échap ou P (overlay avec REPRENDRE / MENU) ;",
+        "  la simulation ne rattrape pas le temps de pause.",
+        "- Après chaque partie, l'écran de fin propose **REJOUER** et **MENU** (retour",
+        "  au menu initial).",
+        "- **Effets sonores activables/désactivables** dans PARAMÈTRES (persisté dans",
+        "  le navigateur) — les sons sont synthétisés en WebAudio, aucun fichier."
+      ],
+      "old_string": [
+        "## Interface plein écran",
+        "",
+        "L'application occupe toute la fenêtre : le canvas de jeu (carré) est centré,",
+        "le fond (dégradé + champ d'étoiles) couvre l'écran entier, et la souris",
+        "pilote le bouclier sur toute la fenêtre, même en dehors du canvas. Les",
+        "boutons s'ajustent automatiquement à la taille de leur texte."
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/README.md",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 44
+  }
+}

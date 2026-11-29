@@ -1,0 +1,53 @@
+{
+  "seq": 696,
+  "received_at": "2026-11-29T15:11:14.379176+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xHukJQiRA",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests \" && npm run build 2>&1 | tail -1 && echo TSC-OK && npx vite build 2>&1 | grep \"built in\" && git status --short | grep -v \"^?? events/\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | grep -E \"Test Files|Tests \" && npm run build 2>&1 | tail -1 && echo TSC-OK && npx vite build 2>&1 | grep \"built in\" && git status --short | grep -v \"^?? events/\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m9 passed\u001b[39m\u001b[22m\u001b[90m (9)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m87 passed\u001b[39m\u001b[22m\u001b[90m (87)\u001b[39m",
+        "",
+        "TSC-OK",
+        "\u001b[32m✓ built in 2.92s\u001b[39m",
+        " M PROGRESS.md",
+        " M README.md",
+        " M scripts/health-check.mjs",
+        " M scripts/mode-check.mjs",
+        " M scripts/visual-check.mjs",
+        " M src/controls/cli.ts",
+        " M src/controls/webcam.ts",
+        " M src/engine/__tests__/engine.test.ts",
+        " M src/engine/spawner.ts",
+        " M src/engine/state.ts",
+        " M src/engine/step.ts",
+        " M src/engine/types.ts",
+        " M src/main.ts",
+        " M src/ui/audio.ts",
+        " M src/ui/game.ts",
+        " M src/ui/i18n.ts",
+        " M src/ui/textures.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 6406
+  }
+}

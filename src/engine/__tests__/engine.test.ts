@@ -3,7 +3,7 @@
 import { describe, it, expect } from 'vitest';
 import { createInitialState, step } from '../index';
 import { reflect, hitCore, hitPaddle } from '../collisions';
-import { difficulty } from '../spawner';
+import { difficulty, spawnProjectile } from '../spawner';
 import { Command, GameState, PROJECTILE_RADIUS } from '../types';
 
 const DT = 1 / 60;
@@ -126,6 +126,49 @@ describe('difficulté', () => {
     const late = difficulty(30);
     expect(late.speed).toBeGreaterThan(early.speed);
     expect(late.spawnInterval).toBeLessThan(early.spawnInterval);
+  });
+});
+
+describe('monde rectangulaire (plein écran)', () => {
+  it('le noyau est au centre du monde et les spawns partent des bords du rectangle', () => {
+    const s = createInitialState(1, 'circular', 2, { width: 1280, height: 720 });
+    expect(s.world).toEqual({ width: 1280, height: 720 });
+    expect(s.core.pos).toEqual({ x: 640, y: 360 });
+    // RNG déterministe simple pour balayer les 4 bords.
+    let seed = 42;
+    const rng = () => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    };
+    const seen = new Set<number>();
+    for (let i = 0; i < 60; i++) {
+      const p = spawnProjectile(s, rng);
+      const onBorder =
+        p.pos.x <= -PROJECTILE_RADIUS + 1e-6 ||
+        p.pos.x >= s.world.width + PROJECTILE_RADIUS - 1e-6 ||
+        p.pos.y <= -PROJECTILE_RADIUS + 1e-6 ||
+        p.pos.y >= s.world.height + PROJECTILE_RADIUS - 1e-6;
+      expect(onBorder).toBe(true);
+      if (p.pos.y <= -PROJECTILE_RADIUS + 1e-6) seen.add(0);
+      else if (p.pos.x >= s.world.width + PROJECTILE_RADIUS - 1e-6) seen.add(1);
+      else if (p.pos.y >= s.world.height + PROJECTILE_RADIUS - 1e-6) seen.add(2);
+      else seen.add(3);
+    }
+    expect(seen.size).toBe(4); // les 4 bords sont utilisés
+  });
+
+  it('le bouclier libre reste dans les bornes du rectangle', () => {
+    const s = createInitialState(1, 'free', 2, { width: 1280, height: 720 });
+    for (let i = 0; i < 600 && !s.gameOver; i++) step(s, { shieldTarget: { x: -500, y: 99999 } }, DT);
+    expect(s.shield.pos.x).toBeGreaterThanOrEqual(0);
+    expect(s.shield.pos.x).toBeLessThanOrEqual(s.world.width);
+    expect(s.shield.pos.y).toBeGreaterThanOrEqual(0);
+    expect(s.shield.pos.y).toBeLessThanOrEqual(s.world.height);
+  });
+
+  it('le monde par défaut reste le carré 800x800 (CLI, tests)', () => {
+    const s = createInitialState(1);
+    expect(s.world).toEqual({ width: 800, height: 800 });
   });
 });
 

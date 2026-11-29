@@ -68,7 +68,7 @@ function regionCount(grid, step, x0, y0, x1, y1, pred) {
 function analyzeScreen(grid, step) {
   return {
     // Éléments attendus, par zone.
-    titleOrText: regionCount(grid, step, 250, 270, 550, 340, (r, g, b) => (r + g + b) / 3 > 120),
+    titleOrText: regionCount(grid, step, 100, 50, 700, 340, (r, g, b) => (r + g + b) / 3 > 120),
     coreCenter: regionCount(grid, step, 380, 380, 420, 420, (r, g, b) => g > 100 && b > 120),
     shieldRing: (() => {
       let n = 0;
@@ -88,7 +88,7 @@ function analyzeScreen(grid, step) {
 }
 
 const browser = await firefox.launch({ headless: true });
-const page = await browser.newPage({ viewport: { width: 1100, height: 900 } });
+const page = await browser.newPage({ viewport: { width: 800, height: 800 } });
 page.on('console', (msg) => {
   if (msg.type() === 'error') report.consoleErrors.push(msg.text());
 });
@@ -130,9 +130,15 @@ if (report.loaded) {
   // Lancer la partie via le bouton JOUER.
   const box = await page.locator('#game canvas').boundingBox();
   const sx = box.width / 800;
-  const click = (x, y) => page.mouse.click(box.x + x * sx, box.y + y * sx);
   const move = (x, y) => page.mouse.move(box.x + x * sx, box.y + y * sx);
-  await click(400, 480);
+  // Clic par libellé sur le bouton (robuste au layout) : JOUER · SOURIS / PLAY · MOUSE.
+  await page.evaluate(() => {
+    const s = window.__deflect.game.scene.getScene('deflect');
+    const btn = s.startScreen.list
+      .filter((o) => o.type === 'Container')
+      .find((b) => /JOUER|PLAY/i.test(b.list[1].text));
+    btn.emit('pointerdown');
+  });
   await page.waitForTimeout(400);
   report.phasePlaying = (await sceneOf())?.phase ?? null;
 

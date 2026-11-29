@@ -1,0 +1,36 @@
+{
+  "seq": 545,
+  "received_at": "2026-11-29T14:58:58.290492+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "jQlvlKlTj",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && sed -i 's|  if (!ctx) return;|  if (!canPlay()) return;|g' src/ui/audio.ts && grep -n \"canPlay()\" src/ui/audio.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && sed -i 's|  if (!ctx) return;|  if (!canPlay()) return;|g' src/ui/audio.ts && grep -n \"canPlay()\" src/ui/audio.ts",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "43:function canPlay(): boolean {",
+        "49:  if (!canPlay()) return;",
+        "65:  if (!canPlay()) return;",
+        "81:  if (!canPlay()) return;",
+        "112:  if (!canPlay()) return;",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 54
+  }
+}

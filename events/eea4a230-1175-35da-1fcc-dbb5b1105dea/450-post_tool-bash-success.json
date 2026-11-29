@@ -1,0 +1,40 @@
+{
+  "seq": 450,
+  "received_at": "2026-11-29T14:41:51.848107+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "lpAMfYcoX",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"click(\\|press(\" scripts/*.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"click(\\|press(\" scripts/*.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "scripts/health-check.mjs:36:  await page.mouse.click(box.x + 400 * sx, box.y + 466 * sx); // JOUER · SOURIS",
+        "scripts/health-check.mjs:95:  await page.mouse.click(box.x + 400 * sx, box.y + 492 * sx); // REJOUER",
+        "scripts/mode-check.mjs:116:  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800)); // JOUER · SOURIS",
+        "scripts/mode-check.mjs:134:  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800));",
+        "scripts/mode-check.mjs:171:  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 492 / 800)); // REJOUER",
+        "scripts/mode-check.mjs:184:  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 640 / 800)); // bouton MODE",
+        "scripts/mode-check.mjs:186:  await page.mouse.click(b.x + (b.width / 2), b.y + (b.height * 466 / 800)); // JOUER · SOURIS",
+        "scripts/visual-check.mjs:133:  const click = (x, y) => page.mouse.click(box.x + x * sx, box.y + y * sx);",
+        "scripts/visual-check.mjs:135:  await click(400, 480);",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 35
+  }
+}

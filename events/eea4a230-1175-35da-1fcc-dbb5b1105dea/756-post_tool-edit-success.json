@@ -1,0 +1,59 @@
+{
+  "seq": 756,
+  "received_at": "2026-11-29T15:20:40.848515+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "1SLVIdl7w",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "    this.phase = 'paused';",
+        "    this.accumulator = 0; // la sim ne rattrape pas le temps de pause",
+        "    const H = this.H;",
+        "    const [yTitle, yHint, yResume, yMenu] = this.stackY(",
+        "      [62, 21, 54, 54],",
+        "      H * 0.08,",
+        "      H * 0.92,",
+        "      Math.max(8, H * 0.03),",
+        "    );",
+        "    const dim = this.add.graphics().fillStyle(0x050811, 0.55).fillRect(0, 0, this.W, this.H);",
+        "    const title = this.add",
+        "      .text(this.R, yTitle, t('pause.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.text })",
+        "      .setOrigin(0.5);",
+        "    const hint = this.add",
+        "      .text(this.R, yHint, t('pause.hint'), { fontFamily: FONTS.hud, fontSize: '15px', color: PALETTE.textDim })",
+        "      .setOrigin(0.5);",
+        "    const btnResume = this.makeButton(t('pause.resume'), yResume, () => this.resumeGame());",
+        "    const btnMenu = this.makeButton(t('pause.menu'), yMenu, () => this.goToMenu());"
+      ],
+      "old_string": [
+        "    this.phase = 'paused';",
+        "    this.accumulator = 0; // la sim ne rattrape pas le temps de pause",
+        "    const H = this.H;",
+        "    const dim = this.add.graphics().fillStyle(0x050811, 0.55).fillRect(0, 0, this.W, this.H);",
+        "    const title = this.add",
+        "      .text(this.R, H * 0.4, t('pause.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.text })",
+        "      .setOrigin(0.5);",
+        "    const hint = this.add",
+        "      .text(this.R, H * 0.465, t('pause.hint'), { fontFamily: FONTS.hud, fontSize: '15px', color: PALETTE.textDim })",
+        "      .setOrigin(0.5);",
+        "    const btnResume = this.makeButton(t('pause.resume'), H * 0.55, () => this.resumeGame());",
+        "    const btnMenu = this.makeButton(t('pause.menu'), H * 0.635, () => this.goToMenu());"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 18,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 114
+  }
+}
