@@ -6,6 +6,17 @@ export const BALANCE = {
   coreLives: 3,
   /** Invulnérabilité du noyau après un dégât (secondes). */
   invulnerability: 1.5,
+  /** Bouclier libre (mode 'free') — voir `moveShield` dans step.ts. */
+  freeShield: {
+    /** Vitesse de déplacement maximale du bouclier (px/s). */
+    speed: 420,
+    /** Distance minimale au noyau : interdit de camper sur le noyau (px). */
+    minCoreDistance: 90,
+    /** Demi-longueur du segment de collision du bouclier (px). */
+    halfLength: 40,
+    /** Marge contre les bords de l'arène (px). */
+    arenaMargin: 16,
+  },
   /** Courbe de difficulté — voir `difficulty()` dans spawner.ts. */
   difficulty: {
     /** Délai de grâce : aucun projectile pendant les premières secondes. */

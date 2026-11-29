@@ -1,8 +1,57 @@
-import { GameState, Command } from './types';
+import { GameState, Command, Vec2 } from './types';
 import { makeRng } from './rng';
 import { spawnProjectile, difficulty } from './spawner';
-import { hitPaddle, hitCore, reflect, movingTowardCore } from './collisions';
+import { hitPaddle, hitCore, reflect, movingTowardCore, hitShield } from './collisions';
 import { BALANCE } from './balance';
+
+/**
+ * Bouclier libre : cible autorisée — dans l'arène (avec marge) et hors de la
+ * zone interdite autour du noyau (anti-camping).
+ */
+function clampShieldTarget(state: GameState, target: Vec2): Vec2 {
+  const { arenaMargin, minCoreDistance } = BALANCE.freeShield;
+  const m = arenaMargin + BALANCE.freeShield.halfLength;
+  const x = Math.max(m, Math.min(state.worldSize - m, target.x));
+  const y = Math.max(m, Math.min(state.worldSize - m, target.y));
+  const dx = x - state.core.pos.x;
+  const dy = y - state.core.pos.y;
+  const dist = Math.hypot(dx, dy);
+  if (dist < minCoreDistance) {
+    const k = dist < 1e-9 ? 0 : minCoreDistance / dist;
+    // Cible sur l'axe visé, à la distance minimale du noyau ; si la cible
+    // tombe pile sur le noyau, on reste du côté opposé au bouclier actuel.
+    if (dist < 1e-9) {
+      const sx = state.shield.pos.x - state.core.pos.x;
+      const sy = state.shield.pos.y - state.core.pos.y;
+      const sl = Math.hypot(sx, sy) || 1;
+      return { x: state.core.pos.x + (sx / sl) * minCoreDistance, y: state.core.pos.y + (sy / sl) * minCoreDistance };
+    }
+    return { x: state.core.pos.x + dx * k, y: state.core.pos.y + dy * k };
+  }
+  return { x, y };
+}
+
+/** Déplace le bouclier libre vers sa cible, à vitesse bornée (déterministe). */
+function moveShield(state: GameState, target: Vec2, dt: number): void {
+  const t = clampShieldTarget(state, target);
+  const pos = state.shield.pos;
+  const dx = t.x - pos.x;
+  const dy = t.y - pos.y;
+  const dist = Math.hypot(dx, dy);
+  const maxStep = BALANCE.freeShield.speed * dt;
+  if (dist <= maxStep || dist < 1e-9) {
+    pos.x = t.x;
+    pos.y = t.y;
+  } else {
+    pos.x += (dx / dist) * maxStep;
+    pos.y += (dy / dist) * maxStep;
+  }
+  // Anti-camping robuste : même en chemin, la position finale du pas reste
+  // hors de la zone interdite (le déplacement ne peut pas couper le noyau).
+  const clamped = clampShieldTarget(state, pos);
+  pos.x = clamped.x;
+  pos.y = clamped.y;
+}
 
 /** Avance la simulation d'un pas de dt secondes. Modifie l'état en place. */
 export function step(state: GameState, cmd: Command, dt: number): void {
@@ -10,10 +59,13 @@ export function step(state: GameState, cmd: Command, dt: number): void {
 
   const rng = makeRng(state.seed + Math.floor(state.elapsed * 1000) + state.nextId);
 
-  // 1. Orienter la raquette vers l'angle cible (mouvement instantané).
-  //    Le raccourci angulaire est conservé pour que l'angle brut reste
-  //    continu (rendu/traînée) et que le déterminisme soit inchangé.
-  if (cmd.paddleAngle !== undefined) {
+  // 1. Contrôles : orientation instantanée de la raquette (mode circulaire)
+  //    ou déplacement borné du bouclier (mode libre).
+  if (state.mode === 'free') {
+    if (cmd.shieldTarget !== undefined) moveShield(state, cmd.shieldTarget, dt);
+  } else if (cmd.paddleAngle !== undefined) {
+    //    Le raccourci angulaire est conservé pour que l'angle brut reste
+    //    continu (rendu/traînée) et que le déterminisme soit inchangé.
     let diff = cmd.paddleAngle - state.paddle.angle;
     // Raccourci angulaire (ex: passer de 350° à 10°)
     while (diff > Math.PI) diff -= 2 * Math.PI;
@@ -61,10 +113,13 @@ export function step(state: GameState, cmd: Command, dt: number): void {
       }
       continue; // projectile détruit dans tous les cas
     }
-    if (hitPaddle(state, p) && movingTowardCore(state, p)) {
-      // Renvoi : le projectile reste en jeu et repart vers l'extérieur.
-      // La garde « se dirige vers le noyau » évite les re-rebonds tant qu'il
-      // traverse la bande de la raquette (le score ne compte qu'une fois).
+    // Renvoi (raquette circulaire ou bouclier libre) : le projectile reste
+    // en jeu et repart vers l'extérieur. La garde « se dirige vers le
+    // noyau » évite les re-rebonds tant qu'il traverse le bouclier
+    // (le score ne compte qu'une fois).
+    const deflected =
+      state.mode === 'free' ? hitShield(state, p) && movingTowardCore(state, p) : hitPaddle(state, p) && movingTowardCore(state, p);
+    if (deflected) {
       reflect(state, p);
       state.score++;
     }

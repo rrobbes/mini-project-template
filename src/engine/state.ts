@@ -1,12 +1,16 @@
-import { GameState, WORLD_SIZE, CORE_RADIUS, PADDLE_DISTANCE, PADDLE_ARC } from './types';
+import { GameState, GameMode, WORLD_SIZE, CORE_RADIUS, PADDLE_DISTANCE, PADDLE_ARC } from './types';
 import { BALANCE } from './balance';
 
 /** Crée l'état initial d'une partie (vies et invulnérabilité comprises). */
-export function createInitialState(seed: number = 1): GameState {
+export function createInitialState(seed: number = 1, mode: GameMode = 'circular'): GameState {
+  const core = { pos: { x: WORLD_SIZE / 2, y: WORLD_SIZE / 2 }, radius: CORE_RADIUS };
   return {
     worldSize: WORLD_SIZE,
-    core: { pos: { x: WORLD_SIZE / 2, y: WORLD_SIZE / 2 }, radius: CORE_RADIUS },
+    core,
+    mode,
     paddle: { angle: 0, arcLength: PADDLE_ARC, distance: PADDLE_DISTANCE },
+    // Bouclier libre : départ à droite du noyau, hors de la zone interdite.
+    shield: { pos: { x: core.pos.x + PADDLE_DISTANCE, y: core.pos.y } },
     projectiles: [],
     score: 0,
     lives: BALANCE.coreLives,

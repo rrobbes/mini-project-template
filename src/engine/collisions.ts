@@ -1,4 +1,5 @@
-import { GameState, Projectile, Paddle } from './types';
+import { GameState, Projectile, Paddle, Vec2 } from './types';
+import { BALANCE } from './balance';
 
 /** Convertit un angle de raquette en position du centre de l'arc sur le cercle. */
 export function paddleCenter(state: GameState, paddle: Paddle) {
@@ -43,6 +44,33 @@ export function movingTowardCore(state: GameState, p: Projectile): boolean {
   const dx = state.core.pos.x - p.pos.x;
   const dy = state.core.pos.y - p.pos.y;
   return p.vel.x * dx + p.vel.y * dy > 0;
+}
+
+/**
+ * Bouclier libre : segment perpendiculaire à l'axe noyau → bouclier
+ * (le bouclier fait toujours face au noyau). Retourne ses extrémités.
+ */
+export function shieldSegment(state: GameState): { a: Vec2; b: Vec2 } {
+  const { pos } = state.shield;
+  const dx = pos.x - state.core.pos.x;
+  const dy = pos.y - state.core.pos.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const tx = -dy / len; // tangente à l'axe noyau → bouclier
+  const ty = dx / len;
+  const h = BALANCE.freeShield.halfLength;
+  return { a: { x: pos.x - tx * h, y: pos.y - ty * h }, b: { x: pos.x + tx * h, y: pos.y + ty * h } };
+}
+
+/** Teste si un projectile touche le bouclier libre (distance point-segment). */
+export function hitShield(state: GameState, p: Projectile): boolean {
+  const { a, b } = shieldSegment(state);
+  const abx = b.x - a.x;
+  const aby = b.y - a.y;
+  const lenSq = abx * abx + aby * aby || 1;
+  const t = Math.max(0, Math.min(1, ((p.pos.x - a.x) * abx + (p.pos.y - a.y) * aby) / lenSq));
+  const cx = a.x + abx * t;
+  const cy = a.y + aby * t;
+  return Math.hypot(p.pos.x - cx, p.pos.y - cy) <= p.radius + 4;
 }
 
 /** Rebond : inverse la composante radiale de la vélocité (rebond vers l'extérieur). */

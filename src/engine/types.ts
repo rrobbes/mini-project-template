@@ -21,11 +21,18 @@ export interface Paddle {
   distance: number;
 }
 
+/** Modes de jeu : raquette circulaire ou bouclier libre en 2D. */
+export type GameMode = 'circular' | 'free';
+
 export interface GameState {
   /** Taille du monde (carré). */
   worldSize: number;
   core: { pos: Vec2; radius: number };
+  /** Mode de jeu — choisi à la création, immuable pendant la partie. */
+  mode: GameMode;
   paddle: Paddle;
+  /** Bouclier libre (mode 'free') : centre du segment, orienté vers le noyau. */
+  shield: { pos: Vec2 };
   projectiles: Projectile[];
   score: number;
   /** Vies restantes du noyau (game over à 0). */
@@ -43,10 +50,16 @@ export interface GameState {
   seed: number;
 }
 
-/** Commandes envoyées au moteur à chaque pas. */
+/**
+ * Commandes envoyées au moteur à chaque pas.
+ * - mode 'circular' : `paddleAngle` (angle cible sur l'arc).
+ * - mode 'free' : `shieldTarget` (position cible du bouclier en 2D).
+ */
 export interface Command {
   /** Position absolue de la raquette sur l'arc (radians), ou null = ne bouge pas. */
   paddleAngle?: number;
+  /** Position cible du bouclier libre (coordonnées monde). */
+  shieldTarget?: Vec2;
 }
 
 export const WORLD_SIZE = 800;
