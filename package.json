@@ -4,7 +4,7 @@
   "description": "Jeu d'arcade 2D - défendre un noyau avec une raquette contrôlée à la main",
   "type": "module",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc --noEmit && vite build",
     "cli": "tsx cli/deflect-cli.ts",
     "dev": "vite",
     "start": "vite --open",
