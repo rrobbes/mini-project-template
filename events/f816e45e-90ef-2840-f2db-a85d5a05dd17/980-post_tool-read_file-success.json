@@ -1,0 +1,54 @@
+{
+  "seq": 980,
+  "received_at": "2026-11-30T10:57:43.396405+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "NgeAYcC8v",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/cli/deflect-cli.ts",
+      "limit": 20
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "// CLI agent pour DEFLECT — état persisté entre les invocations.",
+        "// Usage : deflect-cli <commande> [argument]",
+        "//   state                 affiche l'état complet de la partie",
+        "//   move <angle>          fixe l'angle cible de la raquette (mode circulaire)",
+        "//   shield <x> <y>        fixe la position cible du bouclier (mode libre)",
+        "//   mode <circular|free>  change de mode (repart d'une nouvelle partie)",
+        "//   step [n]              avance la simulation de n pas (défaut 1, 1 pas = 1/60 s)",
+        "//   reset [circular|free] [niveau 1-3]  repart d'une nouvelle partie",
+        "//                                       (mode défaut : circulaire, niveau défaut : 2)",
+        "// Fichier de session : .deflect-session.json (ou $DEFLECT_SESSION).",
+        "import { createInitialState, GameMode, clampLevel, BALANCE } from '../src/engine';",
+        "import { advance, applyCommand, loadSession, saveSession } from '../src/controls/cli';",
+        "",
+        "const args = process.argv.slice(2);",
+        "const cmd = args[0];",
+        "",
+        "const parseMode = (value: string | undefined): GameMode | null => {",
+        "  if (value === 'circular' || value === 'free') return value;",
+        "  return null;",
+        "};",
+        ""
+      ],
+      "file_size_bytes": 4323,
+      "lines_read": 20,
+      "next_offset": 20,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/cli/deflect-cli.ts",
+      "returned_bytes": 1095,
+      "total_lines": 89,
+      "was_truncated": true
+    },
+    "tool_error": null,
+    "duration_ms": 36
+  }
+}

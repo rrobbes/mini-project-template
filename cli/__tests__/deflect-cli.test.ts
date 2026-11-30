@@ -72,4 +72,35 @@ describe('parité moteur ↔ CLI (étape 10)', () => {
       expect(JSON.stringify(cliState)).toBe(JSON.stringify(engineState));
     },
   );
+
+  it(
+    'parité avec commandes de distance (move + dist) — anneaux',
+    { timeout: 60000 },
+    () => {
+      const script = [
+        { angle: 1.2, dist: 200, steps: 30 },
+        { angle: -0.8, dist: 120, steps: 60 },
+        { angle: 2.9, dist: 352, steps: 30 },
+      ];
+
+      // Moteur direct : mêmes commandes {paddleAngle, paddleDistance}.
+      const engineState = createInitialState(1);
+      for (const { angle, dist, steps } of script) {
+        const cmd: Command = { paddleAngle: angle, paddleDistance: dist };
+        for (let i = 0; i < steps && !engineState.gameOver; i++) step(engineState, cmd, DT);
+      }
+
+      // CLI en sous-processus.
+      runCli('reset');
+      for (const { angle, dist, steps } of script) {
+        runCli('move', String(angle));
+        runCli('dist', String(dist));
+        runCli('step', String(steps));
+      }
+      const cliState = JSON.parse(runCli('state'));
+
+      expect(JSON.stringify(cliState)).toBe(JSON.stringify(engineState));
+      expect(cliState.paddle.distance).toBe(352); // la dernière distance a été appliquée
+    },
+  );
 });

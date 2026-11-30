@@ -2,6 +2,8 @@
 // Usage : deflect-cli <commande> [argument]
 //   state                 affiche l'état complet de la partie
 //   move <angle>          fixe l'angle cible de la raquette (mode circulaire)
+//   dist <n>              fixe la distance cible de la raquette au noyau (px,
+//                         clampée [60, 360]) — change d'anneau visible (mode circulaire)
 //   shield <x> <y>        fixe la position cible du bouclier (mode libre)
 //   mode <circular|free>  change de mode (repart d'une nouvelle partie)
 //   step [n]              avance la simulation de n pas (défaut 1, 1 pas = 1/60 s)
@@ -36,6 +38,17 @@ switch (cmd) {
     console.log(JSON.stringify({ targetAngle: session.targetAngle, paddle: session.state.paddle }));
     break;
   }
+  case 'dist': {
+    const d = parseFloat(args[1]);
+    if (Number.isNaN(d)) { console.error('distance requise (px)'); process.exit(1); }
+    const session = loadSession();
+    if (session.state.gameOver) { console.error('partie terminée — faites reset'); process.exit(1); }
+    if (session.state.mode === 'free') { console.error('mode bouclier libre — utilisez shield <x> <y>'); process.exit(1); }
+    applyCommand(session, { paddleDistance: d });
+    saveSession(session);
+    console.log(JSON.stringify({ targetDistance: session.targetDistance, paddle: session.state.paddle }));
+    break;
+  }
   case 'shield': {
     const x = parseFloat(args[1]);
     const y = parseFloat(args[2]);
@@ -51,7 +64,7 @@ switch (cmd) {
   case 'mode': {
     const mode = parseMode(args[1]);
     if (!mode) { console.error('mode requis : circular ou free'); process.exit(1); }
-    const fresh = { state: createInitialState(1, mode), targetAngle: null, targetPos: null };
+    const fresh = { state: createInitialState(1, mode), targetAngle: null, targetDistance: null, targetPos: null };
     saveSession(fresh);
     console.log(JSON.stringify({ ok: true, mode }));
     break;
@@ -67,12 +80,12 @@ switch (cmd) {
   case 'reset': {
     const mode = parseMode(args[1]) ?? 'circular';
     const level = args[2] !== undefined ? clampLevel(parseInt(args[2], 10) || BALANCE.defaultLevel) : BALANCE.defaultLevel;
-    const fresh = { state: createInitialState(1, mode, level), targetAngle: null, targetPos: null };
+    const fresh = { state: createInitialState(1, mode, level), targetAngle: null, targetDistance: null, targetPos: null };
     saveSession(fresh);
     console.log(JSON.stringify({ ok: true, mode, level: fresh.state.level }));
     break;
   }
   default:
-    console.log('Usage: deflect-cli <state|move <angle>|shield <x> <y>|mode <circular|free>|step [n]|reset [circular|free] [niveau 1-3]>');
+    console.log('Usage: deflect-cli <state|move <angle>|dist <n>|shield <x> <y>|mode <circular|free>|step [n]|reset [circular|free] [niveau 1-3]>');
     process.exit(cmd ? 1 : 0);
 }

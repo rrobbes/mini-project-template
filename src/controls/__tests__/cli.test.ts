@@ -110,6 +110,36 @@ describe('commande d\'angle cible', () => {
   });
 });
 
+describe('commande de distance cible (anneaux)', () => {
+  it('applyCommand paddleDistance est conservé et persisté entre save/load', () => {
+    const session = loadSession();
+    applyCommand(session, { paddleDistance: 280 });
+    expect(session.targetDistance).toBe(280);
+    saveSession(session);
+    expect(loadSession().targetDistance).toBe(280);
+  });
+
+  it('la distance cible est appliquée (clampée) au pas suivant', () => {
+    const session = loadSession();
+    applyCommand(session, { paddleDistance: 9999 });
+    advance(session, 1);
+    expect(session.state.paddle.distance).toBe(BALANCE.paddle.maxDistance);
+    applyCommand(session, { paddleDistance: 200 });
+    advance(session, 1);
+    expect(session.state.paddle.distance).toBe(200);
+  });
+
+  it('une ancienne session sans targetDistance reprend proprement (null)', () => {
+    fs.writeFileSync(
+      SESSION,
+      JSON.stringify({ state: createInitialState(1), targetAngle: 1.5, targetPos: null }),
+    );
+    const reloaded = loadSession();
+    expect(reloaded.targetDistance ?? null).toBeNull();
+    expect(reloaded.targetAngle).toBeCloseTo(1.5, 10);
+  });
+});
+
 describe('session CLI en mode bouclier libre', () => {
   it('la cible 2D est conservée entre save et load', () => {
     const session: CliSession = {

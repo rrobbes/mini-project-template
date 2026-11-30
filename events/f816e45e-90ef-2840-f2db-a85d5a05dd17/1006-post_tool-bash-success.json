@@ -1,0 +1,33 @@
+{
+  "seq": 1006,
+  "received_at": "2026-11-30T10:59:49.769224+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "J1U2mARNb",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && export DEFLECT_SESSION=/tmp/agent-smoke.json && rm -f $DEFLECT_SESSION && npm run cli -- reset circular 2 >/dev/null 2>&1 && npm run cli -- dist 280 >/dev/null 2>&1 && npm run cli -- move 1.2 >/dev/null 2>&1 && npm run cli -- step 30 >/dev/null 2>&1 && npm run cli -- state 2>/dev/null | sed -n '/^{/,$p' | python3 -c \"import json,sys; s=json.load(sys.stdin); print('distance:', s['paddle']['distance'], '| angle:', round(s['paddle']['angle'],3), '| champs powerups:', 'powerups' in s, '| shieldUntil' in s, '| novaUntil' in s, '| slowUntil' in s)\" && npm run cli -- dist 200 >/dev/null 2>&1 && npm run cli -- step 5 >/dev/null 2>&1 && npm run cli -- state 2>/dev/null | sed -n '/^{/,$p' | python3 -c \"import json,sys; print('distance après dist 200:', json.load(sys.stdin)['paddle']['distance'])\"; rm -f $DEFLECT_SESSION"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && export DEFLECT_SESSION=/tmp/agent-smoke.json && rm -f $DEFLECT_SESSION && npm run cli -- reset circular 2 >/dev/null 2>&1 && npm run cli -- dist 280 >/dev/null 2>&1 && npm run cli -- move 1.2 >/dev/null 2>&1 && npm run cli -- step 30 >/dev/null 2>&1 && npm run cli -- state 2>/dev/null | sed -n '/^{/,$p' | python3 -c \"import json,sys; s=json.load(sys.stdin); print('distance:', s['paddle']['distance'], '| angle:', round(s['paddle']['angle'],3), '| champs powerups:', 'powerups' in s, '| shieldUntil' in s, '| novaUntil' in s, '| slowUntil' in s)\" && npm run cli -- dist 200 >/dev/null 2>&1 && npm run cli -- step 5 >/dev/null 2>&1 && npm run cli -- state 2>/dev/null | sed -n '/^{/,$p' | python3 -c \"import json,sys; print('distance après dist 200:', json.load(sys.stdin)['paddle']['distance'])\"; rm -f $DEFLECT_SESSION",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "distance: 280 | angle: 1.2 | champs powerups: True False False False",
+        "distance après dist 200: 200",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1498
+  }
+}

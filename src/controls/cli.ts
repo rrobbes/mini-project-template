@@ -12,6 +12,8 @@ export interface CliSession {
   state: GameState;
   /** Angle cible de la raquette (commande en attente), ou null. */
   targetAngle: number | null;
+  /** Distance cible de la raquette au noyau (anneaux, mode circulaire), ou null. */
+  targetDistance?: number | null;
   /** Position cible du bouclier libre (commande en attente), ou null. */
   targetPos: { x: number; y: number } | null;
 }
@@ -75,6 +77,7 @@ export function loadSession(seed: number = 1): CliSession {
         return {
           state,
           targetAngle: typeof data?.targetAngle === 'number' ? data.targetAngle : null,
+          targetDistance: typeof data?.targetDistance === 'number' ? data.targetDistance : null,
           targetPos,
         };
       }
@@ -82,7 +85,7 @@ export function loadSession(seed: number = 1): CliSession {
       // Fichier corrompu : on repart d'une nouvelle partie.
     }
   }
-  return { state: createInitialState(seed), targetAngle: null, targetPos: null };
+  return { state: createInitialState(seed), targetAngle: null, targetDistance: null, targetPos: null };
 }
 
 /** Écrit la session sur disque (atomic write pour éviter les sessions à moitié écrites). */
@@ -100,6 +103,7 @@ export function saveSession(session: CliSession): void {
  */
 export function applyCommand(session: CliSession, cmd: Command): void {
   if (cmd.paddleAngle !== undefined) session.targetAngle = cmd.paddleAngle;
+  if (cmd.paddleDistance !== undefined) session.targetDistance = cmd.paddleDistance;
   if (cmd.shieldTarget !== undefined) session.targetPos = { ...cmd.shieldTarget };
 }
 
@@ -110,9 +114,10 @@ export function advance(session: CliSession, n: number): void {
       ? session.targetPos === null
         ? {}
         : { shieldTarget: session.targetPos }
-      : session.targetAngle === null
-        ? {}
-        : { paddleAngle: session.targetAngle };
+      : {
+          ...(session.targetAngle !== null ? { paddleAngle: session.targetAngle } : {}),
+          ...(session.targetDistance != null ? { paddleDistance: session.targetDistance } : {}),
+        };
   for (let i = 0; i < n && !session.state.gameOver; i++) {
     step(session.state, cmd, DT);
   }

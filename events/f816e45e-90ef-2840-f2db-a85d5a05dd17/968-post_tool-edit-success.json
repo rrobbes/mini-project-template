@@ -1,0 +1,62 @@
+{
+  "seq": 968,
+  "received_at": "2026-11-30T10:57:20.568264+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "peobHjFtk",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "new_string": [
+        "        const targetPos =",
+        "          typeof data?.targetPos?.x === 'number' && typeof data?.targetPos?.y === 'number'",
+        "            ? { x: data.targetPos.x, y: data.targetPos.y }",
+        "            : null;",
+        "        return {",
+        "          state,",
+        "          targetAngle: typeof data?.targetAngle === 'number' ? data.targetAngle : null,",
+        "          targetDistance: typeof data?.targetDistance === 'number' ? data.targetDistance : null,",
+        "          targetPos,",
+        "        };",
+        "      }",
+        "    } catch {",
+        "      // Fichier corrompu : on repart d'une nouvelle partie.",
+        "    }",
+        "  }",
+        "  return { state: createInitialState(seed), targetAngle: null, targetDistance: null, targetPos: null };",
+        "}"
+      ],
+      "old_string": [
+        "        const targetPos =",
+        "          typeof data?.targetPos?.x === 'number' && typeof data?.targetPos?.y === 'number'",
+        "            ? { x: data.targetPos.x, y: data.targetPos.y }",
+        "            : null;",
+        "        return {",
+        "          state,",
+        "          targetAngle: typeof data?.targetAngle === 'number' ? data.targetAngle : null,",
+        "          targetPos,",
+        "        };",
+        "      }",
+        "    } catch {",
+        "      // Fichier corrompu : on repart d'une nouvelle partie.",
+        "    }",
+        "  }",
+        "  return { state: createInitialState(seed), targetAngle: null, targetPos: null };",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 146
+  }
+}

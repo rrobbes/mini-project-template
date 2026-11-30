@@ -1,0 +1,18 @@
+{
+  "seq": 1003,
+  "received_at": "2026-11-30T10:59:37.558532+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xXGrzGbbP",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && export DEFLECT_SESSION=/tmp/agent-smoke.json && rm -f $DEFLECT_SESSION && npm run cli -- reset circular 2 && npm run cli -- dist 280 && npm run cli -- move 1.2 && npm run cli -- step 30 >/dev/null && npm run cli -- state | python3 -c \"import json,sys; s=json.load(sys.stdin); print('distance:', s['paddle']['distance'], '| angle:', round(s['paddle']['angle'],3), '| powerups field:', 'powerups' in s, '| shieldUntil' in s and 'shieldUntil' in s)\" && npm run cli -- dist 200 >/dev/null && npm run cli -- step 5 >/dev/null && npm run cli -- state | python3 -c \"import json,sys; print('distance après dist 200:', json.load(sys.stdin)['paddle']['distance'])\"; npm run cli -- mode free >/dev/null && (npm run cli -- dist 100; echo \"exit=$?\") ; rm -f $DEFLECT_SESSION"
+    }
+  }
+}

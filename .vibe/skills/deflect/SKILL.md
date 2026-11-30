@@ -31,22 +31,23 @@ la variable d'environnement `DEFLECT_SESSION`). Un pas de simulation vaut
 | `npm run cli -- mode <circular\|free>` | Change de mode — repart d'une nouvelle partie | `{"ok":true,"mode":"..."}` |
 | `npm run cli -- state` | Affiche l'état complet de la partie | JSON de l'état (voir exemples ci-dessous) |
 | `npm run cli -- move <angle>` | Mode circulaire : fixe l'angle cible absolu de la raquette, en **radians** | `{"targetAngle":...,"paddle":{...}}` |
+| `npm run cli -- dist <n>` | Mode circulaire : fixe la **distance cible** de la raquette au noyau (px, clampée à [60, 360] par `BALANCE.paddle`) — change d'anneau visible (120/200/280/352, voir `RING_RADII`) | `{"targetDistance":...,"paddle":{...}}` |
 | `npm run cli -- shield <x> <y>` | Mode libre : fixe la position cible du bouclier (coordonnées monde) | `{"targetPos":{...},"shield":{...}}` |
 | `npm run cli -- step [n]` | Avance la simulation de `n` pas (défaut 1) | JSON de l'état après avancée |
 
 Notes importantes :
 
-- Chaque mode n'accepte que sa commande de contrôle : `move` en mode `free`
-  échoue avec « mode bouclier libre — utilisez shield <x> <y> », et `shield`
-  en mode `circular` échoue avec « mode circulaire — utilisez move <angle> »
+- Chaque mode n'accepte que sa commande de contrôle : `move` et `dist` en mode
+  `free` échouent avec « mode bouclier libre — utilisez shield <x> <y> », et
+  `shield` en mode `circular` échoue avec « mode circulaire — utilisez move <angle> »
   (exit 1 dans les deux cas).
-- `move` ne déplace pas la raquette immédiatement : il enregistre un angle
-  cible, et c'est le moteur qui oriente la raquette au pas suivant
-  (orientation instantanée, `src/engine/step.ts`). En mode `free`, `shield`
-  enregistre une cible et le bouclier se déplace vers elle à vitesse bornée
-  (1200 px/s) au fil des pas. Vérifiez le résultat avec `state` ou la sortie
-  de `step`.
-- `move`/`shield` sur une partie terminée échouent avec « partie terminée —
+- `move`/`dist` ne déplacent pas la raquette immédiatement : ils enregistrent
+  une cible (angle et/ou distance), et c'est le moteur qui applique au pas
+  suivant (orientation et distance instantanées, `src/engine/step.ts`).
+  En mode `free`, `shield` enregistre une cible et le bouclier se déplace vers
+  elle à vitesse bornée (1200 px/s) au fil des pas. Vérifiez le résultat avec
+  `state` ou la sortie de `step`.
+- `move`/`dist`/`shield` sur une partie terminée échouent avec « partie terminée —
   faites reset » (exit 1). Faites `reset` pour rejouer.
 - `step` s'arrête de toute façon si `gameOver` devient vrai.
 
@@ -262,14 +263,27 @@ Après `npm run cli -- reset free`, `npm run cli -- shield 600 200` puis
    `state.projectiles`, calculez `atan2(pos.y - core.y, pos.x - core.x)` et
    prenez celui dont la distance au noyau `core.pos` est la plus petite (la
    menace la plus urgente). Envoyez `npm run cli -- move <cet angle>`.
-2. **Avancer par petits pas.** Après chaque `move`, faites
+2. **Changer d'anneau si besoin.** La raquette se déplace aussi sur les
+   anneaux visibles (`RING_RADII` = 120/200/280/352 px) : `npm run cli --
+   dist <rayon>` fixe la distance cible (clampée [60, 360]). Mettez la
+   raquette sur l'anneau du projectile à intercepter quand il est loin du
+   noyau (`dist` ≈ `hypot(p.pos - core.pos)`, arrondi à l'anneau le plus
+   proche), ou sur l'anneau d'un powerup pour le récolter.
+3. **Récolter les powerups.** `state.powerups` liste les powerups posés. Pour
+   viser l'un d'eux : `angle = atan2(pu.pos.y - core.y, pu.pos.x - core.x)` et
+   `rayon = round(hypot(pu.pos.x - core.x, pu.pos.y - core.y))`, puis
+   `move <angle>` + `dist <rayon>`. L'effet (`shield`/`nova`/`slow`, voir la
+   section Powerups) s'active au pas suivant — surveillez `shieldUntil` /
+   `novaUntil` / `slowUntil` dans `state`.
+4. **Avancer par petits pas.** Après chaque `move`/`dist`, faites
    `npm run cli -- step 5` (ou 10) plutôt qu'un grand saut : les projectiles
    bougent vite et un grand pas peut les laisser traverser l'arc de la
    raquette sans que vous ayez réévalué la cible.
-3. **Répeter la boucle** : `state` → choisir l'angle du projectile le plus
-   proche → `move` → `step` de quelques pas → relire `state`. Le score
-   augmente à chaque projectile dévié ; la partie se termine (`gameOver:
-   true`) quand les 3 vies sont perdues — faites alors `reset`.
+5. **Répeter la boucle** : `state` → choisir l'angle (et l'anneau) du
+   projectile le plus proche → `move`/`dist` → `step` de quelques pas →
+   relire `state`. Le score augmente à chaque projectile dévié ; la partie se
+   termine (`gameOver: true`) quand les 3 vies sont perdues — faites alors
+   `reset`.
 
 ### Mode libre
 
