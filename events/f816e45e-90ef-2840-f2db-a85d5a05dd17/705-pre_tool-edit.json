@@ -1,0 +1,39 @@
+{
+  "seq": 705,
+  "received_at": "2026-11-30T10:40:29.300488+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "zjopuYJno",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/keyboard.ts",
+      "old_string": [
+        "const KEYMAPS: Record<KeyLayout, { up: string; down: string }> = {",
+        "  arrows: { up: 'ArrowUp', down: 'ArrowDown' },",
+        "  zqsd: { up: 'KeyZ', down: 'KeyS' },",
+        "};"
+      ],
+      "new_string": [
+        "// NB : on compare sur `KeyboardEvent.key` (et non `code`) — `code` est physique",
+        "// (sur AZERTY, la touche libellée « Z » a code 'KeyW') tandis que `key` suit la",
+        "// disposition : 'z' sur AZERTY comme sur QWERTY. Les formes 'KeyZ' sont aussi",
+        "// acceptées (normalisées ci-dessous).",
+        "const KEYMAPS: Record<KeyLayout, { up: string; down: string }> = {",
+        "  arrows: { up: 'ArrowUp', down: 'ArrowDown' },",
+        "  zqsd: { up: 'z', down: 's' },",
+        "};",
+        "",
+        "/** Normalise une touche : 'Z'/'KeyZ' → 'z', 'ArrowUp' inchangé. */",
+        "function normalizeKey(k: string): string {",
+        "  if (/^Key[A-Z]$/.test(k)) return k.slice(3).toLowerCase();",
+        "  return k.length === 1 ? k.toLowerCase() : k;",
+        "}"
+      ]
+    }
+  }
+}

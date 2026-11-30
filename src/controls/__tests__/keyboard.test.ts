@@ -43,14 +43,17 @@ describe('RingKeysController — anneaux (mode souris/webcam)', () => {
     expect(s.paddle.distance).toBeLessThanOrEqual(BALANCE.paddle.maxDistance);
   });
 
-  it('disposition zqsd : Z/S = haut/bas, les flèches ne font rien', () => {
+  it('disposition zqsd : Z/S = haut/bas (key z/s et code KeyZ/KeyS acceptés), les flèches ne font rien', () => {
     const kb = new RingKeysController('zqsd');
     expect(kb.keyDown('ArrowUp')).toBe(false);
     expect(kb.getDistance()).toBeUndefined();
-    expect(kb.keyDown('KeyZ')).toBe(true);
+    // key AZERTY/QWERTY ('z') et forme code ('KeyZ') sont toutes deux acceptées.
+    expect(kb.keyDown('z')).toBe(true);
     expect(kb.getDistance()).toBe(200);
     kb.keyDown('KeyS');
     expect(kb.getDistance()).toBe(120);
+    kb.keyDown('Z'); // majuscule normalisée → haut
+    expect(kb.getDistance()).toBe(200);
   });
 
   it('releaseAll remet la cible à zéro (nouvelle partie)', () => {

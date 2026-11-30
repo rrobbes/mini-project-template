@@ -201,11 +201,13 @@ export class DeflectScene extends Phaser.Scene {
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
     // Touches d'anneau (↑/↓ ou Z/S selon les paramètres) : elles ne changent
     // que la distance de la raquette, la visée reste à la souris/webcam.
+    // On lit `e.key` (et non `e.code`) : `code` est physique — sur AZERTY la
+    // touche « Z » a code 'KeyW' — tandis que `key` suit la disposition ('z').
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
       if (e.repeat) return; // un appui maintenu ne re-change pas d'anneau
-      this.ringKeys.keyDown(e.code);
+      this.ringKeys.keyDown(e.key);
     });
-    this.input.keyboard?.on('keyup', (e: KeyboardEvent) => this.ringKeys.keyUp(e.code));
+    this.input.keyboard?.on('keyup', (e: KeyboardEvent) => this.ringKeys.keyUp(e.key));
     // Souris suivie sur toute la fenêtre : jouable partout, pas seulement sur
     // une zone carrée.
     window.addEventListener('pointermove', (e) => {

@@ -1,0 +1,42 @@
+{
+  "seq": 708,
+  "received_at": "2026-11-30T10:40:29.355564+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "7Vfk6HxXJ",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/__tests__/keyboard.test.ts",
+      "old_string": [
+        "  it('disposition zqsd : Z/S = haut/bas, les flèches ne font rien', () => {",
+        "    const kb = new RingKeysController('zqsd');",
+        "    expect(kb.keyDown('ArrowUp')).toBe(false);",
+        "    expect(kb.getDistance()).toBeUndefined();",
+        "    expect(kb.keyDown('KeyZ')).toBe(true);",
+        "    expect(kb.getDistance()).toBe(200);",
+        "    kb.keyDown('KeyS');",
+        "    expect(kb.getDistance()).toBe(120);",
+        "  });"
+      ],
+      "new_string": [
+        "  it('disposition zqsd : Z/S = haut/bas (key 'z'/'s' comme code 'KeyZ'/'KeyS'), les flèches ne font rien', () => {",
+        "    const kb = new RingKeysController('zqsd');",
+        "    expect(kb.keyDown('ArrowUp')).toBe(false);",
+        "    expect(kb.getDistance()).toBeUndefined();",
+        "    // key AZERTY/QWERTY ('z') et forme code ('KeyZ') sont toutes deux acceptées.",
+        "    expect(kb.keyDown('z')).toBe(true);",
+        "    expect(kb.getDistance()).toBe(200);",
+        "    kb.keyDown('KeyS');",
+        "    expect(kb.getDistance()).toBe(120);",
+        "    kb.keyDown('S'); // majuscule normalisée",
+        "    expect(kb.getDistance()).toBe(200);",
+        "  });"
+      ]
+    }
+  }
+}

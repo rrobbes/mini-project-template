@@ -13,10 +13,20 @@ export type KeyLayout = 'arrows' | 'zqsd';
 /** Anneaux visibles dessinés autour du noyau (src/ui/textures.ts). */
 export const RING_RADII = [120, 200, 280, 352];
 
+// NB : on compare sur `KeyboardEvent.key` (et non `code`) — `code` est physique
+// (sur AZERTY, la touche libellée « Z » a code 'KeyW') tandis que `key` suit la
+// disposition : 'z' sur AZERTY comme sur QWERTY. Les formes 'KeyZ' sont aussi
+// acceptées (normalisées ci-dessous).
 const KEYMAPS: Record<KeyLayout, { up: string; down: string }> = {
   arrows: { up: 'ArrowUp', down: 'ArrowDown' },
-  zqsd: { up: 'KeyZ', down: 'KeyS' },
+  zqsd: { up: 'z', down: 's' },
 };
+
+/** Normalise une touche : 'Z'/'KeyZ' → 'z', 'ArrowUp' inchangé. */
+function normalizeKey(k: string): string {
+  if (/^Key[A-Z]$/.test(k)) return k.slice(3).toLowerCase();
+  return k.length === 1 ? k.toLowerCase() : k;
+}
 
 const KEYS_KEY = 'deflect.keys';
 let layout: KeyLayout | null = null;
@@ -67,9 +77,10 @@ export class RingKeysController {
    * de la disposition active ; les autres touches sont ignorées (visée souris).
    */
   keyDown(code: string): boolean {
+    const key = normalizeKey(code);
     const map = KEYMAPS[this.currentLayout];
-    if (code === map.up) return this.stepRing(1);
-    if (code === map.down) return this.stepRing(-1);
+    if (key === map.up) return this.stepRing(1);
+    if (key === map.down) return this.stepRing(-1);
     return false;
   }
 

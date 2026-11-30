@@ -1,0 +1,45 @@
+{
+  "seq": 720,
+  "received_at": "2026-11-30T10:41:07.720476+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HIwBh51ky",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/controls/__tests__/keyboard.test.ts 2>&1 | grep -B2 -A 10 \"AssertionError\\|FAIL \" | head -30"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/controls/__tests__/keyboard.test.ts 2>&1 | grep -B2 -A 10 \"AssertionError\\|FAIL \" | head -30",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[31m⎯⎯⎯⎯⎯⎯⎯\u001b[1m\u001b[7m Failed Tests 1 \u001b[27m\u001b[22m⎯⎯⎯⎯⎯⎯⎯\u001b[39m",
+        "",
+        "\u001b[31m\u001b[1m\u001b[7m FAIL \u001b[27m\u001b[22m\u001b[39m src/controls/__tests__/keyboard.test.ts\u001b[2m > \u001b[22mRingKeysController — anneaux (mode souris/webcam)\u001b[2m > \u001b[22mdisposition zqsd : Z/S = haut/bas (key z/s et code KeyZ/KeyS acceptés), les flèches ne font rien",
+        "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 120 to be 200 // Object.is equality\u001b[39m",
+        "",
+        "\u001b[32m- Expected\u001b[39m",
+        "\u001b[31m+ Received\u001b[39m",
+        "",
+        "\u001b[32m- 200\u001b[39m",
+        "\u001b[31m+ 120\u001b[39m",
+        "",
+        "\u001b[36m \u001b[2m❯\u001b[22m src/controls/__tests__/keyboard.test.ts:\u001b[2m56:30\u001b[22m\u001b[39m",
+        "    \u001b[90m 54| \u001b[39m    \u001b[34mexpect\u001b[39m(kb\u001b[33m.\u001b[39m\u001b[34mgetDistance\u001b[39m())\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m120\u001b[39m)\u001b[33m;\u001b[39m",
+        "    \u001b[90m 55| \u001b[39m    kb\u001b[33m.\u001b[39m\u001b[34mkeyDown\u001b[39m(\u001b[32m'S'\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// majuscule normalisée\u001b[39m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1019
+  }
+}
