@@ -1,0 +1,40 @@
+{
+  "seq": 457,
+  "received_at": "2026-11-30T10:20:53.429749+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "5Rp03AoZX",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/keyboard.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "// Placeholder contrôles clavier/souris — sera remplacé/complété par la webcam.",
+        "// Ici : la raquette tourne lentement en rond pour tester le moteur.",
+        "import { Command } from '../engine';",
+        "",
+        "export function keyboardControl(elapsed: number): Command {",
+        "  return { paddleAngle: elapsed * 2 }; // rotation douce pour le test",
+        "}",
+        ""
+      ],
+      "file_size_bytes": 325,
+      "lines_read": 7,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/keyboard.ts",
+      "returned_bytes": 325,
+      "total_lines": 7,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 82
+  }
+}

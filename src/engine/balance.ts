@@ -61,6 +61,18 @@ export const BALANCE = {
     /** Facteur de vitesse des projectiles pendant le ralentissement. */
     slowFactor: 0.45,
   },
+  /** Raquette (mode circulaire) : bornes de la distance au noyau. */
+  paddle: {
+    /** Distance minimale au noyau (px) — la raquette ne colle pas le noyau. */
+    minDistance: 60,
+    /** Distance maximale au noyau (px). */
+    maxDistance: 360,
+  },
+  /** Contrôle clavier : vitesse de rotation de la raquette (rad/s). */
+  keyboard: {
+    /** Vitesse angulaire maintenue tant qu'une touche gauche/droite est tenue. */
+    angleSpeed: 3.2,
+  },
   /** Niveau choisi au départ par défaut (2 = normal). */
   defaultLevel: 2,
   /**

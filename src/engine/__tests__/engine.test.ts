@@ -1,7 +1,7 @@
 // Tests du moteur : déterminisme, collisions, difficulté.
 // Le moteur étant pur, aucun mock n'est nécessaire.
 import { describe, it, expect } from 'vitest';
-import { createInitialState, step } from '../index';
+import { createInitialState, step, BALANCE } from '../index';
 import { reflect, hitCore, hitPaddle } from '../collisions';
 import { difficulty, spawnProjectile } from '../spawner';
 import { Command, GameState, PROJECTILE_RADIUS } from '../types';
@@ -83,6 +83,42 @@ describe('raquette', () => {
     step(state, {}, DT);
     expect(state.score).toBe(1);
     expect(p.vel.x).toBeGreaterThan(0); // repart vers l'extérieur
+  });
+});
+
+describe('distance de la raquette (anneaux, contrôle clavier)', () => {
+  it('paddleDistance change la distance au noyau, bornée entre minDistance et maxDistance', () => {
+    const state = createInitialState(1);
+    step(state, { paddleDistance: 200 }, DT);
+    expect(state.paddle.distance).toBe(200);
+    step(state, { paddleDistance: 9999 }, DT);
+    expect(state.paddle.distance).toBe(BALANCE.paddle.maxDistance);
+    step(state, { paddleDistance: 1 }, DT);
+    expect(state.paddle.distance).toBe(BALANCE.paddle.minDistance);
+  });
+
+  it('la collision raquette suit la distance courante', () => {
+    const state = createInitialState(1);
+    step(state, { paddleDistance: 200 }, DT);
+    // Projectile exactement sur la raquette à distance 200, venant vers le noyau.
+    const p = {
+      id: 99,
+      pos: { x: state.core.pos.x + 200, y: state.core.pos.y },
+      vel: { x: -100, y: 0 },
+      radius: PROJECTILE_RADIUS,
+    };
+    expect(hitPaddle(state, p)).toBe(true);
+    state.projectiles.push(p);
+    step(state, {}, DT);
+    expect(state.score).toBe(1);
+    expect(p.vel.x).toBeGreaterThan(0);
+  });
+
+  it('angle et distance sont indépendants dans la même commande', () => {
+    const state = createInitialState(1);
+    step(state, { paddleAngle: 1, paddleDistance: 280 }, DT);
+    expect(state.paddle.angle).toBeCloseTo(1, 10);
+    expect(state.paddle.distance).toBe(280);
   });
 });
 

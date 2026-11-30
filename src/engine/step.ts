@@ -81,14 +81,24 @@ export function step(state: GameState, cmd: Command, dt: number): void {
   //    ou déplacement borné du bouclier (mode libre).
   if (state.mode === 'free') {
     if (cmd.shieldTarget !== undefined) moveShield(state, cmd.shieldTarget, dt);
-  } else if (cmd.paddleAngle !== undefined) {
-    //    Le raccourci angulaire est conservé pour que l'angle brut reste
-    //    continu (rendu/traînée) et que le déterminisme soit inchangé.
-    let diff = cmd.paddleAngle - state.paddle.angle;
-    // Raccourci angulaire (ex: passer de 350° à 10°)
-    while (diff > Math.PI) diff -= 2 * Math.PI;
-    while (diff < -Math.PI) diff += 2 * Math.PI;
-    state.paddle.angle += diff;
+  } else {
+    if (cmd.paddleAngle !== undefined) {
+      //    Le raccourci angulaire est conservé pour que l'angle brut reste
+      //    continu (rendu/traînée) et que le déterminisme soit inchangé.
+      let diff = cmd.paddleAngle - state.paddle.angle;
+      // Raccourci angulaire (ex: passer de 350° à 10°)
+      while (diff > Math.PI) diff -= 2 * Math.PI;
+      while (diff < -Math.PI) diff += 2 * Math.PI;
+      state.paddle.angle += diff;
+    }
+    // Distance au noyau (contrôle clavier sur les anneaux visibles) :
+    // instantanée, bornée entre minDistance et maxDistance.
+    if (cmd.paddleDistance !== undefined) {
+      state.paddle.distance = Math.max(
+        BALANCE.paddle.minDistance,
+        Math.min(BALANCE.paddle.maxDistance, cmd.paddleDistance),
+      );
+    }
   }
 
   // 2. Spawns : projectiles selon l'intervalle de difficulté, powerups à

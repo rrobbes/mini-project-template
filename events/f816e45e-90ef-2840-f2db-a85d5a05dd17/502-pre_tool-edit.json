@@ -1,0 +1,60 @@
+{
+  "seq": 502,
+  "received_at": "2026-11-30T10:24:15.215816+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "w4QqjmMge",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    this.soundButtons = [];",
+        "    this.layoutToggleRow(",
+        "      [true, false],",
+        "      (on) => t(on ? 'params.on' : 'params.off'),",
+        "      ySound,",
+        "      (on) => this.selectSound(on),",
+        "      this.soundButtons,",
+        "      (on) => isSoundEnabled() === on,",
+        "    );",
+        "    const btnBack = this.makeButton(t('params.back'), yBack, () => {"
+      ],
+      "new_string": [
+        "    this.soundButtons = [];",
+        "    this.layoutToggleRow(",
+        "      [true, false],",
+        "      (on) => t(on ? 'params.on' : 'params.off'),",
+        "      ySound,",
+        "      (on) => this.selectSound(on),",
+        "      this.soundButtons,",
+        "      (on) => isSoundEnabled() === on,",
+        "    );",
+        "    // Disposition du contrôle clavier : flèches ou ZQSD (Z/S = haut/bas).",
+        "    const keysLabel = this.add",
+        "      .text(this.CX, yKeysLabel, t('params.keys'), {",
+        "        fontFamily: FONTS.hud,",
+        "        fontSize: '14px',",
+        "        fontStyle: '700',",
+        "        color: PALETTE.textDim,",
+        "      })",
+        "      .setOrigin(0.5);",
+        "    this.keysButtons = [];",
+        "    const layouts: KeyLayout[] = ['arrows', 'zqsd'];",
+        "    this.layoutToggleRow(",
+        "      layouts,",
+        "      (l) => t(`params.keys.${l}`),",
+        "      yKeys,",
+        "      (l) => this.selectKeyLayout(l),",
+        "      this.keysButtons,",
+        "      (l) => getKeyLayout() === l,",
+        "    );",
+        "    const btnBack = this.makeButton(t('params.back'), yBack, () => {"
+      ]
+    }
+  }
+}

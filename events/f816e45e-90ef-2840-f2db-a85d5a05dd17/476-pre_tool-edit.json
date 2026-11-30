@@ -1,0 +1,30 @@
+{
+  "seq": 476,
+  "received_at": "2026-11-30T10:23:00.349474+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "IX76cXGPn",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    // ?control=webcam présélectionne la webcam comme contrôle par défaut.",
+        "    if (new URLSearchParams(window.location.search).get('control') === 'webcam') {",
+        "      this.defaultControl = 'webcam';",
+        "    }"
+      ],
+      "new_string": [
+        "    // ?control=webcam|keyboard présélectionne le contrôle par défaut.",
+        "    const controlParam = new URLSearchParams(window.location.search).get('control');",
+        "    if (controlParam === 'webcam' || controlParam === 'keyboard') {",
+        "      this.defaultControl = controlParam;",
+        "    }"
+      ]
+    }
+  }
+}

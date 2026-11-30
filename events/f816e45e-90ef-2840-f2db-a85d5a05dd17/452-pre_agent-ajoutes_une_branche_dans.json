@@ -1,0 +1,15 @@
+{
+  "seq": 452,
+  "received_at": "2026-11-30T10:19:41.586354+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-631293d7c8a3e55136066179dad8dbe3",
+    "prompt": "ajoutes une branche, dans laquelle tu ajoutes une option de deplacement sur les rayons visibles autour du noyau avec les fleches ou z et s en choix en params"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 465,
+  "received_at": "2026-11-30T10:21:43.117753+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "IxNGM0PBv",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/step.ts",
+      "old_string": [
+        "  } else if (cmd.paddleAngle !== undefined) {",
+        "    //    Le raccourci angulaire est conservé pour que l'angle brut reste",
+        "    //    continu (rendu/traînée) et que le déterminisme soit inchangé.",
+        "    let diff = cmd.paddleAngle - state.paddle.angle;",
+        "    // Raccourci angulaire (ex: passer de 350° à 10°)",
+        "    while (diff > Math.PI) diff -= 2 * Math.PI;",
+        "    while (diff < -Math.PI) diff += 2 * Math.PI;",
+        "    state.paddle.angle += diff;",
+        "  }"
+      ],
+      "new_string": [
+        "  } else {",
+        "    if (cmd.paddleAngle !== undefined) {",
+        "      //    Le raccourci angulaire est conservé pour que l'angle brut reste",
+        "      //    continu (rendu/traînée) et que le déterminisme soit inchangé.",
+        "      let diff = cmd.paddleAngle - state.paddle.angle;",
+        "      // Raccourci angulaire (ex: passer de 350° à 10°)",
+        "      while (diff > Math.PI) diff -= 2 * Math.PI;",
+        "      while (diff < -Math.PI) diff += 2 * Math.PI;",
+        "      state.paddle.angle += diff;",
+        "    }",
+        "    // Distance au noyau (contrôle clavier sur les anneaux visibles) :",
+        "    // instantanée, bornée entre minDistance et maxDistance.",
+        "    if (cmd.paddleDistance !== undefined) {",
+        "      state.paddle.distance = Math.max(",
+        "        BALANCE.paddle.minDistance,",
+        "        Math.min(BALANCE.paddle.maxDistance, cmd.paddleDistance),",
+        "      );",
+        "    }",
+        "  }"
+      ]
+    }
+  }
+}

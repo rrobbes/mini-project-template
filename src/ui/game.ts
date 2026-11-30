@@ -20,6 +20,7 @@ import {
   gracePeriod,
 } from '../engine';
 import { mouseCommand, freeMouseCommand } from '../controls/mouse';
+import { KeyboardController, getKeyLayout, setKeyLayout, KeyLayout } from '../controls/keyboard';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
@@ -44,7 +45,7 @@ function powerupDuration(type: PowerupType): number {
 }
 
 type Phase = 'start' | 'settings' | 'playing' | 'paused' | 'gameover';
-type ControlMode = 'mouse' | 'webcam';
+type ControlMode = 'mouse' | 'webcam' | 'keyboard';
 
 /** Un projectile menace-t-il le noyau (s'en rapproche) ? Purement visuel. */
 function isThreat(state: GameState, id: number): boolean {
@@ -142,6 +143,9 @@ export class DeflectScene extends Phaser.Scene {
   private controlMode: ControlMode = 'mouse';
   private defaultControl: ControlMode = 'mouse';
   private webcam: WebcamController | null = null;
+  /** Contrôle clavier (flèches ou ZQSD selon le paramètre) : anneaux + rotation. */
+  private keyboard = new KeyboardController();
+  private keysButtons: Phaser.GameObjects.Container[] = [];
   private starting = false;
   private toast?: Phaser.GameObjects.Text;
   /**
@@ -161,9 +165,10 @@ export class DeflectScene extends Phaser.Scene {
   }
 
   create(): void {
-    // ?control=webcam présélectionne la webcam comme contrôle par défaut.
-    if (new URLSearchParams(window.location.search).get('control') === 'webcam') {
-      this.defaultControl = 'webcam';
+    // ?control=webcam|keyboard présélectionne le contrôle par défaut.
+    const controlParam = new URLSearchParams(window.location.search).get('control');
+    if (controlParam === 'webcam' || controlParam === 'keyboard') {
+      this.defaultControl = controlParam;
     }
     // ?mode=free présélectionne le mode « Bouclier libre ».
     if (new URLSearchParams(window.location.search).get('mode') === 'free') {
@@ -192,6 +197,13 @@ export class DeflectScene extends Phaser.Scene {
     });
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
+    // Contrôle clavier : on suit toutes les touches (le contrôleur filtre selon
+    // le mode actif et la disposition choisie dans les paramètres).
+    this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
+      if (e.repeat) return; // un appui maintenu ne re-change pas d'anneau
+      this.keyboard.keyDown(e.code);
+    });
+    this.input.keyboard?.on('keyup', (e: KeyboardEvent) => this.keyboard.keyUp(e.code));
     // Souris suivie sur toute la fenêtre : jouable partout, pas seulement sur
     // une zone carrée.
     window.addEventListener('pointermove', (e) => {
@@ -519,12 +531,12 @@ export class DeflectScene extends Phaser.Scene {
     // la taille de la fenêtre (plein écran rectangulaire).
     const H = this.H;
     const ys = this.stackY(
-      [78, 24, 22, 20, 18, 44, 54, 54, 20, 54, 54], // title, sub, lives, hint, label, niveaux, playMouse, playWebcam, modeInfo, mode, settings
+      [78, 24, 22, 20, 18, 44, 54, 54, 54, 20, 54, 54], // title, sub, lives, hint, label, niveaux, playMouse, playWebcam, playKeyboard, modeInfo, mode, settings
       H * 0.05,
       H * 0.95,
       Math.max(8, H * 0.02),
     );
-    const [yTitle, ySub, yLives, yHint, yLevelLabel, yLevels, yMouse, yWebcam, yModeInfo, yMode, ySettings] = ys;
+    const [yTitle, ySub, yLives, yHint, yLevelLabel, yLevels, yMouse, yWebcam, yKeyboard, yModeInfo, yMode, ySettings] = ys;
     const dim = this.add.graphics().fillStyle(0x050811, 0.45).fillRect(0, 0, this.W, this.H);
     const title = this.add
       .text(this.CX, yTitle, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })
@@ -543,17 +555,18 @@ export class DeflectScene extends Phaser.Scene {
         color: PALETTE.danger,
       })
       .setOrigin(0.5);
+    const hintText =
+      this.defaultControl === 'webcam'
+        ? t('start.hintWebcam')
+        : this.defaultControl === 'keyboard'
+          ? t('start.hintKeyboard')
+          : t('start.hintMouse');
     const hint = this.add
-      .text(
-        this.CX,
-        yHint,
-        this.defaultControl === 'webcam' ? t('start.hintWebcam') : t('start.hintMouse'),
-        {
-          fontFamily: FONTS.hud,
-          fontSize: '14px',
-          color: PALETTE.textDim,
-        },
-      )
+      .text(this.CX, yHint, hintText, {
+        fontFamily: FONTS.hud,
+        fontSize: '14px',
+        color: PALETTE.textDim,
+      })
       .setOrigin(0.5);
 
     // Choix du niveau de difficulté (1..N) — appliqué par le moteur.
@@ -577,6 +590,7 @@ export class DeflectScene extends Phaser.Scene {
 
     const btnMouse = this.makeButton(t('start.playMouse'), yMouse, () => void this.startWithControl('mouse'));
     const btnWebcam = this.makeButton(t('start.playWebcam'), yWebcam, () => void this.startWithControl('webcam'));
+    const btnKeyboard = this.makeButton(t('start.playKeyboard'), yKeyboard, () => void this.startWithControl('keyboard'));
 
     // Sélecteur de mode (décision D1) : circulaire par défaut, libre au choix.
     const modeInfo = this.add
@@ -608,6 +622,7 @@ export class DeflectScene extends Phaser.Scene {
         ...this.levelButtons,
         btnMouse,
         btnWebcam,
+        btnKeyboard,
         modeInfo,
         btnMode,
         btnSettings,
@@ -659,8 +674,8 @@ export class DeflectScene extends Phaser.Scene {
       this.startScreen = undefined;
     }
     const H = this.H;
-    const ys = this.stackY([48, 20, 44, 20, 44, 54], H * 0.08, H * 0.92, Math.max(8, H * 0.03));
-    const [yTitle, yLangLabel, yLangs, ySoundLabel, ySound, yBack] = ys;
+    const ys = this.stackY([48, 20, 44, 20, 44, 20, 44, 54], H * 0.08, H * 0.92, Math.max(8, H * 0.03));
+    const [yTitle, yLangLabel, yLangs, ySoundLabel, ySound, yKeysLabel, yKeys, yBack] = ys;
     const dim = this.add.graphics().fillStyle(0x050811, 0.55).fillRect(0, 0, this.W, this.H);
     const title = this.add
       .text(this.CX, yTitle, t('params.title'), { fontFamily: FONTS.title, fontSize: '40px', color: PALETTE.text })
@@ -701,6 +716,25 @@ export class DeflectScene extends Phaser.Scene {
       this.soundButtons,
       (on) => isSoundEnabled() === on,
     );
+    // Disposition du contrôle clavier : flèches ou ZQSD (Z/S = haut/bas).
+    const keysLabel = this.add
+      .text(this.CX, yKeysLabel, t('params.keys'), {
+        fontFamily: FONTS.hud,
+        fontSize: '14px',
+        fontStyle: '700',
+        color: PALETTE.textDim,
+      })
+      .setOrigin(0.5);
+    this.keysButtons = [];
+    const layouts: KeyLayout[] = ['arrows', 'zqsd'];
+    this.layoutToggleRow(
+      layouts,
+      (l) => t(`params.keys.${l}`),
+      yKeys,
+      (l) => this.selectKeyLayout(l),
+      this.keysButtons,
+      (l) => getKeyLayout() === l,
+    );
     const btnBack = this.makeButton(t('params.back'), yBack, () => {
       if (this.settingsScreen) {
         this.fadeOutScreen(this.settingsScreen);
@@ -709,7 +743,17 @@ export class DeflectScene extends Phaser.Scene {
       this.showStartScreen();
     });
     this.settingsScreen = this.add
-      .container(0, 0, [dim, title, langLabel, ...this.langButtons, soundLabel, ...this.soundButtons, btnBack])
+      .container(0, 0, [
+        dim,
+        title,
+        langLabel,
+        ...this.langButtons,
+        soundLabel,
+        ...this.soundButtons,
+        keysLabel,
+        ...this.keysButtons,
+        btnBack,
+      ])
       .setAlpha(0);
     this.tweens.add({ targets: this.settingsScreen, alpha: 1, duration: 300 });
   }
@@ -725,6 +769,16 @@ export class DeflectScene extends Phaser.Scene {
     setSoundEnabled(on);
     this.soundButtons.forEach((btn, i) =>
       this.refreshButton(btn, t(i === 0 ? 'params.on' : 'params.off'), isSoundEnabled() === (i === 0)),
+    );
+  }
+
+  /** Choisit la disposition clavier (flèches / ZQSD), persistée. */
+  private selectKeyLayout(l: KeyLayout): void {
+    setKeyLayout(l);
+    this.keyboard.setLayout(l);
+    const layouts: KeyLayout[] = ['arrows', 'zqsd'];
+    this.keysButtons.forEach((btn, i) =>
+      this.refreshButton(btn, t(`params.keys.${layouts[i]}`), getKeyLayout() === layouts[i]),
     );
   }
 
@@ -750,6 +804,10 @@ export class DeflectScene extends Phaser.Scene {
           const why = err instanceof Error ? err.message : 'unknown error';
           this.showToast(t('toast.webcamFallback', { why }), 3500, PALETTE.danger);
         }
+      } else if (mode === 'keyboard') {
+        this.setControlMode('keyboard');
+        this.keyboard.setLayout(getKeyLayout());
+        this.keyboard.releaseAll();
       } else {
         this.setControlMode('mouse');
       }
@@ -933,6 +991,7 @@ export class DeflectScene extends Phaser.Scene {
     // Nouvelle partie dans le monde = taille courante de la fenêtre (plein écran).
     this.state = createInitialState(this.seed++, this.gameMode, this.level, this.currentWorld());
     this.relayoutArena();
+    this.keyboard.releaseAll(); // cibles clavier réinitialisées à chaque partie
     this.lastLives = -1; // force le re-sync des points de vie dans le noyau
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
@@ -977,9 +1036,11 @@ export class DeflectScene extends Phaser.Scene {
       const cmd: Command =
         this.controlMode === 'webcam' && this.webcam
           ? this.webcam.getCommand(this.state)
-          : this.state.mode === 'free'
-            ? freeMouseCommand(this.state, pointer)
-            : mouseCommand(this.state, pointer);
+          : this.controlMode === 'keyboard'
+            ? this.keyboard.getCommand(this.state, DT)
+            : this.state.mode === 'free'
+              ? freeMouseCommand(this.state, pointer)
+              : mouseCommand(this.state, pointer);
       step(this.state, cmd, DT);
     }
   }
@@ -1189,7 +1250,9 @@ export class DeflectScene extends Phaser.Scene {
     // bouclier (géométrie cohérente avec le segment de collision du moteur).
     const sx = Phaser.Math.Linear(this.prevShield.x, this.state.shield.pos.x, alpha);
     const sy = Phaser.Math.Linear(this.prevShield.y, this.state.shield.pos.y, alpha);
-    const shieldRadius = free ? Math.hypot(sx - this.CX, sy - this.CY) : PADDLE_DISTANCE;
+    // En mode circulaire, la raquette peut changer d'anneau (distance au
+    // noyau variable en contrôle clavier) : le rayon suit l'état du moteur.
+    const shieldRadius = free ? Math.hypot(sx - this.CX, sy - this.CY) : this.state.paddle.distance;
     const shieldAngle = free ? Math.atan2(sy - this.CY, sx - this.CX) : angle;
     const halfArc = free
       ? Math.asin(Math.min(1, BALANCE.freeShield.halfLength / Math.max(shieldRadius, 1)))
@@ -1207,7 +1270,7 @@ export class DeflectScene extends Phaser.Scene {
         const fade = (1 - (i + 1) / 7) * trailStrength;
         this.trailGfx.lineStyle(9, PALETTE.core, 0.28 * fade);
         this.trailGfx.beginPath();
-        this.trailGfx.arc(this.CX, this.CY, PADDLE_DISTANCE, a - arcLength / 2, a + arcLength / 2, false);
+        this.trailGfx.arc(this.CX, this.CY, this.state.paddle.distance, a - arcLength / 2, a + arcLength / 2, false);
         this.trailGfx.strokePath();
       });
     }

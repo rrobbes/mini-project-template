@@ -1,0 +1,43 @@
+{
+  "seq": 504,
+  "received_at": "2026-11-30T10:24:15.233918+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "g0BPruHfW",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "  private selectSound(on: boolean): void {",
+        "    setSoundEnabled(on);",
+        "    this.soundButtons.forEach((btn, i) =>",
+        "      this.refreshButton(btn, t(i === 0 ? 'params.on' : 'params.off'), isSoundEnabled() === (i === 0)),",
+        "    );",
+        "  }"
+      ],
+      "new_string": [
+        "  private selectSound(on: boolean): void {",
+        "    setSoundEnabled(on);",
+        "    this.soundButtons.forEach((btn, i) =>",
+        "      this.refreshButton(btn, t(i === 0 ? 'params.on' : 'params.off'), isSoundEnabled() === (i === 0)),",
+        "    );",
+        "  }",
+        "",
+        "  /** Choisit la disposition clavier (flèches / ZQSD), persistée. */",
+        "  private selectKeyLayout(l: KeyLayout): void {",
+        "    setKeyLayout(l);",
+        "    this.keyboard.setLayout(l);",
+        "    const layouts: KeyLayout[] = ['arrows', 'zqsd'];",
+        "    this.keysButtons.forEach((btn, i) =>",
+        "      this.refreshButton(btn, t(`params.keys.${layouts[i]}`), getKeyLayout() === layouts[i]),",
+        "    );",
+        "  }"
+      ]
+    }
+  }
+}

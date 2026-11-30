@@ -1,0 +1,37 @@
+{
+  "seq": 464,
+  "received_at": "2026-11-30T10:21:43.109845+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "1JN2SYHmj",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/balance.ts",
+      "old_string": [
+        "  /** Niveau choisi au départ par défaut (2 = normal). */",
+        "  defaultLevel: 2,"
+      ],
+      "new_string": [
+        "  /** Raquette (mode circulaire) : bornes de la distance au noyau. */",
+        "  paddle: {",
+        "    /** Distance minimale au noyau (px) — la raquette ne colle pas le noyau. */",
+        "    minDistance: 60,",
+        "    /** Distance maximale au noyau (px). */",
+        "    maxDistance: 360,",
+        "  },",
+        "  /** Contrôle clavier : vitesse de rotation de la raquette (rad/s). */",
+        "  keyboard: {",
+        "    /** Vitesse angulaire maintenue tant qu'une touche gauche/droite est tenue. */",
+        "    angleSpeed: 3.2,",
+        "  },",
+        "  /** Niveau choisi au départ par défaut (2 = normal). */",
+        "  defaultLevel: 2,"
+      ]
+    }
+  }
+}

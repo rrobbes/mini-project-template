@@ -1,0 +1,45 @@
+{
+  "seq": 511,
+  "received_at": "2026-11-30T10:24:15.725970+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "CcpbDgsa9",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "    this.settingsScreen = this.add",
+        "      .container(0, 0, [",
+        "        dim,",
+        "        title,",
+        "        langLabel,",
+        "        ...this.langButtons,",
+        "        soundLabel,",
+        "        ...this.soundButtons,",
+        "        keysLabel,",
+        "        ...this.keysButtons,",
+        "        btnBack,",
+        "      ])",
+        "      .setAlpha(0);"
+      ],
+      "old_string": [
+        "    this.settingsScreen = this.add",
+        "      .container(0, 0, [dim, title, langLabel, ...this.langButtons, soundLabel, ...this.soundButtons, btnBack])",
+        "      .setAlpha(0);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 13,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 247
+  }
+}

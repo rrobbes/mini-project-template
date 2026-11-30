@@ -89,6 +89,8 @@ export interface GameState {
 export interface Command {
   /** Position absolue de la raquette sur l'arc (radians), ou null = ne bouge pas. */
   paddleAngle?: number;
+  /** Distance cible au noyau pour la raquette (mode circulaire, contrôle clavier sur les anneaux). */
+  paddleDistance?: number;
   /** Position cible du bouclier libre (coordonnées monde). */
   shieldTarget?: Vec2;
 }
