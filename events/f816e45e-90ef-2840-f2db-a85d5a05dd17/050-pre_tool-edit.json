@@ -1,0 +1,30 @@
+{
+  "seq": 50,
+  "received_at": "2026-11-30T09:23:57.195602+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "xSk9bC3A7",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "  private setControlMode(mode: ControlMode): void {",
+        "    this.controlMode = mode;",
+        "    const ctrl = mode === 'webcam' ? t('hud.control.webcam') : t('hud.control.mouse');",
+        "    const md = this.gameMode === 'free' ? t('hud.mode.free') : t('hud.mode.circular');",
+        "    this.hudControl.setText(`${ctrl} · ${md}`);",
+        "  }"
+      ],
+      "new_string": [
+        "  private setControlMode(mode: ControlMode): void {",
+        "    this.controlMode = mode;",
+        "  }"
+      ]
+    }
+  }
+}

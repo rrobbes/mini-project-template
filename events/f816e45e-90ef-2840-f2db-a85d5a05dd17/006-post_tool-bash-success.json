@@ -1,0 +1,51 @@
+{
+  "seq": 6,
+  "received_at": "2026-11-30T09:18:02.539423+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "sLxFfCR3G",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && git branch -a && git status"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && git branch -a && git status",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "  feat/difficulty",
+        "  feat/webcam",
+        "* main",
+        "  remotes/origin/HEAD -> origin/main",
+        "  remotes/origin/feat/architecture-base",
+        "  remotes/origin/feat/difficulty",
+        "  remotes/origin/feat/free-shield-mode",
+        "  remotes/origin/feat/github-pages",
+        "  remotes/origin/feat/health-and-difficulty",
+        "  remotes/origin/feat/webcam",
+        "  remotes/origin/main",
+        "On branch main",
+        "Your branch is up to date with 'origin/main'.",
+        "",
+        "Untracked files:",
+        "  (use \"git add <file>...\" to include in what will be committed)",
+        "\tevents/eea4a230-1175-35da-1fcc-dbb5b1105dea/895-end-exit.json",
+        "\tevents/f816e45e-90ef-2840-f2db-a85d5a05dd17/",
+        "",
+        "nothing added to commit but untracked files present (use \"git add\" to track)",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 39
+  }
+}

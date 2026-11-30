@@ -24,7 +24,7 @@ describe('i18n', () => {
     setLang('fr');
     expect(t('over.scoreLine', { score: 7, s: '12.3' })).toBe('Score : 7   ·   Survie : 12.3 s');
     setLang('en');
-    expect(t('hud.level', { n: 3 })).toBe('LEVEL 3');
+    expect(t('over.record', { best: 42 })).toBe('Best: 42');
     expect(t('toast.webcamFallback', { why: 'test' })).toContain('test');
     setLang('fr');
   });

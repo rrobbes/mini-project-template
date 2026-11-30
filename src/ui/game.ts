@@ -74,6 +74,8 @@ export class DeflectScene extends Phaser.Scene {
   private coreOrb!: Phaser.GameObjects.Image;
   private coreRingA!: Phaser.GameObjects.Image;
   private coreRingB!: Phaser.GameObjects.Image;
+  /** Points de vie à l'intérieur du noyau : un point par vie restante. */
+  private coreDots: Phaser.GameObjects.Image[] = [];
   private paddleGfx!: Phaser.GameObjects.Graphics;
   private trailGfx!: Phaser.GameObjects.Graphics;
   private projectiles = new Map<number, Phaser.GameObjects.Image>();
@@ -88,19 +90,14 @@ export class DeflectScene extends Phaser.Scene {
   private hudScore!: Phaser.GameObjects.Text;
   private hudBestLabel!: Phaser.GameObjects.Text;
   private hudBest!: Phaser.GameObjects.Text;
-  private hudTime!: Phaser.GameObjects.Text;
-  private hudLevel!: Phaser.GameObjects.Text;
   private startScreen?: Phaser.GameObjects.Container;
   private settingsScreen?: Phaser.GameObjects.Container;
   private overScreen?: Phaser.GameObjects.Container;
   private levelButtons: Phaser.GameObjects.Container[] = [];
   private langButtons: Phaser.GameObjects.Container[] = [];
   private lastScoreText = '';
-  private lastTimeText = '';
-  private lastLevelText = '';
   private lastLang = '';
   private lastLives = -1;
-  private lifeDots: Phaser.GameObjects.Image[] = [];
   private best = 0;
 
   // ── Fond plein écran ─────────────────────────────────────────────────────
@@ -117,7 +114,6 @@ export class DeflectScene extends Phaser.Scene {
   private defaultControl: ControlMode = 'mouse';
   private webcam: WebcamController | null = null;
   private starting = false;
-  private hudControl!: Phaser.GameObjects.Text;
   private toast?: Phaser.GameObjects.Text;
   /**
    * Dernière position de la souris en coordonnées jeu, suivie sur toute la
@@ -324,28 +320,28 @@ export class DeflectScene extends Phaser.Scene {
     this.coreOrb = this.add.image(0, 0, 'glow').setScale(0.16).setTint(PALETTE.core);
     this.coreGroup.add([this.coreOrb, this.add.image(0, 0, 'glow').setScale(0.07)]);
 
-    // Particules orbitales.
-    for (let i = 0; i < 4; i++) {
-      const dot = this.add.image(0, 0, 'particle').setScale(0.7).setTint(PALETTE.core).setAlpha(0.8);
-      this.coreGroup.add(dot);
-      const base = (i * Math.PI) / 2;
-      const orbit = (t: number) => {
-        const a = base + t;
-        dot.setPosition(Math.cos(a) * 40, Math.sin(a) * 40);
-      };
-      orbit(base);
-      this.tweens.addCounter({
-        from: 0,
-        to: Math.PI * 2,
-        duration: 2600 + i * 900,
-        repeat: -1,
-        onUpdate: (t) => orbit(t.getValue() ?? 0),
-      });
-    }
-    void CORE_RADIUS;
+    // Points de vie à l'intérieur du noyau : un point par vie restante, en
+    // rotation lente autour du centre. Le HUD n'affiche plus les vies :
+    // c'est le noyau lui-même qui les montre (state.lives → points visibles).
+    this.coreDots = Array.from({ length: BALANCE.coreLives }, () =>
+      this.add.image(0, 0, 'particle').setScale(0.8).setTint(PALETTE.core).setAlpha(0.95),
+    );
+    this.coreGroup.add(this.coreDots);
+    const orbitRadius = CORE_RADIUS * 0.55;
+    this.tweens.addCounter({
+      from: 0,
+      to: Math.PI * 2,
+      duration: 3200,
+      repeat: -1,
+      onUpdate: (tw) => {
+        const a = tw.getValue() ?? 0;
+        this.coreDots.forEach((dot, i) => {
+          const base = (i * Math.PI * 2) / this.coreDots.length;
+          dot.setPosition(Math.cos(base + a) * orbitRadius, Math.sin(base + a) * orbitRadius);
+        });
+      },
+    });
   }
-
-  private hudTitle!: Phaser.GameObjects.Text;
 
   private buildHud(): void {
     const hudStyle = (size: number, color: string) => ({
@@ -354,38 +350,22 @@ export class DeflectScene extends Phaser.Scene {
       color,
       fontStyle: '700',
     });
-    this.hudTitle = this.add
-      .text(0, 0, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '21px', color: PALETTE.textDim })
-      .setOrigin(0.5);
-    // Vies : une pastille cyan par vie restante, sous le titre.
-    this.lifeDots = Array.from({ length: BALANCE.coreLives }, () =>
-      this.add.image(0, 0, 'particle').setScale(0.65).setTint(PALETTE.core),
-    );
+    // HUD minimal en jeu : score à gauche, record à droite. Les vies ne sont
+    // plus des pastilles de HUD : ce sont les points à l'intérieur du noyau.
     this.hudScoreLabel = this.add.text(0, 0, t('hud.score'), hudStyle(12, PALETTE.textDim)).setAlpha(0.85);
     this.hudScore = this.add.text(0, 0, '0', hudStyle(26, PALETTE.text));
     this.hudBestLabel = this.add.text(0, 0, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
     this.hudBest = this.add.text(0, 0, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);
-    this.hudTime = this.add.text(0, 0, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);
-    this.hudControl = this.add.text(0, 0, '', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);
-    this.hudLevel = this.add.text(0, 0, '', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);
     this.layoutHud();
-    this.setControlMode(this.controlMode);
   }
 
   /** Positionne le HUD en fractions du monde (s'adapte à toute taille d'écran). */
   private layoutHud(): void {
     const m = Math.max(16, Math.min(this.W, this.H) * 0.03); // marge ~24 px sur 800
-    this.hudTitle.setPosition(this.W / 2, this.H * 0.0375);
-    this.lifeDots.forEach((dot, i) =>
-      dot.setPosition(this.W / 2 + (i - (BALANCE.coreLives - 1) / 2) * 20, this.H * 0.065),
-    );
     this.hudScoreLabel.setPosition(m, this.H * 0.0225);
     this.hudScore.setPosition(m, this.H * 0.04);
     this.hudBestLabel.setPosition(this.W - m, this.H * 0.0225);
     this.hudBest.setPosition(this.W - m, this.H * 0.04);
-    this.hudTime.setPosition(this.W / 2, this.H - m);
-    this.hudControl.setPosition(m, this.H - m);
-    this.hudLevel.setPosition(this.W - m, this.H - m);
   }
 
   // ── Écrans (démarrage / game over) ────────────────────────────────────────
@@ -747,9 +727,6 @@ export class DeflectScene extends Phaser.Scene {
 
   private setControlMode(mode: ControlMode): void {
     this.controlMode = mode;
-    const ctrl = mode === 'webcam' ? t('hud.control.webcam') : t('hud.control.mouse');
-    const md = this.gameMode === 'free' ? t('hud.mode.free') : t('hud.mode.circular');
-    this.hudControl.setText(`${ctrl} · ${md}`);
   }
 
   /** Message court en haut de l'arène, qui s'estompe (ex. fallback webcam → souris). */
@@ -912,7 +889,7 @@ export class DeflectScene extends Phaser.Scene {
     // Nouvelle partie dans le monde = taille courante de la fenêtre (plein écran).
     this.state = createInitialState(this.seed++, this.gameMode, this.level, this.currentWorld());
     this.relayoutArena();
-    this.lastLives = -1; // force le HUD à repeindre les pastilles de vies
+    this.lastLives = -1; // force le re-sync des points de vie dans le noyau
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
     this.coreGlow.setTint(PALETTE.core).setAlpha(0.5).setScale(0.55);
@@ -1012,19 +989,8 @@ export class DeflectScene extends Phaser.Scene {
     });
     burst.explode(16, x, y);
     this.time.delayedCall(750, () => burst.destroy());
-
-    // Texte flottant « -1 ».
-    const minus = this.add
-      .text(x, y - CORE_RADIUS - 10, '-1', { fontFamily: FONTS.hud, fontSize: '18px', color: PALETTE.danger, fontStyle: '700' })
-      .setOrigin(0.5);
-    this.tweens.add({
-      targets: minus,
-      y: minus.y - 30,
-      alpha: 0,
-      duration: 600,
-      ease: 'Cubic.easeOut',
-      onComplete: () => minus.destroy(),
-    });
+    // La vie perdue est montrée par la disparition d'un point dans le noyau
+    // (renderHud), pas par un texte flottant.
   }
 
   // ── Effets ───────────────────────────────────────────────────────────────
@@ -1055,19 +1021,6 @@ export class DeflectScene extends Phaser.Scene {
     });
     burst.explode(14, x, y);
     this.time.delayedCall(700, () => burst.destroy());
-
-    // Texte flottant « +1 ».
-    const plus = this.add
-      .text(x, y - 14, '+1', { fontFamily: FONTS.hud, fontSize: '18px', color: '#61FFD2', fontStyle: '700' })
-      .setOrigin(0.5);
-    this.tweens.add({
-      targets: plus,
-      y: y - 46,
-      alpha: 0,
-      duration: 550,
-      ease: 'Cubic.easeOut',
-      onComplete: () => plus.destroy(),
-    });
 
     // Pulsation du score.
     this.tweens.add({
@@ -1237,33 +1190,40 @@ export class DeflectScene extends Phaser.Scene {
     if (lang !== this.lastLang) {
       this.lastLang = lang;
       this.lastScoreText = '';
-      this.lastTimeText = '';
-      this.lastLevelText = '';
       this.hudScoreLabel.setText(t('hud.score'));
       this.hudBestLabel.setText(t('hud.record'));
-      this.setControlMode(this.controlMode);
     }
     const scoreText = String(this.state.score);
     if (scoreText !== this.lastScoreText) {
       this.hudScore.setText(scoreText);
       this.lastScoreText = scoreText;
     }
-    const timeText = t('hud.time', { s: this.state.elapsed.toFixed(1) });
-    if (timeText !== this.lastTimeText) {
-      this.hudTime.setText(timeText);
-      this.lastTimeText = timeText;
-    }
-    const level = `${t('hud.level', { n: this.level })} · ${t('hud.wave', { n: 1 + Math.floor(this.state.elapsed / 20) })}`;
-    if (level !== this.lastLevelText) {
-      this.hudLevel.setText(level);
-      this.lastLevelText = level;
-    }
+    // Vies = points à l'intérieur du noyau : à chaque projectile qui touche
+    // le noyau (state.lives décrémenté par le moteur), un point disparaît.
     if (this.state.lives !== this.lastLives) {
+      const lost = this.state.lives < this.lastLives ? this.lastLives - 1 : -1;
       this.lastLives = this.state.lives;
-      this.lifeDots.forEach((dot, i) => {
-        const alive = i < this.state.lives;
-        dot.setAlpha(alive ? 0.9 : 0.12).setScale(alive ? 0.65 : 0.45);
+      this.coreDots.forEach((dot, i) => {
+        if (i === lost) return; // animé ci-dessous
+        this.tweens.killTweensOf(dot);
+        dot.setVisible(i < this.state.lives);
+        if (i < this.state.lives) dot.setAlpha(0.95).setScale(0.8);
       });
+      const dot = lost >= 0 ? this.coreDots[lost] : undefined;
+      if (dot) {
+        dot.setVisible(true).setAlpha(0.95).setScale(0.8);
+        this.tweens.add({
+          targets: dot,
+          scale: 0,
+          alpha: 0,
+          duration: 350,
+          ease: 'Cubic.easeIn',
+          onComplete: () => {
+            // Nouvelle partie entre-temps : ne cache pas un point réapparu.
+            if (this.coreDots.indexOf(dot) >= this.state.lives) dot.setVisible(false);
+          },
+        });
+      }
     }
   }
 

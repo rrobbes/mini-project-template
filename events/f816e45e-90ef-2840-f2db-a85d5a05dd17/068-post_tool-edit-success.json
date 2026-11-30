@@ -1,0 +1,35 @@
+{
+  "seq": 68,
+  "received_at": "2026-11-30T09:24:25.441281+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "mz9Di1vXV",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/__tests__/i18n.test.ts",
+      "new_string": [
+        "    setLang('en');",
+        "    expect(t('over.record', { best: 42 })).toBe('Best: 42');",
+        "    expect(t('toast.webcamFallback', { why: 'test' })).toContain('test');"
+      ],
+      "old_string": [
+        "    setLang('en');",
+        "    expect(t('hud.level', { n: 3 })).toBe('LEVEL 3');",
+        "    expect(t('toast.webcamFallback', { why: 'test' })).toContain('test');"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/__tests__/i18n.test.ts",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 66
+  }
+}

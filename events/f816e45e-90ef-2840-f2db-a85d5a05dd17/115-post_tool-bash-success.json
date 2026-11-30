@@ -1,0 +1,35 @@
+{
+  "seq": 115,
+  "received_at": "2026-11-30T09:31:13.158505+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "N7h0mtcUW",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && git ls-files events | head -3 && git ls-files events | wc -l"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && git ls-files events | head -3 && git ls-files events | wc -l",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "events/0523de80-ce6c-b37b-01e7-be87ea92f2ec/.lock",
+        "events/0523de80-ce6c-b37b-01e7-be87ea92f2ec/001-start-startup.json",
+        "events/0523de80-ce6c-b37b-01e7-be87ea92f2ec/002-pre_agent-Utilise_le_skill_deflect_pour.json",
+        "1334",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

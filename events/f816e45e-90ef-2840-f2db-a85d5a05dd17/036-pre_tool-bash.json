@@ -1,0 +1,18 @@
+{
+  "seq": 36,
+  "received_at": "2026-11-30T09:22:33.472791+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "T2mOSjtw5",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && git checkout -b feat/ui-core-lives && ls node_modules | head -50 && ls node_modules/typescript node_modules/vitest node_modules/phaser 2>&1 | head -5"
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "seq": 49,
+  "received_at": "2026-11-30T09:23:57.190561+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "CMHezYArj",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "  /** Positionne le HUD en fractions du monde (s'adapte à toute taille d'écran). */",
+        "  private layoutHud(): void {",
+        "    const m = Math.max(16, Math.min(this.W, this.H) * 0.03); // marge ~24 px sur 800",
+        "    this.hudTitle.setPosition(this.W / 2, this.H * 0.0375);",
+        "    this.lifeDots.forEach((dot, i) =>",
+        "      dot.setPosition(this.W / 2 + (i - (BALANCE.coreLives - 1) / 2) * 20, this.H * 0.065),",
+        "    );",
+        "    this.hudScoreLabel.setPosition(m, this.H * 0.0225);",
+        "    this.hudScore.setPosition(m, this.H * 0.04);",
+        "    this.hudBestLabel.setPosition(this.W - m, this.H * 0.0225);",
+        "    this.hudBest.setPosition(this.W - m, this.H * 0.04);",
+        "    this.hudTime.setPosition(this.W / 2, this.H - m);",
+        "    this.hudControl.setPosition(m, this.H - m);",
+        "    this.hudLevel.setPosition(this.W - m, this.H - m);",
+        "  }"
+      ],
+      "new_string": [
+        "  /** Positionne le HUD en fractions du monde (s'adapte à toute taille d'écran). */",
+        "  private layoutHud(): void {",
+        "    const m = Math.max(16, Math.min(this.W, this.H) * 0.03); // marge ~24 px sur 800",
+        "    this.hudScoreLabel.setPosition(m, this.H * 0.0225);",
+        "    this.hudScore.setPosition(m, this.H * 0.04);",
+        "    this.hudBestLabel.setPosition(this.W - m, this.H * 0.0225);",
+        "    this.hudBest.setPosition(this.W - m, this.H * 0.04);",
+        "  }"
+      ]
+    }
+  }
+}
