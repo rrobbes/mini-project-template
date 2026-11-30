@@ -1,0 +1,60 @@
+{
+  "seq": 607,
+  "received_at": "2026-11-29T15:04:21.303376+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Il7EczCRA",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "  update(time: number, delta: number): void {",
+        "    const dt = Math.min(delta, 50) / 1000; // clamp : jamais de rattrapage en rafale",
+        "    if (this.phase === 'paused') {",
+        "      // Pause : la simulation et le rendu du jeu sont figés.",
+        "      this.renderHud();",
+        "      return;",
+        "    }",
+        "    this.ambient(time);",
+        "",
+        "    if (this.phase === 'playing') {",
+        "      this.simulate(dt);",
+        "      this.detectEvents();",
+        "    }",
+        "",
+        "    const alpha = Phaser.Math.Clamp(this.accumulator / DT, 0, 1);",
+        "    this.renderGame(alpha, dt);",
+        "    this.renderHud();",
+        "  }"
+      ],
+      "old_string": [
+        "  update(time: number, delta: number): void {",
+        "    const dt = Math.min(delta, 50) / 1000; // clamp : jamais de rattrapage en rafale",
+        "    this.ambient(time);",
+        "",
+        "    if (this.phase === 'playing') {",
+        "      this.simulate(dt);",
+        "      this.detectEvents();",
+        "    }",
+        "",
+        "    const alpha = Phaser.Math.Clamp(this.accumulator / DT, 0, 1);",
+        "    this.renderGame(alpha, dt);",
+        "    this.renderHud();",
+        "  }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 18,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 142
+  }
+}

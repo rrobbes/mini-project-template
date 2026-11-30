@@ -1,0 +1,33 @@
+{
+  "seq": 414,
+  "received_at": "2026-11-30T10:04:50.724257+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "h7E747jBI",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    this.hudBestLabel = this.add.text(0, 0, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);",
+        "    this.hudBest = this.add.text(0, 0, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);",
+        "    this.layoutHud();",
+        "  }"
+      ],
+      "new_string": [
+        "    this.hudBestLabel = this.add.text(0, 0, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);",
+        "    this.hudBest = this.add.text(0, 0, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);",
+        "    // Timer des powerups, centré en haut : compte à rebours du prochain spawn,",
+        "    // remplacé par le temps restant de l'effet actif (avec son icône).",
+        "    this.hudPowerupTimer = this.add.text(0, 0, '', hudStyle(13, PALETTE.textDim)).setOrigin(0.5).setAlpha(0.9);",
+        "    this.hudPowerupIcon = this.add.image(0, 0, 'pu-shield').setScale(0.55).setVisible(false);",
+        "    this.layoutHud();",
+        "  }"
+      ]
+    }
+  }
+}

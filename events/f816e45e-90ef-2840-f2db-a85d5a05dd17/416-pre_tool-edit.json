@@ -1,0 +1,34 @@
+{
+  "seq": 416,
+  "received_at": "2026-11-30T10:04:50.742033+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "m9A8hnLyS",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    if (lang !== this.lastLang) {",
+        "      this.lastLang = lang;",
+        "      this.lastScoreText = '';",
+        "      this.hudScoreLabel.setText(t('hud.score'));",
+        "      this.hudBestLabel.setText(t('hud.record'));",
+        "    }"
+      ],
+      "new_string": [
+        "    if (lang !== this.lastLang) {",
+        "      this.lastLang = lang;",
+        "      this.lastScoreText = '';",
+        "      this.lastPowerupText = '';",
+        "      this.hudScoreLabel.setText(t('hud.score'));",
+        "      this.hudBestLabel.setText(t('hud.record'));",
+        "    }"
+      ]
+    }
+  }
+}

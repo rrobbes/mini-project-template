@@ -1,0 +1,35 @@
+{
+  "seq": 525,
+  "received_at": "2026-11-29T14:57:23.809030+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "v1QUpGTB0",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/webcam.ts",
+      "new_string": [
+        "export function handToShieldTarget(state: GameState, hand: HandPoint): { x: number; y: number } {",
+        "  return { x: (1 - hand.x) * state.world.width, y: hand.y * state.world.height };",
+        "}"
+      ],
+      "old_string": [
+        "export function handToShieldTarget(state: GameState, hand: HandPoint): { x: number; y: number } {",
+        "  return { x: (1 - hand.x) * state.worldSize, y: hand.y * state.worldSize };",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/webcam.ts",
+      "lines_changed": 3,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 144
+  }
+}

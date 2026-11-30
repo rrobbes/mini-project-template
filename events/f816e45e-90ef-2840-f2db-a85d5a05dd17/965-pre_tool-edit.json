@@ -1,0 +1,30 @@
+{
+  "seq": 965,
+  "received_at": "2026-11-30T10:57:20.270773+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "2IwERiihe",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "old_string": [
+        "export function applyCommand(session: CliSession, cmd: Command): void {",
+        "  if (cmd.paddleAngle !== undefined) session.targetAngle = cmd.paddleAngle;",
+        "  if (cmd.shieldTarget !== undefined) session.targetPos = { ...cmd.shieldTarget };",
+        "}"
+      ],
+      "new_string": [
+        "export function applyCommand(session: CliSession, cmd: Command): void {",
+        "  if (cmd.paddleAngle !== undefined) session.targetAngle = cmd.paddleAngle;",
+        "  if (cmd.paddleDistance !== undefined) session.targetDistance = cmd.paddleDistance;",
+        "  if (cmd.shieldTarget !== undefined) session.targetPos = { ...cmd.shieldTarget };",
+        "}"
+      ]
+    }
+  }
+}

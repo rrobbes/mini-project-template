@@ -1,0 +1,59 @@
+{
+  "seq": 384,
+  "received_at": "2026-11-29T14:37:38.243024+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "F9GKmfo9V",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "    this.layoutBackground();",
+        "    this.scale.on('resize', () => this.layoutBackground());",
+        "  }",
+        "",
+        "  /**",
+        "   * Étire les couches de fond sur tout le canvas. En Scale.FIT, le canvas",
+        "   * montre exactement le monde 800x800 (carré centré dans la fenêtre) : les",
+        "   * bandes autour sont remplies par le dégradé CSS du parent (index.html),",
+        "   * l'application occupe donc l'écran entier.",
+        "   */",
+        "  private layoutBackground(): void {",
+        "    const w = this.scale.gameSize.width;",
+        "    const h = this.scale.gameSize.height;",
+        "    this.bgRect.setSize(w, h);",
+        "    this.bgGlow.setDisplaySize(w, h);",
+        "    this.bgStars.setDisplaySize(w * 1.15, h * 1.15);",
+        "  }"
+      ],
+      "old_string": [
+        "    this.layoutBackground();",
+        "    this.scale.on('resize', () => this.layoutBackground());",
+        "  }",
+        "",
+        "  /** Étire les couches de fond sur toute la zone visible (en coordonnées jeu). */",
+        "  private layoutBackground(): void {",
+        "    const zoom = this.scale.zoom || 1;",
+        "    const visW = this.scale.displaySize.width / zoom;",
+        "    const visH = this.scale.displaySize.height / zoom;",
+        "    this.bgRect.setSize(visW, visH);",
+        "    this.bgGlow.setDisplaySize(visW, visH);",
+        "    this.bgStars.setDisplaySize(visW * 1.15, visH * 1.15);",
+        "  }"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 17,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 57
+  }
+}

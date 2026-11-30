@@ -1,0 +1,67 @@
+{
+  "seq": 160,
+  "received_at": "2026-11-30T09:51:42.186844+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "HOMKJsIxN",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "new_string": [
+        "  return {",
+        "    id: state.nextId,",
+        "    pos: { x, y },",
+        "    vel: { x: (dx / len) * speed, y: (dy / len) * speed },",
+        "    radius: PROJECTILE_RADIUS,",
+        "  };",
+        "}",
+        "",
+        "/**",
+        " * Fait apparaître un powerup dans l'arène : position aléatoire loin du noyau",
+        " * et des bords, type tiré au sort, expiration = ttl secondes plus tard.",
+        " */",
+        "export function spawnPowerup(state: GameState, rng: () => number): Powerup {",
+        "  const { world, core } = state;",
+        "  const m = BALANCE.powerups.margin;",
+        "  let x = world.width / 2;",
+        "  let y = world.height / 2;",
+        "  for (let tries = 0; tries < 8; tries++) {",
+        "    x = m + rng() * Math.max(1, world.width - 2 * m);",
+        "    y = m + rng() * Math.max(1, world.height - 2 * m);",
+        "    if (Math.hypot(x - core.pos.x, y - core.pos.y) >= m) break;",
+        "  }",
+        "  const type = POWERUP_TYPES[Math.floor(rng() * POWERUP_TYPES.length)];",
+        "  return {",
+        "    id: state.nextPowerupId,",
+        "    pos: { x, y },",
+        "    radius: BALANCE.powerups.radius,",
+        "    type,",
+        "    expiresAt: state.elapsed + BALANCE.powerups.ttl,",
+        "  };",
+        "}"
+      ],
+      "old_string": [
+        "  return {",
+        "    id: state.nextId,",
+        "    pos: { x, y },",
+        "    vel: { x: (dx / len) * speed, y: (dy / len) * speed },",
+        "    radius: PROJECTILE_RADIUS,",
+        "  };",
+        "}"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "lines_changed": 31,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 148
+  }
+}

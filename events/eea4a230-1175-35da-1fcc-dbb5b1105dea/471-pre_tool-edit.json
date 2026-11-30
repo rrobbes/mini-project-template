@@ -1,0 +1,29 @@
+{
+  "seq": 471,
+  "received_at": "2026-11-29T14:45:56.166920+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "qm1dr9wLz",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/README.md",
+      "old_string": [
+        "- `npm run cli -- reset | move <angle> | shield <x> <y> | mode <circular|free>",
+        "  | step [n] | state` : jouer en ligne de commande (mode agent), sans fenêtre",
+        "  graphique.",
+        "- `npm test` : lancer les tests (Vitest)."
+      ],
+      "new_string": [
+        "- `npm run cli -- reset [circular|free] [niveau 1-3] | move <angle> |",
+        "  shield <x> <y> | mode <circular|free> | step [n] | state` : jouer en ligne",
+        "  de commande (mode agent), sans fenêtre graphique.",
+        "- `npm test` : lancer les tests (Vitest)."
+      ]
+    }
+  }
+}

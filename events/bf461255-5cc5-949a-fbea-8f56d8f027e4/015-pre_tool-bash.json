@@ -1,0 +1,18 @@
+{
+  "seq": 15,
+  "received_at": "2026-11-29T16:27:49.282197+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tJpKKFFQ5",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && export DEFLECT_SESSION=/tmp/deflect-ex1.json && npm run cli -- reset circular 2>/dev/null && npm run cli -- step 240 >/dev/null 2>&1 && npm run cli -- state 2>/dev/null"
+    }
+  }
+}

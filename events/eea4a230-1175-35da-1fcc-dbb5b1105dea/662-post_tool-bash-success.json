@@ -1,0 +1,39 @@
+{
+  "seq": 662,
+  "received_at": "2026-11-29T15:08:05.739573+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eGYGlJrqW",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc2.json 2>&1; echo \"health exit=$?\"; tail -3 /tmp/hc2.json; timeout 170 node scripts/mode-check.mjs http://localhost:5173 > /tmp/mc2.json 2>&1; echo \"mode exit=$?\"; tail -3 /tmp/mc2.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc2.json 2>&1; echo \"health exit=$?\"; tail -3 /tmp/hc2.json; timeout 170 node scripts/mode-check.mjs http://localhost:5173 > /tmp/mc2.json 2>&1; echo \"mode exit=$?\"; tail -3 /tmp/mc2.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "health exit=0",
+        "PASS  rejouer : 3 vies, score 0, partie en cours — lives=3 score=0 elapsed=0.70",
+        "",
+        "6/6 étapes OK, 0 erreur(s) de page",
+        "mode exit=0",
+        "PASS  sélecteur : un clic sur MODE bascule en libre — mode=free",
+        "",
+        "11/11 étapes OK, 0 erreur(s) de page",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 111122
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "seq": 67,
+  "received_at": "2026-11-30T09:24:25.431296+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Ys6uwvRxd",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/i18n.ts",
+      "new_string": [
+        "    'hud.score': 'SCORE',",
+        "    'hud.record': 'BEST',",
+        "    'over.title': 'GAME OVER',"
+      ],
+      "old_string": [
+        "    'hud.score': 'SCORE',",
+        "    'hud.record': 'BEST',",
+        "    'hud.time': 'TIME {s} s',",
+        "    'hud.level': 'LEVEL {n}',",
+        "    'hud.wave': 'WAVE {n}',",
+        "    'hud.control.mouse': 'MOUSE',",
+        "    'hud.control.webcam': 'WEBCAM',",
+        "    'hud.mode.circular': 'CIRCULAR',",
+        "    'hud.mode.free': 'FREE SHIELD',",
+        "    'over.title': 'GAME OVER',"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/i18n.ts",
+      "lines_changed": 10,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 58
+  }
+}

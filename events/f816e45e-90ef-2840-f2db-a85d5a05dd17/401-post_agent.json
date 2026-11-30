@@ -1,0 +1,28 @@
+{
+  "seq": 401,
+  "received_at": "2026-11-30T10:00:49.060168+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e39e6bfa7a5292e61d7ad4684bef41d5",
+    "response_text": [
+      "Les 3 powerups sont en place, commit **`502e94a`** sur la branche `feat/ui-core-lives`.",
+      "",
+      "**Mécanique (moteur déterministe, `BALANCE.powerups`) :**",
+      "- Un powerup apparaît toutes les **9 s** après le délai de grâce et expire au bout de 15 s. En mode circulaire il spawn **sur l'anneau de la raquette** (sinon il serait hors de portée) ; en mode libre, n'importe où à ≥ 90 px du noyau.",
+      "- Récolte au contact de la raquette / du bouclier, puis :",
+      "  - **`shield`** (bleu, icône anneau) — 8 s : un projectile qui touche le noyau est absorbé **sans perdre de vie** (les points dans le noyau restent intacts) ;",
+      "  - **`nova`** (magenta, étoile) — 5 s : **tous les projectiles sont éliminés** et aucun nouveau n'apparaît pendant la fenêtre ;",
+      "  - **`slow`** (vert, sablier) — 6 s : les projectiles avancent à **45 %** de leur vitesse.",
+      "",
+      "**UI :** icônes teintées par type avec rotation/pulsation (clignotement en fin de vie) ; effets actifs visibles : anneau pulsant autour du noyau (shield), flash caméra (nova), voile vert (slow) ; toast + son à chaque récolte. Nouveaux champs d'état exposés dans la CLI (`powerups`, `shieldUntil`, `novaUntil`, `slowUntil`) avec back-compat des anciennes sessions, et SKILL.md mis à jour.",
+      "",
+      "**Vérifications :** `tsc` OK, **100/100 tests** (13 nouveaux tests powerups : spawn, récolte circulaire/libre, protection shield, nova, slow, expiration, déterminisme), `vite build` OK, et check runtime Playwright : spawn sur l'anneau → récolte à la souris → effet activé + toast, impact sous shield sans perte de vie, nova qui vide les projectiles, voile slow visible — aucune erreur page."
+    ]
+  }
+}

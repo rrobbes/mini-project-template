@@ -1,0 +1,55 @@
+{
+  "seq": 127,
+  "received_at": "2026-11-30T09:49:57.653950+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "fUCvEaJCG",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/palette.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "// Direction artistique Neon Cyber / Cosmic Energy — couleurs et typographie.",
+        "// Toutes les valeurs visuelles de l'UI sont ici ; le moteur n'en dépend pas.",
+        "export const PALETTE = {",
+        "  background: '#050811',      // fond principal",
+        "  atmosphere: '#14283E',      // atmosphère secondaire",
+        "  core: 0x22dfff,             // noyau et bouclier (cyan)",
+        "  threat: 0xff436d,           // projectiles ennemis (rouge/rose)",
+        "  reflected: 0x61ffd2,        // projectiles renvoyés (turquoise)",
+        "  text: '#E6F8FF',            // texte principal",
+        "  textDim: '#81A6BB',         // texte secondaire",
+        "  danger: '#FF436D',          // game over / alertes",
+        "  /** Équivalents numériques pour les APIs Phaser (fillStyle, tint...). */",
+        "  atmosphereHex: 0x14283e,",
+        "  textHex: 0xe6f8ff,",
+        "  textDimHex: 0x81a6bb,",
+        "} as const;",
+        "",
+        "/** Typographie : Orbitron pour le titre, Space Grotesk pour le HUD. */",
+        "export const FONTS = {",
+        "  title: 'Orbitron, sans-serif',",
+        "  hud: '\"Space Grotesk\", sans-serif',",
+        "} as const;",
+        ""
+      ],
+      "file_size_bytes": 971,
+      "lines_read": 22,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/palette.ts",
+      "returned_bytes": 971,
+      "total_lines": 22,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 84
+  }
+}

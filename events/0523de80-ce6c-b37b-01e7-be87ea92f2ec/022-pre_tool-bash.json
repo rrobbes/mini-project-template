@@ -1,0 +1,18 @@
+{
+  "seq": 22,
+  "received_at": "2026-11-28T21:08:12.668357+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1ydVoiDCi",
+    "tool_input": {
+      "timeout": 120,
+      "command": "tail -c 2000 /tmp/deflect-out.txt"
+    }
+  }
+}

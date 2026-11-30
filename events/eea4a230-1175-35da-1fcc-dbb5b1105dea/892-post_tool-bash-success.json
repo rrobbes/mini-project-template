@@ -1,0 +1,34 @@
+{
+  "seq": 892,
+  "received_at": "2026-11-29T15:42:38.194104+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "eSi3WKtL3",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && PID=$(ss -ltnp 2>/dev/null | grep :5173 | grep -oP 'pid=\\K[0-9]+' | head -1); if [ -n \"$PID\" ]; then kill \"$PID\" && echo \"tué $PID\"; else echo \"pas de pid trouvé\"; fi; sleep 1; curl -s -o /dev/null -w \"5173 après: %{http_code}\\n\" --max-time 2 http://localhost:5173/ || echo \"5173 fermé\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && PID=$(ss -ltnp 2>/dev/null | grep :5173 | grep -oP 'pid=\\K[0-9]+' | head -1); if [ -n \"$PID\" ]; then kill \"$PID\" && echo \"tué $PID\"; else echo \"pas de pid trouvé\"; fi; sleep 1; curl -s -o /dev/null -w \"5173 après: %{http_code}\\n\" --max-time 2 http://localhost:5173/ || echo \"5173 fermé\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "tué 57767",
+        "5173 après: 000",
+        "5173 fermé",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3560
+  }
+}

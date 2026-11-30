@@ -1,0 +1,15 @@
+{
+  "seq": 2,
+  "received_at": "2026-11-28T21:03:13.754533+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-da56615b4244e4aacc1fdc7f73cca278",
+    "prompt": "Utilise le skill deflect pour jouer une partie complète via la CLI jusqu'au game over. Donne-moi ton score final et le nombre de commandes utilisées."
+  }
+}

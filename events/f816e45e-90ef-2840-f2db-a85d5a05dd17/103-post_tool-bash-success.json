@@ -1,0 +1,75 @@
+{
+  "seq": 103,
+  "received_at": "2026-11-30T09:28:41.523940+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "EubzCXMZz",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cat > /tmp/dbg.mjs <<'EOF'",
+        "import { createRequire } from 'node:module';",
+        "const require = createRequire('/home/amine/3A/Projet_Agentic/mini-project-template/package.json');",
+        "const { firefox } = require('playwright');",
+        "const browser = await firefox.launch({ headless: true });",
+        "const page = await browser.newPage({ viewport: { width: 800, height: 800 } });",
+        "page.on('pageerror', (e) => console.log('PAGEERROR:', String(e)));",
+        "page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0, 200)));",
+        "page.on('requestfailed', (r) => console.log('REQFAIL:', r.url()));",
+        "const resp = await page.goto('http://localhost:5173/mini-project-template/', { waitUntil: 'networkidle' });",
+        "console.log('status', resp?.status());",
+        "await page.waitForTimeout(4000);",
+        "console.log('has __deflect:', await page.evaluate(() => !!window.__deflect));",
+        "console.log('canvas:', await page.evaluate(() => !!document.querySelector('#game canvas')));",
+        "await browser.close();",
+        "EOF",
+        "node /tmp/dbg.mjs"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": [
+        "cat > /tmp/dbg.mjs <<'EOF'",
+        "import { createRequire } from 'node:module';",
+        "const require = createRequire('/home/amine/3A/Projet_Agentic/mini-project-template/package.json');",
+        "const { firefox } = require('playwright');",
+        "const browser = await firefox.launch({ headless: true });",
+        "const page = await browser.newPage({ viewport: { width: 800, height: 800 } });",
+        "page.on('pageerror', (e) => console.log('PAGEERROR:', String(e)));",
+        "page.on('console', (m) => console.log('CONSOLE', m.type(), m.text().slice(0, 200)));",
+        "page.on('requestfailed', (r) => console.log('REQFAIL:', r.url()));",
+        "const resp = await page.goto('http://localhost:5173/mini-project-template/', { waitUntil: 'networkidle' });",
+        "console.log('status', resp?.status());",
+        "await page.waitForTimeout(4000);",
+        "console.log('has __deflect:', await page.evaluate(() => !!window.__deflect));",
+        "console.log('canvas:', await page.evaluate(() => !!document.querySelector('#game canvas')));",
+        "await browser.close();",
+        "EOF",
+        "node /tmp/dbg.mjs"
+      ],
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "CONSOLE debug [vite] connecting...",
+        "CONSOLE debug [vite] connected.",
+        "status 200",
+        "CONSOLE log Phaser v4.2.1 (WebGL | Web Audio)  https://phaser.io/v4021",
+        "CONSOLE warning [JavaScript Warning: \"An AudioContext was prevented from starting automatically. It must be created or resumed after a user gesture on the page.\" {file: \"http://localhost:5173/mini-project-template/no",
+        "CONSOLE warning [JavaScript Warning: \"WebGL warning: texImage: Alpha-premult and y-flip are deprecated for non-DOM-Element uploads.\"]",
+        "has __deflect: true",
+        "canvas: true",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 6332
+  }
+}

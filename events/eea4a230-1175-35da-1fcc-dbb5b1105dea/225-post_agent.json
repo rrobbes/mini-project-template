@@ -1,0 +1,27 @@
+{
+  "seq": 225,
+  "received_at": "2026-11-28T22:49:00.550244+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-11aef9ef39b7dbe84469903da6e025dd",
+    "response_text": [
+      "README mis à jour (102 insertions, 97 suppressions) — il décrit maintenant le jeu tel qu'il est réellement, à la place des sections prévisionnelles :",
+      "",
+      "- **Lancer le jeu** : `npm install` puis `npm start` (http://localhost:5173, clic ou Espace), `npm run cli -- reset | move <angle> | step [n] | state`, `npm test`, `npm run build`.",
+      "- **Règles du jeu** (nouveau) : arène 800×800, arc de 60° à 120 px, rebond = 1 point, noyau touché = game over, formules de difficulté (`80 + 6·t` px/s, spawn `max(0,25 ; 1,2 − 0,03·t)` s), record en `localStorage`, écrans départ/fin, sons WebAudio.",
+      "- **Contrôles** (détaillé) : souris (`atan2` pointeur→noyau) ; webcam — bouton « JOUER · WEBCAM » ou `?control=webcam`, centre de la paume → angle avec effet miroir, vignette en coin (bordure verte si main détectée), repli auto sur la souris + message si caméra refusée/absente ou modèle KO, CDN épinglés GPU→CPU ; CLI agent avec session persistée `.deflect-session.json` et parité moteur↔CLI prouvée.",
+      "- **Architecture** : moteur pur/déterministe, UI Phaser « Neon Cyber » 100 % procédurale (pas fixe 1/60 s + interpolation), contrôles interchangeables (`mouse.ts`, `webcam.ts`, `cli.ts`) — schéma conservé.",
+      "- **Tests et vérification** : 38 tests Vitest (détail par module), `scripts/visual-check.mjs`, chunk MediaPipe séparé.",
+      "- **État d'avancement** : pointe vers `PROGRESS.md`, résume v0.1/v0.2/webcam livré et ce qui reste (vraie webcam, équilibrage).",
+      "- **Technologies** : liste réelle (TS, Phaser 4, Vite 5, Vitest, tsx, MediaPipe).",
+      "",
+      "Seul `README.md` est modifié ; aucun code touché, donc pas besoin de relancer les tests. Non commité, à relire."
+    ]
+  }
+}

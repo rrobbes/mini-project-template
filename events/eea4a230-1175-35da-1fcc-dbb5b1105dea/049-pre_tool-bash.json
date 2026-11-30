@@ -1,0 +1,18 @@
+{
+  "seq": 49,
+  "received_at": "2026-11-28T21:46:58.746805+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2O0Dl8zIb",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"HandLandmarkerResult\\|interface HandLandmarkerOptions\\|detectForVideo\\|forVisionTasks\\|runningMode\\|numHands\" node_modules/@mediapipe/tasks-vision/vision.d.ts | head -20 && sed -n '2469,2485p' node_modules/@mediapipe/tasks-vision/vision.d.ts"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "seq": 431,
+  "received_at": "2026-11-30T10:05:23.256788+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "2dBV06Xp9",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine/__tests__/powerups.test.ts 2>&1 | grep -A 12 \"FAIL\\|AssertionError\" | head -40"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine/__tests__/powerups.test.ts 2>&1 | grep -A 12 \"FAIL\\|AssertionError\" | head -40",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[31m\u001b[1m\u001b[7m FAIL \u001b[27m\u001b[22m\u001b[39m src/engine/__tests__/powerups.test.ts\u001b[2m > \u001b[22mapparition des powerups\u001b[2m > \u001b[22maucun powerup avant délai de grâce + intervalle, puis au moins un",
+        "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 0 to be greater than 0\u001b[39m",
+        "\u001b[36m \u001b[2m❯\u001b[22m src/engine/__tests__/powerups.test.ts:\u001b[2m41:35\u001b[22m\u001b[39m",
+        "    \u001b[90m 39| \u001b[39m    \u001b[90m// Un peu après : au moins un powerup posé.\u001b[39m",
+        "    \u001b[90m 40| \u001b[39m    \u001b[34mrun\u001b[39m(state\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39m\u001b[34mceil\u001b[39m(\u001b[34m0.5\u001b[39m \u001b[33m/\u001b[39m \u001b[33mDT\u001b[39m))\u001b[33m;\u001b[39m",
+        "    \u001b[90m 41| \u001b[39m    \u001b[34mexpect\u001b[39m(state\u001b[33m.\u001b[39mpowerups\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBeGreaterThan\u001b[39m(\u001b[34m0\u001b[39m)\u001b[33m;\u001b[39m",
+        "    \u001b[90m   | \u001b[39m                                  \u001b[31m^\u001b[39m",
+        "    \u001b[90m 42| \u001b[39m    \u001b[35mconst\u001b[39m pu \u001b[33m=\u001b[39m state\u001b[33m.\u001b[39mpowerups[\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m",
+        "    \u001b[90m 43| \u001b[39m    \u001b[34mexpect\u001b[39m([\u001b[32m'shield'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'nova'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'slow'\u001b[39m])\u001b[33m.\u001b[39m\u001b[34mtoContain\u001b[39m(pu\u001b[33m.\u001b[39mtype)\u001b[33m;\u001b[39m",
+        "",
+        "\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯\u001b[22m\u001b[39m",
+        "",
+        "\u001b[31m\u001b[1m\u001b[7m FAIL \u001b[27m\u001b[22m\u001b[39m src/engine/__tests__/powerups.test.ts\u001b[2m > \u001b[22mapparition des powerups\u001b[2m > \u001b[22mmode circulaire : le powerup apparaît sur l'anneau de la raquette (récoltable)",
+        "\u001b[31m\u001b[1mAssertionError\u001b[22m: expected 0 to be greater than 0\u001b[39m",
+        "\u001b[36m \u001b[2m❯\u001b[22m src/engine/__tests__/powerups.test.ts:\u001b[2m55:35\u001b[22m\u001b[39m",
+        "    \u001b[90m 53| \u001b[39m    \u001b[35mconst\u001b[39m state \u001b[33m=\u001b[39m \u001b[34mcreateInitialState\u001b[39m(\u001b[34m1\u001b[39m)\u001b[33m;\u001b[39m \u001b[90m// mode circulaire\u001b[39m",
+        "    \u001b[90m 54| \u001b[39m    \u001b[34mrun\u001b[39m(state\u001b[33m,\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39m\u001b[34mceil\u001b[39m((\u001b[34mgracePeriod\u001b[39m(state\u001b[33m.\u001b[39mlevel) \u001b[33m+\u001b[39m \u001b[33mP\u001b[39m\u001b[33m.\u001b[39mspawnInterval \u001b[33m+\u001b[39m…",
+        "    \u001b[90m 55| \u001b[39m    \u001b[34mexpect\u001b[39m(state\u001b[33m.\u001b[39mpowerups\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBeGreaterThan\u001b[39m(\u001b[34m0\u001b[39m)\u001b[33m;\u001b[39m",
+        "    \u001b[90m   | \u001b[39m                                  \u001b[31m^\u001b[39m",
+        "    \u001b[90m 56| \u001b[39m    \u001b[35mconst\u001b[39m pu \u001b[33m=\u001b[39m state\u001b[33m.\u001b[39mpowerups[\u001b[34m0\u001b[39m]\u001b[33m;\u001b[39m",
+        "    \u001b[90m 57| \u001b[39m    \u001b[35mconst\u001b[39m d \u001b[33m=\u001b[39m \u001b[33mMath\u001b[39m\u001b[33m.\u001b[39m\u001b[34mhypot\u001b[39m(pu\u001b[33m.\u001b[39mpos\u001b[33m.\u001b[39mx \u001b[33m-\u001b[39m state\u001b[33m.\u001b[39mcore\u001b[33m.\u001b[39mpos\u001b[33m.\u001b[39mx\u001b[33m,\u001b[39m pu\u001b[33m.\u001b[39mpos\u001b[33m.\u001b[39my \u001b[33m-\u001b[39m state…",
+        "",
+        "\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯\u001b[22m\u001b[39m",
+        "",
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[31m1 failed\u001b[39m\u001b[22m\u001b[90m (1)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[31m2 failed\u001b[39m\u001b[22m\u001b[2m | \u001b[22m\u001b[1m\u001b[32m12 passed\u001b[39m\u001b[22m\u001b[90m (14)\u001b[39m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 768
+  }
+}

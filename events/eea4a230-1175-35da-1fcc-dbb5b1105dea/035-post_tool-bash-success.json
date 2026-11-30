@@ -1,0 +1,42 @@
+{
+  "seq": 35,
+  "received_at": "2026-11-28T21:46:36.361704+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "bTtjNBDAf",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && ls node_modules 2>/dev/null | head -5; echo \"---\"; npm ping 2>&1 | tail -2; echo \"---\"; node --version; npm --version"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && ls node_modules 2>/dev/null | head -5; echo \"---\"; npm ping 2>&1 | tail -2; echo \"---\"; node --version; npm --version",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "@esbuild",
+        "@jridgewell",
+        "@rollup",
+        "@types",
+        "@vitest",
+        "---",
+        "npm notice PING https://registry.npmjs.org/",
+        "npm notice PONG 268ms",
+        "---",
+        "v24.22.0",
+        "11.19.1",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 43424
+  }
+}

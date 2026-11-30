@@ -1,0 +1,18 @@
+{
+  "seq": 3,
+  "received_at": "2026-11-28T20:53:16.865442+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "O2keamj5x",
+    "tool_input": {
+      "timeout": 120,
+      "command": "git -C /c/Users/Admin/mini-project-template status --porcelain"
+    }
+  }
+}

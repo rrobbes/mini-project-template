@@ -1,0 +1,19 @@
+{
+  "seq": 21,
+  "received_at": "2026-11-29T16:28:37.014668+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "rHevzwscL",
+    "tool_input": {
+      "file_path": ".vibe/skills/deflect/SKILL.md",
+      "old_string": "| `npm run cli -- reset [circular\\|free]` | Nouvelle partie (seed 1), mode au choix (défaut `circular`) | `{\"ok\":true,\"mode\":\"...\"}` |",
+      "new_string": "| `npm run cli -- reset [circular\\|free] [niveau 1-3]` | Nouvelle partie (seed 1), mode au choix (défaut `circular`), niveau au choix (défaut 2, borné à [1-3]) | `{\"ok\":true,\"mode\":\"...\",\"level\":N}` |"
+    }
+  }
+}

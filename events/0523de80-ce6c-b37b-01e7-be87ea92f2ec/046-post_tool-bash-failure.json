@@ -1,0 +1,23 @@
+{
+  "seq": 46,
+  "received_at": "2026-11-28T21:27:08.208273+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "ajojdECQl",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && npm run --silent cli -- state 2>/dev/null | node -e \"let d='';process.stdin.on('data',c=>d+=c).on('end',()=>{const i=d.indexOf('{');const s=JSON.parse(d.slice(i));console.log(JSON.stringify({score:s.score,gameOver:s.gameOver,elapsed:s.elapsed,projectiles:s.projectiles.length}))})\""
+    },
+    "tool_status": "failure",
+    "tool_output": null,
+    "tool_output_text": "Tool execution denied by approval callback",
+    "tool_error": "Tool execution denied by approval callback",
+    "duration_ms": 5031
+  }
+}

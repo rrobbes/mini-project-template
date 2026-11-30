@@ -1,0 +1,45 @@
+{
+  "seq": 807,
+  "received_at": "2026-11-29T15:33:22.745074+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "KrpybLISK",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "old_string": [
+        "- **Vérifications globales** — `npm test` **87/87** ; `npm run build` (tsc)",
+        "  vert ; `vite build` vert ; `visual-check.mjs` exit 0, `health-check.mjs`",
+        "  6/6, `mode-check.mjs` 11/11 (viewports ramenés à 800×800 pour garder un",
+        "  monde carré dans les zones analysées ; positions de clic en fractions du",
+        "  monde : JOUER·SOURIS 0.6725H, MODE 0.8675H, REJOUER/MENU 0.615H)."
+      ],
+      "new_string": [
+        "- **N8. Fix layout (retour utilisateur : boutons superposés, tout décalé)** —",
+        "  `DONE`. Deux causes trouvées et corrigées : (1) `layoutToggleRow` et",
+        "  `makeButton` n'avaient pas la même règle de largeur (120 vs 180 px) →",
+        "  chevauchement horizontal des toggles ; règle unique `btnWidth()` partout ;",
+        "  (2) positions verticales en fractions < hauteur des boutons sur les écrans",
+        "  peu hauts → chevauchement vertical ; remplacé par un empilement adaptatif",
+        "  `stackY()` (centré, gap compressé) pour les 4 écrans. Guard `onResize`",
+        "  avant que la scène soit prête. `pointerWorld` réinitialisé à (0,0) comme",
+        "  le pointer Phaser.",
+        "  Preuve : smoke headless à 1366×640, 800×600, 1920×1080, 1280×720 (DPR 2),",
+        "  900×1200 (portrait) et après resize 1000×500 : **0 chevauchement**, noyau",
+        "  centré, monde = fenêtre, angle souris droite = 0 / haut = -π/2 partout, 0",
+        "  erreur console ; vrais clics souris sur HARD/SETTINGS/BACK/PLAY·MOUSE OK",
+        "  (niveau 3 appliqué, phase start→settings→start→playing) ; captures relues.",
+        "- **Vérifications globales** — `npm test` **87/87** ; `npm run build` (tsc)",
+        "  vert ; `vite build` vert ; `visual-check.mjs` exit 0, `health-check.mjs`",
+        "  6/6, `mode-check.mjs` 11/11. Les scripts cliquent désormais par libellé",
+        "  (`emit('pointerdown')`) au lieu de coordonnées fixes, et leurs viewports",
+        "  sont à 800×800 (monde carré pour les zones pixel analysées)."
+      ]
+    }
+  }
+}

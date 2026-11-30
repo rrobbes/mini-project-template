@@ -1,0 +1,31 @@
+{
+  "seq": 519,
+  "received_at": "2026-11-29T14:57:23.498854+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "ZGlCkbJwe",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/webcam.ts",
+      "old_string": [
+        "export function handToPaddleAngle(state: GameState, hand: HandPoint): number {",
+        "  const px = (1 - hand.x) * state.worldSize;",
+        "  const py = hand.y * state.worldSize;",
+        "  return Math.atan2(py - state.core.pos.y, px - state.core.pos.x);",
+        "}"
+      ],
+      "new_string": [
+        "export function handToPaddleAngle(state: GameState, hand: HandPoint): number {",
+        "  const px = (1 - hand.x) * state.world.width;",
+        "  const py = hand.y * state.world.height;",
+        "  return Math.atan2(py - state.core.pos.y, px - state.core.pos.x);",
+        "}"
+      ]
+    }
+  }
+}

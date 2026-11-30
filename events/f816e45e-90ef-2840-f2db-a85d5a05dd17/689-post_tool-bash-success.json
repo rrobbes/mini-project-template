@@ -1,0 +1,35 @@
+{
+  "seq": 689,
+  "received_at": "2026-11-30T10:35:53.027789+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NDkRE2PmC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -m 2 http://localhost:5173 >/dev/null && echo \"serveur encore up\" || echo \"serveur arrêté\"; pgrep -fl vite | head -3"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "curl -s -m 2 http://localhost:5173 >/dev/null && echo \"serveur encore up\" || echo \"serveur arrêté\"; pgrep -fl vite | head -3",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "serveur encore up",
+        "59765 sh",
+        "59766 MainThread",
+        "59774 esbuild",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 52
+  }
+}

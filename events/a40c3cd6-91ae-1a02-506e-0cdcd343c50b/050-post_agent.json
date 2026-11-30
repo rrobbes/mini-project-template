@@ -1,0 +1,19 @@
+{
+  "seq": 50,
+  "received_at": "2026-11-28T20:47:23.123162+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\a40c3cd6-91ae-1a02-506e-0cdcd343c50b",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-df529f015b616069b21d87ce658500fe",
+    "response_text": [
+      "Commit effectué : `c9e7505` sur `feat/architecture-base` avec le message « fix(hook): compatibilité Windows (msvcrt, stdin UTF-8) » (62 fichiers : `.vibe/hooks/log_event.py` + les deux dossiers `events/a40c3cd6-…` et `events/a9a7a984-…`).",
+      "",
+      "`events/demo-session-001/` reste non suivi, comme demandé — `git status` ne montre plus que ce dossier en `??`."
+    ]
+  }
+}

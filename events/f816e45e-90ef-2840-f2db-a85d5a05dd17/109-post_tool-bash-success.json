@@ -1,0 +1,40 @@
+{
+  "seq": 109,
+  "received_at": "2026-11-30T09:31:04.045256+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "1wSMH7MYk",
+    "tool_input": {
+      "timeout": 150,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 110 node scripts/health-check.mjs http://localhost:5173/mini-project-template/ 2>&1 | tail -15; echo \"exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 110 node scripts/health-check.mjs http://localhost:5173/mini-project-template/ 2>&1 | tail -15; echo \"exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "PASS  écran de départ — phase=start",
+        "PASS  partie lancée : 3 vies — phase=playing lives=3",
+        "PASS  premier dégât : 2 vies restantes, partie en cours, invulnérabilité — lives=2 phase=playing invuln=1.50",
+        "PASS  invulnérabilité expirée sans game over",
+        "PASS  game over à 0 vie — lives=0 score=1 survie=12.1s",
+        "PASS  rejouer : 3 vies, score 0, partie en cours — lives=3 score=0 elapsed=0.72",
+        "",
+        "6/6 étapes OK, 0 erreur(s) de page",
+        "exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 36378
+  }
+}

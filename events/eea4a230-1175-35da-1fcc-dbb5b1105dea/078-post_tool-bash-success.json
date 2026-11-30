@@ -1,0 +1,50 @@
+{
+  "seq": 78,
+  "received_at": "2026-11-28T21:52:06.917961+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "py5c86fPN",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | tail -20"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm test 2>&1 | tail -20",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> deflect@0.1.0 test",
+        "> vitest run",
+        "",
+        "",
+        "\u001b[1m\u001b[7m\u001b[36m RUN \u001b[39m\u001b[27m\u001b[22m \u001b[36mv2.1.9 \u001b[39m\u001b[90m/home/amine/3A/Projet_Agentic/mini-project-template\u001b[39m",
+        "",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/cli.test.ts \u001b[2m(\u001b[22m\u001b[2m7 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/engine/__tests__/engine.test.ts \u001b[2m(\u001b[22m\u001b[2m10 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 9\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/mouse.test.ts \u001b[2m(\u001b[22m\u001b[2m9 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 5\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m src/controls/__tests__/webcam.test.ts \u001b[2m(\u001b[22m\u001b[2m11 tests\u001b[22m\u001b[2m)\u001b[22m\u001b[90m 6\u001b[2mms\u001b[22m\u001b[39m",
+        " \u001b[32m✓\u001b[39m cli/__tests__/deflect-cli.test.ts \u001b[2m(\u001b[22m\u001b[2m1 test\u001b[22m\u001b[2m)\u001b[22m\u001b[33m 877\u001b[2mms\u001b[22m\u001b[39m",
+        "   \u001b[33m\u001b[2m✓\u001b[22m\u001b[39m parité moteur ↔ CLI (étape 10)\u001b[2m > \u001b[22mmême seed et mêmes commandes → état final identique \u001b[33m876\u001b[2mms\u001b[22m\u001b[39m",
+        "",
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m5 passed\u001b[39m\u001b[22m\u001b[90m (5)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m38 passed\u001b[39m\u001b[22m\u001b[90m (38)\u001b[39m",
+        "\u001b[2m   Start at \u001b[22m 22:52:05",
+        "\u001b[2m   Duration \u001b[22m 1.17s\u001b[2m (transform 164ms, setup 0ms, collect 346ms, tests 902ms, environment 1ms, prepare 323ms)\u001b[22m",
+        "",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 195859
+  }
+}

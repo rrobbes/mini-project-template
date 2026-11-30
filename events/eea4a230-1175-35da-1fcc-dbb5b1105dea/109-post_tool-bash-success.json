@@ -1,0 +1,48 @@
+{
+  "seq": 109,
+  "received_at": "2026-11-28T21:58:23.784825+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "zTyhkmmFk",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-webcam.mjs ./smoke-webcam.tmp.mjs && timeout 110 node smoke-webcam.tmp.mjs http://localhost:5173 2>&1 | tail -50; rm -f smoke-webcam.tmp.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-webcam.mjs ./smoke-webcam.tmp.mjs && timeout 110 node smoke-webcam.tmp.mjs http://localhost:5173 2>&1 | tail -50; rm -f smoke-webcam.tmp.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "node:internal/modules/run_main:107",
+        "    triggerUncaughtException(",
+        "    ^",
+        "",
+        "page.goto: NS_ERROR_CONNECTION_REFUSED",
+        "Call log:",
+        "  - navigating to \"http://localhost:5173/\", waiting until \"load\"",
+        "",
+        "    at newPage (/home/amine/3A/Projet_Agentic/mini-project-template/smoke-webcam.tmp.mjs:13:14)",
+        "    at async file:///home/amine/3A/Projet_Agentic/mini-project-template/smoke-webcam.tmp.mjs:31:12 {",
+        "  log: [",
+        "    '  - navigating to \"http://localhost:5173/\", waiting until \"load\"'",
+        "  ],",
+        "  name: 'Error'",
+        "}",
+        "",
+        "Node.js v24.22.0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 170343
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "seq": 44,
+  "received_at": "2026-11-29T16:29:36.752067+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "AjvjXWVbt",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && git add .vibe/skills/deflect/SKILL.md events/ ':!events/demo-session-001' && git status --short"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "seq": 817,
+  "received_at": "2026-11-29T15:35:57.218345+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-eb92641f1073193dbad93769564dd69c",
+    "prompt": "le shield et le cercle sont décalés!!!!!! c quoi cette merde!!! le shield (celui qu'on controle) est en bas de l'ecran, on peut pas defendre le centre  de l'écran!!!"
+  }
+}

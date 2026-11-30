@@ -1,0 +1,29 @@
+{
+  "seq": 589,
+  "received_at": "2026-11-29T15:03:22.608833+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "beOtLcO8X",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    const fontSize = opts.fontSize ?? 20;",
+        "    const active = opts.active ?? false;",
+        "    const h = fontSize > 18 ? 54 : 44;",
+        "    const w = Math.max(160, Math.ceil(this.measureLabel(label, fontSize)) + 56);"
+      ],
+      "new_string": [
+        "    const fontSize = opts.fontSize ?? 20;",
+        "    const active = opts.active ?? false;",
+        "    const h = fontSize > 18 ? 54 : 44;",
+        "    const w = Math.max(180, Math.ceil(this.measureLabel(label, fontSize)) + 64);"
+      ]
+    }
+  }
+}

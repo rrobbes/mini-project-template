@@ -1,0 +1,25 @@
+{
+  "seq": 430,
+  "received_at": "2026-11-29T14:40:20.491728+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Juub8Ax55",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    const btnMouse = this.makeButton(t('start.playMouse'), 504, () => void this.startWithControl('mouse'));",
+        "    const btnWebcam = this.makeButton(t('start.playWebcam'), 566, () => void this.startWithControl('webcam'));"
+      ],
+      "new_string": [
+        "    const btnMouse = this.makeButton(t('start.playMouse'), 538, () => void this.startWithControl('mouse'));",
+        "    const btnWebcam = this.makeButton(t('start.playWebcam'), 600, () => void this.startWithControl('webcam'));"
+      ]
+    }
+  }
+}

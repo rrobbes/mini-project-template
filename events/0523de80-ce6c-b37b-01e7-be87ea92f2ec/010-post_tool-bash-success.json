@@ -1,0 +1,36 @@
+{
+  "seq": 10,
+  "received_at": "2026-11-28T21:04:55.693650+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "yona1FR9o",
+    "tool_input": {
+      "timeout": 120,
+      "command": "sleep 20; cat /tmp/deflect-out.txt; echo ---; pgrep -f deflect-play.js || echo \"process finished or not found\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "sleep 20; cat /tmp/deflect-out.txt; echo ---; pgrep -f deflect-play.js || echo \"process finished or not found\"",
+      "returncode": 0,
+      "stderr": [
+        "/usr/bin/bash: line 1: pgrep: command not found",
+        ""
+      ],
+      "stdout": [
+        "---",
+        "process finished or not found",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 22830
+  }
+}

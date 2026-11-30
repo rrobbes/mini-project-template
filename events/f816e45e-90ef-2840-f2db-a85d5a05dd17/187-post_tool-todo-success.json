@@ -1,0 +1,101 @@
+{
+  "seq": 187,
+  "received_at": "2026-11-30T09:54:34.836513+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "BXDNbtsr6",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Moteur : types/balance/state/spawner/collisions/step pour powerups (shield, nova, slow)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back-compat session CLI (controls/cli.ts) + exports index",
+          "id": "2",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Tests moteur powerups (src/engine/__tests__/powerups.test.ts)",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "UI : palette, textures powerups, son, i18n, rendu + effets dans game.ts",
+          "id": "4",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Docs SKILL.md (section powerups)",
+          "id": "5",
+          "priority": "low",
+          "status": "pending"
+        },
+        {
+          "content": "Vérifs : tsc, vitest, build, runtime Playwright ; commit sur feat/ui-core-lives",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 6 todos",
+      "todos": [
+        {
+          "content": "Moteur : types/balance/state/spawner/collisions/step pour powerups (shield, nova, slow)",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Back-compat session CLI (controls/cli.ts) + exports index",
+          "id": "2",
+          "priority": "medium",
+          "status": "completed"
+        },
+        {
+          "content": "Tests moteur powerups (src/engine/__tests__/powerups.test.ts)",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "UI : palette, textures powerups, son, i18n, rendu + effets dans game.ts",
+          "id": "4",
+          "priority": "high",
+          "status": "in_progress"
+        },
+        {
+          "content": "Docs SKILL.md (section powerups)",
+          "id": "5",
+          "priority": "low",
+          "status": "pending"
+        },
+        {
+          "content": "Vérifs : tsc, vitest, build, runtime Playwright ; commit sur feat/ui-core-lives",
+          "id": "6",
+          "priority": "high",
+          "status": "pending"
+        }
+      ],
+      "total_count": 6,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 135
+  }
+}

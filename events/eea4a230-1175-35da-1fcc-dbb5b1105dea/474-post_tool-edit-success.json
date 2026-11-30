@@ -1,0 +1,63 @@
+{
+  "seq": 474,
+  "received_at": "2026-11-29T14:45:56.352886+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "SGopOdWBA",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/README.md",
+      "new_string": [
+        "Si la caméra est refusée, absente ou si le modèle MediaPipe ne se charge",
+        "pas, le jeu retombe automatiquement sur la souris avec un message à",
+        "l'écran, et une vignette du flux webcam s'affiche en coin d'écran quand le",
+        "mode webcam est actif.",
+        "",
+        "## Niveaux de difficulté",
+        "",
+        "Trois niveaux au choix sur l'écran de départ — **FACILE / NORMAL / DIFFICILE**",
+        "(NORMAL par défaut) : multiplicateurs sur la vitesse des projectiles,",
+        "l'intervalle de spawn et le délai de grâce (voir `BALANCE.levels` dans",
+        "`src/engine/balance.ts`). Le niveau fait partie de l'état du moteur",
+        "(`state.level`), le jeu reste déterministe. En CLI :",
+        "`npm run cli -- reset circular 3` (niveau 3).",
+        "",
+        "## Langues (FR/EN)",
+        "",
+        "Bouton « PARAMÈTRES » sur l'écran de départ : choix **FRANÇAIS / ENGLISH**,",
+        "persisté dans le navigateur (`localStorage`). Par défaut, la langue du",
+        "navigateur est utilisée.",
+        "",
+        "## Interface plein écran",
+        "",
+        "L'application occupe toute la fenêtre : le canvas de jeu (carré) est centré,",
+        "le fond (dégradé + champ d'étoiles) couvre l'écran entier, et la souris",
+        "pilote le bouclier sur toute la fenêtre, même en dehors du canvas. Les",
+        "boutons s'ajustent automatiquement à la taille de leur texte.",
+        "",
+        "## Concept"
+      ],
+      "old_string": [
+        "Si la caméra est refusée, absente ou si le modèle MediaPipe ne se charge",
+        "pas, le jeu retombe automatiquement sur la souris avec un message à",
+        "l'écran, et une vignette du flux webcam s'affiche en coin d'écran quand le",
+        "mode webcam est actif.",
+        "",
+        "## Concept"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/README.md",
+      "lines_changed": 28,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 56
+  }
+}

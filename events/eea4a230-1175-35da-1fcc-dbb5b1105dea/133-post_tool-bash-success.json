@@ -1,0 +1,40 @@
+{
+  "seq": 133,
+  "received_at": "2026-11-28T22:05:30.746703+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "fHfFVZHwh",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | tail -2 && cp /tmp/smoke-webcam.mjs ./smoke-webcam.tmp.mjs && timeout 110 node smoke-webcam.tmp.mjs http://localhost:5173 2>&1 | tail -20; rm -f smoke-webcam.tmp.mjs"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | tail -2 && cp /tmp/smoke-webcam.mjs ./smoke-webcam.tmp.mjs && timeout 110 node smoke-webcam.tmp.mjs http://localhost:5173 2>&1 | tail -20; rm -f smoke-webcam.tmp.mjs",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "> tsc",
+        "",
+        "P1 start: {\"phase\":\"start\",\"defaultControl\":\"mouse\",\"controlMode\":\"mouse\",\"startChildren\":6,\"webcamNull\":true,\"toast\":null}",
+        "P1 after mouse start: {\"phase\":\"playing\",\"defaultControl\":\"mouse\",\"controlMode\":\"mouse\",\"startChildren\":null,\"webcamNull\":true,\"toast\":null}",
+        "P2 start (?control=webcam): {\"phase\":\"start\",\"defaultControl\":\"webcam\",\"controlMode\":\"mouse\",\"startChildren\":6,\"webcamNull\":true,\"toast\":null}",
+        "P2 after webcam attempt (headless, no cam): {\"phase\":\"playing\",\"defaultControl\":\"webcam\",\"controlMode\":\"mouse\",\"startChildren\":null,\"webcamNull\":true,\"toast\":\"Webcam indisponible (caméra refusée, absente ou délai dépassé) — contrôle souris\"}",
+        "P2 WebcamController.create(): rejected: caméra refusée, absente ou délai dépassé",
+        "consoleErrors: []",
+        "pageErrors: []",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 28521
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "seq": 204,
+  "received_at": "2026-11-28T22:07:40.044742+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "process.stop",
+    "tool_call_id": "typescript:123:xF2fMjOTW:1:tool:1",
+    "tool_input": {
+      "processId": "process-5754e4dc86f5-ad32c29badf8be645b0a7af7"
+    }
+  }
+}

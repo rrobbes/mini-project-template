@@ -1,0 +1,18 @@
+{
+  "seq": 888,
+  "received_at": "2026-11-29T15:42:26.923487+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xdHyTx9zJ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && curl -s -o /dev/null -w \"5173: %{http_code}\\n\" --max-time 2 http://localhost:5173/ ; git status --short | grep -v \"^?? events/\""
+    }
+  }
+}

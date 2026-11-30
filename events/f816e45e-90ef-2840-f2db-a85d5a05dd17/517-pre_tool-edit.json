@@ -1,0 +1,31 @@
+{
+  "seq": 517,
+  "received_at": "2026-11-30T10:25:32.414667+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "pMDkTJVtM",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/__tests__/engine.test.ts",
+      "old_string": [
+        "import { describe, it, expect } from 'vitest';",
+        "import { createInitialState, step } from '../index';",
+        "import { reflect, hitCore, hitPaddle } from '../collisions';",
+        "import { difficulty, spawnProjectile } from '../spawner';",
+        "import { Command, GameState, PROJECTILE_RADIUS } from '../types';"
+      ],
+      "new_string": [
+        "import { describe, it, expect } from 'vitest';",
+        "import { createInitialState, step, BALANCE } from '../index';",
+        "import { reflect, hitCore, hitPaddle } from '../collisions';",
+        "import { difficulty, spawnProjectile } from '../spawner';",
+        "import { Command, GameState, PROJECTILE_RADIUS } from '../types';"
+      ]
+    }
+  }
+}

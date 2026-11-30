@@ -1,0 +1,89 @@
+{
+  "seq": 488,
+  "received_at": "2026-11-29T14:46:37.956024+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "vibe.todo",
+    "tool_call_id": "hMXaQXcx8",
+    "tool_input": {
+      "action": "write",
+      "todos": [
+        {
+          "content": "Moteur : niveaux de difficulté (BALANCE.levels, GameState.level, difficulty(elapsed, level), gracePeriod, CLI reset [niveau]) + tests",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "i18n : src/ui/i18n.ts (FR/EN, localStorage) + tests",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "game.ts : boutons taille auto, fond plein écran, sélecteur de niveau, écran paramètres/langue, textes via t()",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Validation : npm test, npm run build, vite build, smoke headless (niveaux, langue, plein écran)",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Docs : README + PROGRESS.md (niveaux, langues, plein écran, boutons)",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        }
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "message": "Updated 5 todos",
+      "todos": [
+        {
+          "content": "Moteur : niveaux de difficulté (BALANCE.levels, GameState.level, difficulty(elapsed, level), gracePeriod, CLI reset [niveau]) + tests",
+          "id": "1",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "i18n : src/ui/i18n.ts (FR/EN, localStorage) + tests",
+          "id": "2",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "game.ts : boutons taille auto, fond plein écran, sélecteur de niveau, écran paramètres/langue, textes via t()",
+          "id": "3",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Validation : npm test, npm run build, vite build, smoke headless (niveaux, langue, plein écran)",
+          "id": "4",
+          "priority": "high",
+          "status": "completed"
+        },
+        {
+          "content": "Docs : README + PROGRESS.md (niveaux, langues, plein écran, boutons)",
+          "id": "5",
+          "priority": "medium",
+          "status": "completed"
+        }
+      ],
+      "total_count": 5,
+      "verb": "Updated"
+    },
+    "tool_error": null,
+    "duration_ms": 35
+  }
+}

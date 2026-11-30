@@ -1,0 +1,41 @@
+{
+  "seq": 12,
+  "received_at": "2026-11-29T16:27:42.912502+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "tFG6RKQQU",
+    "tool_input": {
+      "timeout": 120,
+      "command": "grep -n \"difficulty\\|level\" /c/Users/Admin/mini-project-template/src/engine/spawner.ts | head -40; echo ---; grep -n '\"cli\"' /c/Users/Admin/mini-project-template/package.json"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "grep -n \"difficulty\\|level\" /c/Users/Admin/mini-project-template/src/engine/spawner.ts | head -40; echo ---; grep -n '\"cli\"' /c/Users/Admin/mini-project-template/package.json",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "6: * Difficulté progressive, pilotée par BALANCE.difficulty, modulée par le",
+        "7: * niveau choisi au départ (BALANCE.levels) :",
+        "12:export function difficulty(elapsed: number, level: number = DEFAULT_LEVEL): { speed: number; spawnInterval: number } {",
+        "13:  const d = BALANCE.difficulty;",
+        "14:  const lv = BALANCE.levels[clampLevel(level) - 1];",
+        "24:export function gracePeriod(level: number = DEFAULT_LEVEL): number {",
+        "25:  return BALANCE.difficulty.gracePeriod + BALANCE.levels[clampLevel(level) - 1].graceBonus;",
+        "43:  const speed = difficulty(state.elapsed, state.level).speed;",
+        "---",
+        "8:    \"cli\": \"tsx cli/deflect-cli.ts\",",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 450
+  }
+}

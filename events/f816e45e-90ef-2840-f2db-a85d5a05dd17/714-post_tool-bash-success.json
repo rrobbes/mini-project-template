@@ -1,0 +1,39 @@
+{
+  "seq": 714,
+  "received_at": "2026-11-30T10:40:38.794469+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "NRQFrGn2f",
+    "tool_input": {
+      "timeout": 240,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx tsc --noEmit && npm test 2>&1 | grep -E \"Tests|Files\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx tsc --noEmit && npm test 2>&1 | grep -E \"Tests|Files\"",
+      "returncode": 2,
+      "stderr": "",
+      "stdout": [
+        "src/controls/__tests__/keyboard.test.ts(46,47): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,48): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,51): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,52): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,66): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,70): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,73): error TS1005: ',' expected.",
+        "src/controls/__tests__/keyboard.test.ts(46,77): error TS1005: ',' expected.",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 1119
+  }
+}

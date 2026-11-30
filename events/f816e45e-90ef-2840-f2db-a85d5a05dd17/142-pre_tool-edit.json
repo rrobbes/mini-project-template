@@ -1,0 +1,39 @@
+{
+  "seq": 142,
+  "received_at": "2026-11-30T09:51:24.361589+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "10xqnOQI2",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/types.ts",
+      "old_string": [
+        "  shield: { pos: Vec2 };",
+        "  projectiles: Projectile[];",
+        "  score: number;"
+      ],
+      "new_string": [
+        "  shield: { pos: Vec2 };",
+        "  projectiles: Projectile[];",
+        "  /** Powerups posés dans l'arène, récoltés au contact raquette/bouclier. */",
+        "  powerups: Powerup[];",
+        "  /** Compte à rebours avant le prochain powerup (secondes). */",
+        "  powerupTimer: number;",
+        "  /** Prochain id de powerup. */",
+        "  nextPowerupId: number;",
+        "  /** Bouclier de protection du noyau actif tant que elapsed < shieldUntil. */",
+        "  shieldUntil: number;",
+        "  /** Nova active tant que elapsed < novaUntil : tous les projectiles éliminés. */",
+        "  novaUntil: number;",
+        "  /** Ralentissement des projectiles actif tant que elapsed < slowUntil. */",
+        "  slowUntil: number;",
+        "  score: number;"
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "seq": 608,
+  "received_at": "2026-11-29T15:04:23.800255+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "006dHiqSC",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | grep -E \"error TS\" | head -20; echo \"---\"; npm run build 2>&1 | tail -2"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npm run build 2>&1 | grep -E \"error TS\" | head -20; echo \"---\"; npm run build 2>&1 | tail -2",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "src/ui/audio.ts(50,13): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(51,15): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(52,16): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(58,29): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(66,13): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(67,15): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(68,16): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(74,29): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(82,13): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(83,15): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(84,16): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(90,29): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(95,26): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(96,18): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(96,43): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(99,17): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(100,18): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(101,21): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(106,52): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/audio.ts(113,13): error TS18047: 'ctx' is possibly 'null'.",
+        "---",
+        "src/ui/audio.ts(120,29): error TS18047: 'ctx' is possibly 'null'.",
+        "src/ui/game.ts(1132,72): error TS2663: Cannot find name 'R'. Did you mean the instance member 'this.R'?",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 2647
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seq": 68,
+  "received_at": "2026-11-28T21:48:36.578982+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "bF1aUshvH",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "  create(): void {",
+        "    buildTextures(this);",
+        "    this.loadBest();",
+        "    this.buildArena();",
+        "    this.buildCore();",
+        "    this.paddleGfx = this.add.graphics();",
+        "    this.trailGfx = this.add.graphics();",
+        "    this.buildHud();",
+        "    this.state = createInitialState(this.seed++);",
+        "    this.showStartScreen();",
+        "",
+        "    // Clic n'importe où : initialise l'audio (politique d'autoplay),",
+        "    // espace : démarrage rapide.",
+        "    this.input.on('pointerdown', () => initAudio());",
+        "    this.input.keyboard?.on('keydown-SPACE', () => {",
+        "      if (this.phase === 'start') this.startGame();",
+        "    });",
+        "  }"
+      ],
+      "new_string": [
+        "  create(): void {",
+        "    // ?control=webcam présélectionne la webcam comme contrôle par défaut.",
+        "    if (new URLSearchParams(window.location.search).get('control') === 'webcam') {",
+        "      this.defaultControl = 'webcam';",
+        "    }",
+        "    buildTextures(this);",
+        "    this.loadBest();",
+        "    this.buildArena();",
+        "    this.buildCore();",
+        "    this.paddleGfx = this.add.graphics();",
+        "    this.trailGfx = this.add.graphics();",
+        "    this.buildHud();",
+        "    this.state = createInitialState(this.seed++);",
+        "    this.showStartScreen();",
+        "",
+        "    // Clic n'importe où : initialise l'audio (politique d'autoplay),",
+        "    // espace : démarrage rapide avec le contrôle par défaut.",
+        "    this.input.on('pointerdown', () => initAudio());",
+        "    this.input.keyboard?.on('keydown-SPACE', () => {",
+        "      if (this.phase === 'start') void this.startWithControl(this.defaultControl);",
+        "    });",
+        "  }"
+      ]
+    }
+  }
+}

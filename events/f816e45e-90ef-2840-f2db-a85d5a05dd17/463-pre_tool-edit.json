@@ -1,0 +1,35 @@
+{
+  "seq": 463,
+  "received_at": "2026-11-30T10:21:43.100962+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "79oN9ry2t",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/types.ts",
+      "old_string": [
+        "export interface Command {",
+        "  /** Position absolue de la raquette sur l'arc (radians), ou null = ne bouge pas. */",
+        "  paddleAngle?: number;",
+        "  /** Position cible du bouclier libre (coordonnées monde). */",
+        "  shieldTarget?: Vec2;",
+        "}"
+      ],
+      "new_string": [
+        "export interface Command {",
+        "  /** Position absolue de la raquette sur l'arc (radians), ou null = ne bouge pas. */",
+        "  paddleAngle?: number;",
+        "  /** Distance cible au noyau pour la raquette (mode circulaire, contrôle clavier sur les anneaux). */",
+        "  paddleDistance?: number;",
+        "  /** Position cible du bouclier libre (coordonnées monde). */",
+        "  shieldTarget?: Vec2;",
+        "}"
+      ]
+    }
+  }
+}

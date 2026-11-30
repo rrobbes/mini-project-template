@@ -1,0 +1,33 @@
+{
+  "seq": 17,
+  "received_at": "2026-11-28T21:05:15.952742+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\0523de80-ce6c-b37b-01e7-be87ea92f2ec",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:17:b6XlXMHPY:0:tool:0",
+    "tool_input": {
+      "from": "end",
+      "processId": "process-619fef709326-50f7655cf91f1da3d093797e",
+      "waitMs": 30000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 223,
+      "exitCode": null,
+      "hasMore": false,
+      "nextCursor": 223,
+      "output": "\u001b[1t\u001b[c\u001b[?1004h\u001b[?9001h\u001b]0;npm\u001b\\\u001b]0;npm run cli reset\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli state\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\\u001b]0;npm\u001b\\\u001b]0;npm run cli step 12\u001b\\\u001b]0;C:\\Windows\\system32\\cmd.exe \u001b\\",
+      "outputStartCursor": 0,
+      "processId": "process-619fef709326-50f7655cf91f1da3d093797e",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 150
+  }
+}

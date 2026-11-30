@@ -1,0 +1,25 @@
+{
+  "seq": 27,
+  "received_at": "2026-11-29T16:28:42.541898+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\bf461255-5cc5-949a-fbea-8f56d8f027e4",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "O38oPgcFa",
+    "tool_input": {
+      "file_path": ".vibe/skills/deflect/SKILL.md",
+      "old_string": [
+        "son angle, à `distance = 120` du noyau (noyau de rayon 30 dans un monde carré\r",
+        "de 800×800)."
+      ],
+      "new_string": [
+        "son angle, à `distance = 120` du noyau (noyau de rayon 30 dans une arène de\r",
+        "800×800, `world: {\"width\": 800, \"height\": 800}`)."
+      ]
+    }
+  }
+}

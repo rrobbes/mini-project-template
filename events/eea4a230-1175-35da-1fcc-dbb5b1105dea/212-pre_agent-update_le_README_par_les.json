@@ -1,0 +1,15 @@
+{
+  "seq": 212,
+  "received_at": "2026-11-28T22:47:51.137467+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-11aef9ef39b7dbe84469903da6e025dd",
+    "prompt": "update le README par les nouvelles détailles du jeu"
+  }
+}

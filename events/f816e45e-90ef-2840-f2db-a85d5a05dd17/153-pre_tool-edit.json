@@ -1,0 +1,30 @@
+{
+  "seq": 153,
+  "received_at": "2026-11-30T09:51:41.829213+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "eeU29p9Cr",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "old_string": [
+        "import { GameState, Projectile, PROJECTILE_RADIUS } from './types';",
+        "import { makeRng } from './rng';",
+        "import { BALANCE, clampLevel, DEFAULT_LEVEL } from './balance';"
+      ],
+      "new_string": [
+        "import { GameState, Projectile, Powerup, PowerupType, PROJECTILE_RADIUS } from './types';",
+        "import { makeRng } from './rng';",
+        "import { BALANCE, clampLevel, DEFAULT_LEVEL } from './balance';",
+        "",
+        "/** Types de powerups possibles (tirage au sort à l'apparition). */",
+        "export const POWERUP_TYPES: PowerupType[] = ['shield', 'nova', 'slow'];"
+      ]
+    }
+  }
+}

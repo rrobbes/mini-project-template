@@ -1,0 +1,61 @@
+{
+  "seq": 14,
+  "received_at": "2026-11-28T21:01:26.212116+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xDu3GQuAG",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && npm run cli -- reset && npm run cli -- state"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && npm run cli -- reset && npm run cli -- state",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "",
+        "> deflect@0.1.0 cli",
+        "> tsx cli/deflect-cli.ts reset",
+        "",
+        "{\"ok\":true}",
+        "",
+        "> deflect@0.1.0 cli",
+        "> tsx cli/deflect-cli.ts state",
+        "",
+        "{",
+        "  \"worldSize\": 800,",
+        "  \"core\": {",
+        "    \"pos\": {",
+        "      \"x\": 400,",
+        "      \"y\": 400",
+        "    },",
+        "    \"radius\": 30",
+        "  },",
+        "  \"paddle\": {",
+        "    \"angle\": 0,",
+        "    \"arcLength\": 1.0471975511965976,",
+        "    \"distance\": 120",
+        "  },",
+        "  \"projectiles\": [],",
+        "  \"score\": 0,",
+        "  \"elapsed\": 0,",
+        "  \"gameOver\": false,",
+        "  \"nextId\": 1,",
+        "  \"seed\": 1",
+        "}",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 5990
+  }
+}

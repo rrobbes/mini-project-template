@@ -1,0 +1,32 @@
+{
+  "seq": 166,
+  "received_at": "2026-11-30T09:52:17.598197+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "z43Qc73E3",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "old_string": [
+        "        if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;",
+        "        if (state.mode !== 'free') state.mode = 'circular';"
+      ],
+      "new_string": [
+        "        if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;",
+        "        // Sessions créées avant l'introduction des powerups.",
+        "        if (!Array.isArray(state.powerups)) state.powerups = [];",
+        "        if (typeof state.powerupTimer !== 'number') state.powerupTimer = BALANCE.powerups.spawnInterval;",
+        "        if (typeof state.nextPowerupId !== 'number') state.nextPowerupId = 1;",
+        "        if (typeof state.shieldUntil !== 'number') state.shieldUntil = 0;",
+        "        if (typeof state.novaUntil !== 'number') state.novaUntil = 0;",
+        "        if (typeof state.slowUntil !== 'number') state.slowUntil = 0;",
+        "        if (state.mode !== 'free') state.mode = 'circular';"
+      ]
+    }
+  }
+}

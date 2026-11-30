@@ -1,0 +1,23 @@
+{
+  "seq": 669,
+  "received_at": "2026-11-30T10:35:21.713444+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "self.sleep",
+    "tool_call_id": "typescript:311:bEQ2XROlp:41:tool:41",
+    "tool_input": {
+      "seconds": 0.5
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "seconds": 0.5
+    },
+    "tool_error": null,
+    "duration_ms": 550
+  }
+}

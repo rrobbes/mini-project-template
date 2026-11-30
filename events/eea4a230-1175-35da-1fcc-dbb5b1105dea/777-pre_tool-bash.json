@@ -1,0 +1,18 @@
+{
+  "seq": 777,
+  "received_at": "2026-11-29T15:25:19.078539+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "crYhqzx5t",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ ; cd /home/amine/3A/Projet_Agentic/mini-project-template && timeout 170 node scripts/visual-check.mjs http://localhost:5173 > /tmp/vc6.json 2>&1; echo \"visual exit=$?\"; head -8 /tmp/vc6.json | grep -E \"loaded|errors|phases|paddle\"; timeout 170 node scripts/health-check.mjs http://localhost:5173 > /tmp/hc3.json 2>&1; echo \"health exit=$?\"; tail -2 /tmp/hc3.json; timeout 170 node scripts/mode-check.mjs http://localhost:5173 > /tmp/mc3.json 2>&1; echo \"mode exit=$?\"; tail -2 /tmp/mc3.json"
+    }
+  }
+}

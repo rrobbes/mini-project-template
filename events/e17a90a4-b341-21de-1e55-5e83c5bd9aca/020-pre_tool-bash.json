@@ -1,0 +1,18 @@
+{
+  "seq": 20,
+  "received_at": "2026-11-28T21:01:42.223556+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "p0XeEv5hI",
+    "tool_input": {
+      "timeout": 120,
+      "command": "ls -la /c/Users/Admin/mini-project-template/.vibe/ 2>/dev/null; ls /c/Users/Admin/mini-project-template/.vibe/skills 2>/dev/null"
+    }
+  }
+}

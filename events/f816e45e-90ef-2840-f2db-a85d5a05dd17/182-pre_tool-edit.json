@@ -1,0 +1,24 @@
+{
+  "seq": 182,
+  "received_at": "2026-11-30T09:54:34.577543+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "VSWnGo3a2",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/palette.ts",
+      "old_string": "  danger: '#FF436D',          // game over / alertes",
+      "new_string": [
+        "  danger: '#FF436D',          // game over / alertes",
+        "  powerShield: 0x6ea8ff,      // powerup bouclier de protection (bleu)",
+        "  powerNova: 0xff6ef2,        // powerup nova (magenta)",
+        "  powerSlow: 0x8dff6e,        // powerup ralentissement (vert)"
+      ]
+    }
+  }
+}

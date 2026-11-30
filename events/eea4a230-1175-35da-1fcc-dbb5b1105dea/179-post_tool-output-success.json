@@ -1,0 +1,42 @@
+{
+  "seq": 179,
+  "received_at": "2026-11-28T22:06:20.379486+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:117:CK5JADmqV:13:tool:13",
+    "tool_input": {
+      "from": "end",
+      "processId": "process-5754e4dc86f5-e6f9d1db787349ce7650b0a5",
+      "waitMs": 1000
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 347,
+      "exitCode": null,
+      "hasMore": false,
+      "nextCursor": 347,
+      "output": [
+        "\r",
+        "\u001b[1;1H\u001b[0J\r",
+        "  \u001b[32m\u001b[1mVITE\u001b[22m v5.4.21\u001b[39m  \u001b[2mready in \u001b[0m\u001b[1m107\u001b[22m\u001b[2m\u001b[0m ms\u001b[22m\r",
+        "\r",
+        "  \u001b[32m➜\u001b[39m  \u001b[1mLocal\u001b[22m:   \u001b[36mhttp://localhost:\u001b[1m5173\u001b[22m/\u001b[39m\r",
+        "\u001b[2m  \u001b[32m➜\u001b[39m  \u001b[1mNetwork\u001b[22m\u001b[2m: use \u001b[22m\u001b[1m--host\u001b[22m\u001b[2m to expose\u001b[22m\r",
+        "\u001b[2m\u001b[32m  ➜\u001b[39m\u001b[22m\u001b[2m  press \u001b[22m\u001b[1mh + enter\u001b[22m\u001b[2m to show help\u001b[22m\r",
+        ""
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-5754e4dc86f5-e6f9d1db787349ce7650b0a5",
+      "status": "running",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 26
+  }
+}

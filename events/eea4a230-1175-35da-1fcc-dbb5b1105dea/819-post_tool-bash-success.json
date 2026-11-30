@@ -1,0 +1,59 @@
+{
+  "seq": 819,
+  "received_at": "2026-11-29T15:36:43.305299+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "KQKuE3nXO",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"this\\.R\" src/ui/game.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"this\\.R\" src/ui/game.ts",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "303:        g.arc(this.R, this.R, radius, 0, (Math.PI * 4) / 3, false);",
+        "307:        g.arc(this.R, this.R, radius - 6, Math.PI, (Math.PI * 7) / 3, false);",
+        "312:      return this.add.image(this.R, this.R, key).setAlpha(alpha);",
+        "318:    this.coreGlow = this.add.image(this.R, this.R, 'glow').setScale(0.55).setTint(PALETTE.core).setAlpha(0.5);",
+        "319:    this.coreGroup = this.add.container(this.R, this.R);",
+        "465:    const container = this.add.container(opts.x ?? this.R, y, [btnBg, txt]);",
+        "512:      .text(this.R, yTitle, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })",
+        "515:      .text(this.R, ySub, t('start.sub'), {",
+        "522:      .text(this.R, yLives, t('start.lives'), {",
+        "530:        this.R,",
+        "543:      .text(this.R, yLevelLabel, t('start.levelLabel'), {",
+        "565:      .text(this.R, yModeInfo, '', { fontFamily: FONTS.hud, fontSize: '14px', color: PALETTE.textDim })",
+        "615:    let x = this.R - total / 2;",
+        "648:      .text(this.R, yTitle, t('params.title'), { fontFamily: FONTS.title, fontSize: '40px', color: PALETTE.text })",
+        "651:      .text(this.R, yLangLabel, t('params.language'), {",
+        "670:      .text(this.R, ySoundLabel, t('params.sound'), {",
+        "755:      .text(this.R, 64, text, {",
+        "788:      .text(this.R, yTitle, t('over.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.danger })",
+        "794:          .text(this.R, ys[yi++], t('over.newRecord'), { fontFamily: FONTS.title, fontSize: '16px', color: '#61FFD2' })",
+        "802:          this.R,",
+        "815:        .text(this.R, ys[yi++], t('over.record', { best: this.best }), {",
+        "871:      .text(this.R, yTitle, t('pause.title'), { fontFamily: FONTS.title, fontSize: '52px', color: PALETTE.text })",
+        "874:      .text(this.R, yHint, t('pause.hint'), { fontFamily: FONTS.hud, fontSize: '15px', color: PALETTE.textDim })",
+        "1143:    const shieldRadius = free ? Math.hypot(sx - this.R, sy - this.R) : PADDLE_DISTANCE;",
+        "1144:    const shieldAngle = free ? Math.atan2(sy - this.R, sx - this.R) : angle;",
+        "1161:        this.trailGfx.arc(this.R, this.R, PADDLE_DISTANCE, a - arcLength / 2, a + arcLength / 2, false);",
+        "1174:        this.paddleGfx.arc(this.R, this.R, shieldRadius, shieldAngle - halfArc, shieldAngle + halfArc, false);",
+        "1184:        this.paddleGfx.fillCircle(this.R + Math.cos(a) * shieldRadius, this.R + Math.sin(a) * shieldRadius, 4.5);",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 38
+  }
+}

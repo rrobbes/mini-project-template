@@ -1,0 +1,42 @@
+{
+  "seq": 198,
+  "received_at": "2026-11-30T09:54:44.633078+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "IB5YWZtOf",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "  private projectiles = new Map<number, Phaser.GameObjects.Image>();",
+        "  /** Vues des powerups posés dans l'arène (id moteur → image). */",
+        "  private powerupViews = new Map<number, Phaser.GameObjects.Image>();",
+        "  /** Dernières positions connues des powerups (pour l'effet de récolte). */",
+        "  private prevPowerups = new Map<number, { x: number; y: number; type: PowerupType }>();",
+        "  private prevShieldUntil = 0;",
+        "  private prevNovaUntil = 0;",
+        "  private prevSlowUntil = 0;",
+        "  /** Voile affiché pendant le ralentissement (powerup 'slow'). */",
+        "  private slowOverlay?: Phaser.GameObjects.Rectangle;",
+        "  private trailHistory: number[] = [];"
+      ],
+      "old_string": [
+        "  private projectiles = new Map<number, Phaser.GameObjects.Image>();",
+        "  private trailHistory: number[] = [];"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 11,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 95
+  }
+}

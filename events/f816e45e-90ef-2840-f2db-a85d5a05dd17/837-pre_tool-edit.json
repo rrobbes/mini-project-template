@@ -1,0 +1,35 @@
+{
+  "seq": 837,
+  "received_at": "2026-11-30T10:46:02.055207+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "uE4v9CqW5",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/keyboard.ts",
+      "old_string": [
+        "import { BALANCE } from '../engine';",
+        "",
+        "/** Dispositions de touches choisables dans les paramètres. */",
+        "export type KeyLayout = 'arrows' | 'zqsd';",
+        "",
+        "/** Anneaux visibles dessinés autour du noyau (src/ui/textures.ts). */",
+        "export const RING_RADII = [120, 200, 280, 352];"
+      ],
+      "new_string": [
+        "import { BALANCE } from '../engine';",
+        "",
+        "/** Dispositions de touches choisables dans les paramètres. */",
+        "export type KeyLayout = 'arrows' | 'zqsd';",
+        "",
+        "/** Anneaux visibles autour du noyau — définis par le moteur, redessinés dans textures.ts. */",
+        "export { RING_RADII } from '../engine';"
+      ]
+    }
+  }
+}

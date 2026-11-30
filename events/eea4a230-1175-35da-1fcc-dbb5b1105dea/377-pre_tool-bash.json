@@ -1,0 +1,18 @@
+{
+  "seq": 377,
+  "received_at": "2026-11-29T14:35:53.023445+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "DzzF2W2sy",
+    "tool_input": {
+      "timeout": 120,
+      "command": "curl -s -o /dev/null -w \"%{http_code}\\n\" http://localhost:5173/ ; cd /home/amine/3A/Projet_Agentic/mini-project-template && cp /tmp/smoke-ui.mjs ./smoke-ui.tmp.mjs && timeout 110 node smoke-ui.tmp.mjs http://localhost:5173 2>&1 | tail -60; rm -f smoke-ui.tmp.mjs"
+    }
+  }
+}

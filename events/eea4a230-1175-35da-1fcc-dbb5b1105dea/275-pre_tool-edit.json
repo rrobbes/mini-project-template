@@ -1,0 +1,19 @@
+{
+  "seq": 275,
+  "received_at": "2026-11-29T14:31:24.452553+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "T1UTdYw8X",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "old_string": "  const speed = difficulty(state.elapsed).speed;",
+      "new_string": "  const speed = difficulty(state.elapsed, state.level).speed;"
+    }
+  }
+}

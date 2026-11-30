@@ -1,0 +1,29 @@
+{
+  "seq": 971,
+  "received_at": "2026-11-30T10:57:39.510031+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "PbcvUEswb",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/cli/deflect-cli.ts",
+      "old_string": [
+        "//   state                 affiche l'état complet de la partie",
+        "//   move <angle>          fixe l'angle cible de la raquette (mode circulaire)",
+        "//   shield <x> <y>        fixe la position cible du bouclier libre (mode libre)"
+      ],
+      "new_string": [
+        "//   state                 affiche l'état complet de la partie",
+        "//   move <angle>          fixe l'angle cible de la raquette (mode circulaire)",
+        "//   dist <n>              fixe la distance cible de la raquette au noyau (px,",
+        "//                         clampée [60, 360]) — change d'anneau visible (mode circulaire)",
+        "//   shield <x> <y>        fixe la position cible du bouclier libre (mode libre)"
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "seq": 889,
+  "received_at": "2026-11-29T15:42:27.053044+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "xdHyTx9zJ",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && curl -s -o /dev/null -w \"5173: %{http_code}\\n\" --max-time 2 http://localhost:5173/ ; git status --short | grep -v \"^?? events/\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && curl -s -o /dev/null -w \"5173: %{http_code}\\n\" --max-time 2 http://localhost:5173/ ; git status --short | grep -v \"^?? events/\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "5173: 200",
+        " M PROGRESS.md",
+        " M README.md",
+        " M scripts/health-check.mjs",
+        " M scripts/mode-check.mjs",
+        " M scripts/visual-check.mjs",
+        " M src/controls/cli.ts",
+        " M src/controls/webcam.ts",
+        " M src/engine/__tests__/engine.test.ts",
+        " M src/engine/spawner.ts",
+        " M src/engine/state.ts",
+        " M src/engine/step.ts",
+        " M src/engine/types.ts",
+        " M src/main.ts",
+        " M src/ui/audio.ts",
+        " M src/ui/game.ts",
+        " M src/ui/i18n.ts",
+        " M src/ui/textures.ts",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 54
+  }
+}

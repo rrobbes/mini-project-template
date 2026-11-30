@@ -1,0 +1,15 @@
+{
+  "seq": 831,
+  "received_at": "2026-11-30T10:45:38.722421+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-1049704e6defc9949eb8982e03d1b947",
+    "prompt": "super, fait en sorte que les powerups peuvent spawner sur tous les noeuds et pas que le petite"
+  }
+}

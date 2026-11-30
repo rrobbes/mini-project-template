@@ -1,0 +1,29 @@
+{
+  "seq": 425,
+  "received_at": "2026-11-30T10:05:00.418416+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "r9F0iZgTZ",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/.vibe/skills/deflect/SKILL.md",
+      "old_string": [
+        "Un powerup apparaît toutes les 9 s (`BALANCE.powerups.spawnInterval`) après",
+        "le délai de grâce, à une position aléatoire à au moins 90 px du noyau et des",
+        "bords (`margin`), et expire sans être récolté après 15 s (`ttl`). Trois types :"
+      ],
+      "new_string": [
+        "Un powerup apparaît toutes les 15 s (`BALANCE.powerups.spawnInterval`) après",
+        "le délai de grâce, avec au plus 2 powerups posés en même temps (`maxActive`),",
+        "en mode circulaire sur l'anneau de la raquette, en mode libre à au moins",
+        "90 px du noyau et des bords (`margin`), et expire sans être récolté après",
+        "15 s (`ttl`). Trois types :"
+      ]
+    }
+  }
+}

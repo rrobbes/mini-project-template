@@ -1,0 +1,66 @@
+{
+  "seq": 317,
+  "received_at": "2026-11-29T14:33:57.517992+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "mcnedHwl1",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "  // ── HUD et écrans ────────────────────────────────────────────────────────",
+        "  private hudScoreLabel!: Phaser.GameObjects.Text;",
+        "  private hudScore!: Phaser.GameObjects.Text;",
+        "  private hudBestLabel!: Phaser.GameObjects.Text;",
+        "  private hudBest!: Phaser.GameObjects.Text;",
+        "  private hudTime!: Phaser.GameObjects.Text;",
+        "  private hudLevel!: Phaser.GameObjects.Text;",
+        "  private startScreen?: Phaser.GameObjects.Container;",
+        "  private settingsScreen?: Phaser.GameObjects.Container;",
+        "  private overScreen?: Phaser.GameObjects.Container;",
+        "  private levelButtons: Phaser.GameObjects.Container[] = [];",
+        "  private langButtons: Phaser.GameObjects.Container[] = [];",
+        "  private lastScoreText = '';",
+        "  private lastTimeText = '';",
+        "  private lastLevelText = '';",
+        "  private lastLang = '';",
+        "  private lastLives = -1;",
+        "  private lifeDots: Phaser.GameObjects.Image[] = [];",
+        "  private best = 0;",
+        "",
+        "  // ── Fond plein écran ─────────────────────────────────────────────────────",
+        "  private bgRect!: Phaser.GameObjects.Rectangle;",
+        "  private bgGlow!: Phaser.GameObjects.Image;",
+        "  private bgStars!: Phaser.GameObjects.Image;"
+      ],
+      "old_string": [
+        "  // ── HUD et écrans ────────────────────────────────────────────────────────",
+        "  private hudScore!: Phaser.GameObjects.Text;",
+        "  private hudBest!: Phaser.GameObjects.Text;",
+        "  private hudTime!: Phaser.GameObjects.Text;",
+        "  private hudLevel!: Phaser.GameObjects.Text;",
+        "  private startScreen?: Phaser.GameObjects.Container;",
+        "  private overScreen?: Phaser.GameObjects.Container;",
+        "  private lastScoreText = '';",
+        "  private lastTimeText = '';",
+        "  private lastLevelText = '';",
+        "  private lastLives = -1;",
+        "  private lifeDots: Phaser.GameObjects.Image[] = [];",
+        "  private best = 0;"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 24,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 130
+  }
+}

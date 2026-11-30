@@ -1,0 +1,42 @@
+{
+  "seq": 26,
+  "received_at": "2026-11-28T21:02:04.056734+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\e17a90a4-b341-21de-1e55-5e83c5bd9aca",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "53AkY4Qvm",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /c/Users/Admin/mini-project-template && rm -f .deflect-session.json .deflect-session.json.tmp && git status --short"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /c/Users/Admin/mini-project-template && rm -f .deflect-session.json .deflect-session.json.tmp && git status --short",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "?? .vibe/skills/",
+        "?? events/25ed8aaa-7271-b3c9-913c-aa586df574c9/",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/008-post_tool-bash-success.json",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/009-pre_tool-bash.json",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/010-notify-approval_requested-bash.json",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/011-post_tool-bash-success.json",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/012-post_agent.json",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/013-notify-turn_completed.json",
+        "?? events/27ef11cd-6b1c-cb9a-f5ce-4f86d3816f21/014-end-exit.json",
+        "?? events/demo-session-001/",
+        "?? events/e17a90a4-b341-21de-1e55-5e83c5bd9aca/",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 326
+  }
+}

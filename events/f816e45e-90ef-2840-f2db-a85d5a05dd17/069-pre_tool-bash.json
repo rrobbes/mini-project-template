@@ -1,0 +1,18 @@
+{
+  "seq": 69,
+  "received_at": "2026-11-30T09:24:29.118867+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "OrqRhFxam",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && grep -n \"hudTitle\\|lifeDots\\|hudTime\\|hudControl\\|hudLevel\\|lastTimeText\\|lastLevelText\\|hud\\.time\\|hud\\.level\\|hud\\.wave\\|hud\\.control\\|hud\\.mode\" src/ui/game.ts src/ui/i18n.ts src/ui/__tests__/i18n.test.ts; echo \"grep-exit=$?\""
+    }
+  }
+}

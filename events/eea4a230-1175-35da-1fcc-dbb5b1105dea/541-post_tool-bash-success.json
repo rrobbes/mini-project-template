@@ -1,0 +1,34 @@
+{
+  "seq": 541,
+  "received_at": "2026-11-29T14:58:12.155244+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HWGMGvsV7",
+    "tool_input": {
+      "timeout": 120,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine src/controls cli 2>&1 | grep -E \"Test Files|Tests |FAIL\" | head -5 && npm run build 2>&1 | grep -E \"error\" | head -5; echo \"build-exit=$?\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx vitest run src/engine src/controls cli 2>&1 | grep -E \"Test Files|Tests |FAIL\" | head -5 && npm run build 2>&1 | grep -E \"error\" | head -5; echo \"build-exit=$?\"",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m8 passed\u001b[39m\u001b[22m\u001b[90m (8)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m82 passed\u001b[39m\u001b[22m\u001b[90m (82)\u001b[39m",
+        "build-exit=0",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 9274
+  }
+}

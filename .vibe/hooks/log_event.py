@@ -23,7 +23,14 @@ diagnostics go to stderr only.
 
 from __future__ import annotations
 
-import fcntl
+try:
+    import fcntl
+except ImportError:
+    fcntl = None
+    try:
+        import msvcrt
+    except ImportError:
+        msvcrt = None
 import json
 import os
 import re
@@ -121,6 +128,24 @@ def _drop_derived_text(payload: dict) -> dict:
     return payload
 
 
+def _lock(lock) -> None:
+    """Take the per-session lock: flock on POSIX, msvcrt.locking on Windows.
+    If neither module is available, proceed without locking (best effort)."""
+    if fcntl is not None:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+    elif msvcrt is not None:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_LOCK, 1)
+
+
+def _unlock(lock) -> None:
+    if fcntl is not None:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+    elif msvcrt is not None:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(), msvcrt.LK_UNLCK, 1)
+
+
 def _next_seq(session_dir: Path) -> int:
     highest = 0
     for path in session_dir.glob("*.json"):
@@ -138,7 +163,7 @@ def _log(payload: object) -> None:
     # Tool calls in one turn fire hook chains concurrently, so the
     # read-max-plus-one/write sequence must be serialized per session.
     with open(session_dir / LOCK_FILENAME, "a+", encoding="utf-8") as lock:
-        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        _lock(lock)
         try:
             seq = _next_seq(session_dir)
             record = {
@@ -162,12 +187,12 @@ def _log(payload: object) -> None:
                     pass
                 raise
         finally:
-            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+            _unlock(lock)
 
 
 def main() -> int:
     try:
-        _log(json.load(sys.stdin))
+        _log(json.loads(sys.stdin.buffer.read().decode("utf-8")))
     except Exception as exc:  # a logger must never break the hook chain
         print(f"log_event: {exc}", file=sys.stderr)
     return 0

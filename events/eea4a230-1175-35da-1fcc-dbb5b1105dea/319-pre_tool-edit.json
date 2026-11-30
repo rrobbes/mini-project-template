@@ -1,0 +1,36 @@
+{
+  "seq": 319,
+  "received_at": "2026-11-29T14:34:06.353908+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "W76WnMpf6",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    this.add.text(24, 18, 'SCORE', hudStyle(12, PALETTE.textDim)).setAlpha(0.85);",
+        "    this.hudScore = this.add.text(24, 32, '0', hudStyle(26, PALETTE.text));",
+        "    this.add.text(WORLD_SIZE - 24, 18, 'RECORD', hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);",
+        "    this.hudBest = this.add.text(WORLD_SIZE - 24, 32, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);",
+        "    this.hudTime = this.add.text(R, WORLD_SIZE - 26, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);",
+        "    this.hudControl = this.add.text(24, WORLD_SIZE - 26, 'SOURIS', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);",
+        "    this.hudLevel = this.add.text(WORLD_SIZE - 24, WORLD_SIZE - 26, 'NIVEAU 1', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);"
+      ],
+      "new_string": [
+        "    this.hudScoreLabel = this.add.text(24, 18, t('hud.score'), hudStyle(12, PALETTE.textDim)).setAlpha(0.85);",
+        "    this.hudScore = this.add.text(24, 32, '0', hudStyle(26, PALETTE.text));",
+        "    this.hudBestLabel = this.add.text(WORLD_SIZE - 24, 18, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);",
+        "    this.hudBest = this.add.text(WORLD_SIZE - 24, 32, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);",
+        "    this.hudTime = this.add.text(R, WORLD_SIZE - 26, '', hudStyle(15, PALETTE.textDim)).setOrigin(0.5, 1);",
+        "    this.hudControl = this.add.text(24, WORLD_SIZE - 26, '', hudStyle(12, PALETTE.textDim)).setOrigin(0, 1);",
+        "    this.hudLevel = this.add.text(WORLD_SIZE - 24, WORLD_SIZE - 26, '', hudStyle(12, PALETTE.textDim)).setOrigin(1, 1);",
+        "    this.setControlMode(this.controlMode);"
+      ]
+    }
+  }
+}

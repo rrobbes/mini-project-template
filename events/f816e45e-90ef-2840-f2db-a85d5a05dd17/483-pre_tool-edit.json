@@ -1,0 +1,33 @@
+{
+  "seq": 483,
+  "received_at": "2026-11-30T10:23:21.745596+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "PkXiy92DE",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "      } else {",
+        "        this.setControlMode('mouse');",
+        "      }",
+        "      this.startGame();"
+      ],
+      "new_string": [
+        "      } else if (mode === 'keyboard') {",
+        "        this.setControlMode('keyboard');",
+        "        this.keyboard.setLayout(getKeyLayout());",
+        "        this.keyboard.releaseAll();",
+        "      } else {",
+        "        this.setControlMode('mouse');",
+        "      }",
+        "      this.startGame();"
+      ]
+    }
+  }
+}

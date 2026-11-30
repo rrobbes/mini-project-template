@@ -1,0 +1,24 @@
+{
+  "seq": 476,
+  "received_at": "2026-11-29T14:46:16.361490+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "oTZoUkOma",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/PROGRESS.md",
+      "old_string": "| Meilleur score persistant | **Fonctionnel** (hors moteur, `localStorage`) | `BEST_KEY` dans `src/ui/game.ts`, HUD « RECORD » mis à jour au game over |",
+      "new_string": [
+        "| Meilleur score persistant | **Fonctionnel** (hors moteur, `localStorage`) | `BEST_KEY` dans `src/ui/game.ts`, HUD « RECORD » mis à jour au game over |",
+        "| Niveaux de difficulté (FACILE/NORMAL/DIFFICILE au départ, `state.level`, CLI `reset … [niveau]`) | **Fonctionnel** (branche `feat/difficulty`) | 6 tests dans `difficulty.test.ts` ; smoke headless : `selectLevel(3)` → `state.level = 3`, HUD « NIVEAU 3 » |",
+        "| Interface plein écran + boutons à taille auto | **Fonctionnel** (branche `feat/difficulty`) | smoke headless 1280×720 : canvas centré + fond CSS sur toute la fenêtre, `bgRect` 800×800, souris en bande → angle π/0, tous les boutons `btnW ≥ txtW` ; `visual-check.mjs` exit 0 |",
+        "| Langues FR/EN (écran paramètres, `localStorage`) | **Fonctionnel** (branche `feat/difficulty`) | 5 tests `src/ui/__tests__/i18n.test.ts` ; smoke headless : `selectLang('en')` → HUD et écrans en anglais, `deflect.lang=en` persisté |"
+      ]
+    }
+  }
+}

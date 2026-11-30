@@ -1,0 +1,31 @@
+{
+  "seq": 407,
+  "received_at": "2026-11-29T14:38:41.846128+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "r9OxF22a0",
+    "tool_input": {
+      "file_path": "/tmp/shot-playing-1280.png"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": "Image file (image/png, 204692 bytes).",
+      "file_size_bytes": 204692,
+      "lines_read": 0,
+      "next_offset": null,
+      "offset": 0,
+      "path": "/tmp/shot-playing-1280.png",
+      "returned_bytes": 0,
+      "total_lines": null,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 3915
+  }
+}

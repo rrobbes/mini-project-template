@@ -1,0 +1,56 @@
+{
+  "seq": 193,
+  "received_at": "2026-11-30T09:54:44.405597+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "awSC2mrFV",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "import {",
+        "  createInitialState,",
+        "  step,",
+        "  GameState,",
+        "  Command,",
+        "  GameMode,",
+        "  BALANCE,",
+        "  WORLD_SIZE,",
+        "  CORE_RADIUS,",
+        "  PADDLE_DISTANCE,",
+        "  clampLevel,",
+        "} from '../engine';",
+        "import { mouseCommand, freeMouseCommand } from '../controls/mouse';",
+        "import { WebcamController } from '../controls/webcam';",
+        "import { buildTextures } from './textures';",
+        "import { PALETTE, FONTS } from './palette';",
+        "import { initAudio, isSoundEnabled, setSoundEnabled, playBounce, playExplosion, playHit, playUiClick } from './audio';"
+      ],
+      "new_string": [
+        "import {",
+        "  createInitialState,",
+        "  step,",
+        "  GameState,",
+        "  Command,",
+        "  GameMode,",
+        "  PowerupType,",
+        "  BALANCE,",
+        "  WORLD_SIZE,",
+        "  CORE_RADIUS,",
+        "  PADDLE_DISTANCE,",
+        "  clampLevel,",
+        "} from '../engine';",
+        "import { mouseCommand, freeMouseCommand } from '../controls/mouse';",
+        "import { WebcamController } from '../controls/webcam';",
+        "import { buildTextures } from './textures';",
+        "import { PALETTE, FONTS } from './palette';",
+        "import { initAudio, isSoundEnabled, setSoundEnabled, playBounce, playExplosion, playHit, playUiClick, playPowerup } from './audio';"
+      ]
+    }
+  }
+}

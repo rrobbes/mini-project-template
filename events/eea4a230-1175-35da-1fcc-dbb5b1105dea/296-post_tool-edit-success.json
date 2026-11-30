@@ -1,0 +1,36 @@
+{
+  "seq": 296,
+  "received_at": "2026-11-29T14:31:48.743791+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "9S9Cydq1t",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/cli/deflect-cli.ts",
+      "new_string": [
+        "//   reset [circular|free] [niveau 1-3]  repart d'une nouvelle partie",
+        "//                                       (mode défaut : circulaire, niveau défaut : 2)",
+        "// Fichier de session : .deflect-session.json (ou $DEFLECT_SESSION).",
+        "import { createInitialState, GameMode, clampLevel, BALANCE } from '../src/engine';"
+      ],
+      "old_string": [
+        "//   reset [circular|free] repart d'une nouvelle partie (mode défaut : circulaire)",
+        "// Fichier de session : .deflect-session.json (ou $DEFLECT_SESSION).",
+        "import { createInitialState, GameMode } from '../src/engine';"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/cli/deflect-cli.ts",
+      "lines_changed": 4,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 58
+  }
+}

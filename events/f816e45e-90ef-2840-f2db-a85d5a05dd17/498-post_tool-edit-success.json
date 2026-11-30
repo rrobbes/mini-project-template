@@ -1,0 +1,54 @@
+{
+  "seq": 498,
+  "received_at": "2026-11-30T10:23:53.025515+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "2j0jbRYtk",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "    const hintText =",
+        "      this.defaultControl === 'webcam'",
+        "        ? t('start.hintWebcam')",
+        "        : this.defaultControl === 'keyboard'",
+        "          ? t('start.hintKeyboard')",
+        "          : t('start.hintMouse');",
+        "    const hint = this.add",
+        "      .text(this.CX, yHint, hintText, {",
+        "        fontFamily: FONTS.hud,",
+        "        fontSize: '14px',",
+        "        color: PALETTE.textDim,",
+        "      })",
+        "      .setOrigin(0.5);"
+      ],
+      "old_string": [
+        "    const hint = this.add",
+        "      .text(",
+        "        this.CX,",
+        "        yHint,",
+        "        this.defaultControl === 'webcam' ? t('start.hintWebcam') : t('start.hintMouse'),",
+        "        {",
+        "          fontFamily: FONTS.hud,",
+        "          fontSize: '14px',",
+        "          color: PALETTE.textDim,",
+        "        },",
+        "      )",
+        "      .setOrigin(0.5);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 13,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 115
+  }
+}

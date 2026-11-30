@@ -1,0 +1,29 @@
+{
+  "seq": 411,
+  "received_at": "2026-11-29T14:39:27.144051+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "nC2wkOodW",
+    "tool_input": {
+      "timeout": 120,
+      "command": [
+        "cd /home/amine/3A/Projet_Agentic/mini-project-template && python3 -c \"",
+        "import json,re",
+        "raw=open('/tmp/vc2.json').read()",
+        "# le fichier peut contenir des logs avant le JSON",
+        "start=raw.find('{')",
+        "d=json.loads(raw[start:])",
+        "for k in ['consoleErrors','pageErrors','loaded','dpr','fps','phaseStart','phasePlaying','scoreObserved','paddleFollowedMouse','gameOverReached']:",
+        "    print(k,'=',d.get(k))",
+        "print('screens:', {k:(v if not isinstance(v,dict) else {kk:vv for kk,vv in v.items()}) for k,v in d.get('screens',{}).items()})",
+        "\" 2>&1 | head -20; grep -n \"gameOverReached\\|consoleErrors\\|pageErrors\" scripts/visual-check.mjs | head"
+      ]
+    }
+  }
+}

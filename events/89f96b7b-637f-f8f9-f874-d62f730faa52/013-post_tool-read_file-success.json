@@ -1,0 +1,38 @@
+{
+  "seq": 13,
+  "received_at": "2026-11-28T20:48:08.504265+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "transcript_path": "C:\\Users\\Admin\\.vibe\\logs\\session\\unified\\89f96b7b-637f-f8f9-f874-d62f730faa52",
+    "cwd": "C:\\Users\\Admin\\mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.read_file",
+    "tool_call_id": "mt9oH8Rzm",
+    "tool_input": {
+      "file_path": "/c/Users/Admin/mini-project-template/src/engine/index.ts"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "content": [
+        "// API publique du moteur — point d'entrée unique.\r",
+        "export * from './types';\r",
+        "export { createInitialState } from './state';\r",
+        "export { step } from './step';\r",
+        "export { difficulty } from './spawner';\r",
+        ""
+      ],
+      "file_size_bytes": 201,
+      "lines_read": 5,
+      "next_offset": null,
+      "offset": 0,
+      "path": "C:\\Users\\Admin\\mini-project-template\\src\\engine\\index.ts",
+      "returned_bytes": 201,
+      "total_lines": 5,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 259
+  }
+}

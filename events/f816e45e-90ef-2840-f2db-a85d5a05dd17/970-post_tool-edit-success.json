@@ -1,0 +1,46 @@
+{
+  "seq": 970,
+  "received_at": "2026-11-30T10:57:20.670726+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "R3PPDDnwf",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "new_string": [
+        "  const cmd: Command =",
+        "    session.state.mode === 'free'",
+        "      ? session.targetPos === null",
+        "        ? {}",
+        "        : { shieldTarget: session.targetPos }",
+        "      : {",
+        "          ...(session.targetAngle !== null ? { paddleAngle: session.targetAngle } : {}),",
+        "          ...(session.targetDistance != null ? { paddleDistance: session.targetDistance } : {}),",
+        "        };"
+      ],
+      "old_string": [
+        "  const cmd: Command =",
+        "    session.state.mode === 'free'",
+        "      ? session.targetPos === null",
+        "        ? {}",
+        "        : { shieldTarget: session.targetPos }",
+        "      : session.targetAngle === null",
+        "        ? {}",
+        "        : { paddleAngle: session.targetAngle };"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/controls/cli.ts",
+      "lines_changed": 9,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 150
+  }
+}

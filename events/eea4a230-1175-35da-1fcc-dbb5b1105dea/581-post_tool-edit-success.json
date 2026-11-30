@@ -1,0 +1,33 @@
+{
+  "seq": 581,
+  "received_at": "2026-11-29T15:02:41.703690+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/eea4a230-1175-35da-1fcc-dbb5b1105dea",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "9nt74cEW2",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "    const ring = (radius: number, alpha: number): Phaser.GameObjects.Image => {",
+        "      const key = `core-ring-${radius}@${this.W}x${this.H}`;"
+      ],
+      "old_string": [
+        "    const ring = (radius: number, alpha: number): Phaser.GameObjects.Image => {",
+        "      const key = `core-ring-${radius}`;"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 2,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 65
+  }
+}
