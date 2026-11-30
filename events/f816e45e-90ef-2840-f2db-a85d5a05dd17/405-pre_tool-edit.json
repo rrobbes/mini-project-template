@@ -1,0 +1,40 @@
+{
+  "seq": 405,
+  "received_at": "2026-11-30T10:04:26.592148+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "TBYVqALms",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/step.ts",
+      "old_string": [
+        "    state.powerupTimer -= dt;",
+        "    if (state.powerupTimer <= 0) {",
+        "      const pu = spawnPowerup(state, rng);",
+        "      state.powerups.push(pu);",
+        "      state.nextPowerupId++;",
+        "      state.powerupTimer += BALANCE.powerups.spawnInterval;",
+        "    }"
+      ],
+      "new_string": [
+        "    state.powerupTimer -= dt;",
+        "    if (state.powerupTimer <= 0) {",
+        "      if (state.powerups.length < BALANCE.powerups.maxActive) {",
+        "        const pu = spawnPowerup(state, rng);",
+        "        state.powerups.push(pu);",
+        "        state.nextPowerupId++;",
+        "        state.powerupTimer += BALANCE.powerups.spawnInterval;",
+        "      } else {",
+        "        // Plafond atteint : on réessaie bientôt, dès qu'un slot se libère.",
+        "        state.powerupTimer = 0.5;",
+        "      }",
+        "    }"
+      ]
+    }
+  }
+}

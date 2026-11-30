@@ -42,8 +42,10 @@ export const BALANCE = {
    * - 'slow'   : multiplie la vitesse d'avancement des projectiles par slowFactor pendant slowDuration.
    */
   powerups: {
-    /** Intervalle de spawn d'un powerup (secondes). */
-    spawnInterval: 9,
+    /** Intervalle de spawn d'un powerup (secondes) — assez espacé pour ne pas saturer. */
+    spawnInterval: 15,
+    /** Nombre maximal de powerups posés en même temps dans l'arène. */
+    maxActive: 2,
     /** Rayon d'un powerup (px) — aussi utilisé pour la collecte. */
     radius: 14,
     /** Durée de vie d'un powerup non récolté (secondes). */

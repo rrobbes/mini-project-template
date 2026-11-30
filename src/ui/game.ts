@@ -17,6 +17,7 @@ import {
   CORE_RADIUS,
   PADDLE_DISTANCE,
   clampLevel,
+  gracePeriod,
 } from '../engine';
 import { mouseCommand, freeMouseCommand } from '../controls/mouse';
 import { WebcamController } from '../controls/webcam';
@@ -113,6 +114,11 @@ export class DeflectScene extends Phaser.Scene {
   private hudScore!: Phaser.GameObjects.Text;
   private hudBestLabel!: Phaser.GameObjects.Text;
   private hudBest!: Phaser.GameObjects.Text;
+  /** Timer des powerups (haut centre) : prochain spawn, ou effet actif restant. */
+  private hudPowerupTimer!: Phaser.GameObjects.Text;
+  private hudPowerupIcon!: Phaser.GameObjects.Image;
+  private lastPowerupText = '';
+  private lastPowerupColor = '';
   private startScreen?: Phaser.GameObjects.Container;
   private settingsScreen?: Phaser.GameObjects.Container;
   private overScreen?: Phaser.GameObjects.Container;
@@ -379,6 +385,10 @@ export class DeflectScene extends Phaser.Scene {
     this.hudScore = this.add.text(0, 0, '0', hudStyle(26, PALETTE.text));
     this.hudBestLabel = this.add.text(0, 0, t('hud.record'), hudStyle(12, PALETTE.textDim)).setOrigin(1, 0).setAlpha(0.85);
     this.hudBest = this.add.text(0, 0, String(this.best), hudStyle(26, PALETTE.text)).setOrigin(1, 0);
+    // Timer des powerups, centré en haut : compte à rebours du prochain spawn,
+    // remplacé par le temps restant de l'effet actif (avec son icône).
+    this.hudPowerupTimer = this.add.text(0, 0, '', hudStyle(13, PALETTE.textDim)).setOrigin(0.5).setAlpha(0.9);
+    this.hudPowerupIcon = this.add.image(0, 0, 'pu-shield').setScale(0.55).setVisible(false);
     this.layoutHud();
   }
 
@@ -389,6 +399,7 @@ export class DeflectScene extends Phaser.Scene {
     this.hudScore.setPosition(m, this.H * 0.04);
     this.hudBestLabel.setPosition(this.W - m, this.H * 0.0225);
     this.hudBest.setPosition(this.W - m, this.H * 0.04);
+    this.hudPowerupTimer.setPosition(this.W / 2, this.H * 0.045);
   }
 
   // ── Écrans (démarrage / game over) ────────────────────────────────────────
@@ -1334,6 +1345,7 @@ export class DeflectScene extends Phaser.Scene {
     if (lang !== this.lastLang) {
       this.lastLang = lang;
       this.lastScoreText = '';
+      this.lastPowerupText = '';
       this.hudScoreLabel.setText(t('hud.score'));
       this.hudBestLabel.setText(t('hud.record'));
     }
@@ -1341,6 +1353,43 @@ export class DeflectScene extends Phaser.Scene {
     if (scoreText !== this.lastScoreText) {
       this.hudScore.setText(scoreText);
       this.lastScoreText = scoreText;
+    }
+    // Timer des powerups : effet actif (temps restant, icône + couleur du
+    // type), sinon compte à rebours jusqu'au prochain spawn (délai de grâce
+    // compris tant que le timer moteur ne tourne pas encore).
+    const e = this.state.elapsed;
+    const effects: [PowerupType, number][] = [
+      ['shield', this.state.shieldUntil],
+      ['nova', this.state.novaUntil],
+      ['slow', this.state.slowUntil],
+    ];
+    const active = effects.filter(([, until]) => until > e).sort((a, b) => b[1] - a[1])[0];
+    let timerText: string;
+    let timerColor: string;
+    let icon: PowerupType | null = null;
+    if (active) {
+      timerText = `${(active[1] - e).toFixed(1)} s`;
+      timerColor = `#${POWERUP_COLORS[active[0]].toString(16).padStart(6, '0')}`;
+      icon = active[0];
+    } else {
+      const grace = gracePeriod(this.state.level);
+      const nextIn = e < grace ? grace - e + this.state.powerupTimer : this.state.powerupTimer;
+      timerText = t('hud.powerup', { s: Math.max(0, nextIn).toFixed(1) });
+      timerColor = PALETTE.textDim;
+    }
+    if (timerText !== this.lastPowerupText || timerColor !== this.lastPowerupColor) {
+      this.hudPowerupTimer.setText(timerText).setColor(timerColor);
+      this.lastPowerupText = timerText;
+      this.lastPowerupColor = timerColor;
+    }
+    if (icon) {
+      this.hudPowerupIcon
+        .setTexture(`pu-${icon}`)
+        .setTint(POWERUP_COLORS[icon])
+        .setVisible(true)
+        .setPosition(this.hudPowerupTimer.x - this.hudPowerupTimer.width / 2 - 18, this.hudPowerupTimer.y);
+    } else {
+      this.hudPowerupIcon.setVisible(false);
     }
     // Vies = points à l'intérieur du noyau : à chaque projectile qui touche
     // le noyau (state.lives décrémenté par le moteur), un point disparaît.

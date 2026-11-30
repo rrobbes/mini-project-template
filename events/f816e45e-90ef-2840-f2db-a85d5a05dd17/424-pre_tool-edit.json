@@ -1,0 +1,33 @@
+{
+  "seq": 424,
+  "received_at": "2026-11-30T10:05:00.409165+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "FOkeZGmWc",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/__tests__/powerups.test.ts",
+      "old_string": "  it('un powerup non récolté expire après ttl secondes', () => {",
+      "new_string": [
+        "  it('au plus maxActive powerups posés en même temps, même avec des spawns forcés', () => {",
+        "    const state = createInitialState(1);",
+        "    state.invulnerable = 1e9; // évite le game over pendant le test",
+        "    state.elapsed = gracePeriod(state.level) + 0.01; // saute le délai de grâce",
+        "    for (let i = 0; i < Math.ceil((P.ttl + 2) / DT); i++) {",
+        "      if (state.powerupTimer > 0.5) state.powerupTimer = 0.5; // force le prochain spawn",
+        "      step(state, {}, DT);",
+        "      expect(state.powerups.length).toBeLessThanOrEqual(P.maxActive);",
+        "    }",
+        "    expect(state.powerups.length).toBeGreaterThan(0); // des powerups ont bien spawn puis expiré",
+        "  });",
+        "",
+        "  it('un powerup non récolté expire après ttl secondes', () => {"
+      ]
+    }
+  }
+}

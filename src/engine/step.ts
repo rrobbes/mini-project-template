@@ -111,10 +111,15 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     }
     state.powerupTimer -= dt;
     if (state.powerupTimer <= 0) {
-      const pu = spawnPowerup(state, rng);
-      state.powerups.push(pu);
-      state.nextPowerupId++;
-      state.powerupTimer += BALANCE.powerups.spawnInterval;
+      if (state.powerups.length < BALANCE.powerups.maxActive) {
+        const pu = spawnPowerup(state, rng);
+        state.powerups.push(pu);
+        state.nextPowerupId++;
+        state.powerupTimer += BALANCE.powerups.spawnInterval;
+      } else {
+        // Plafond atteint : on réessaie bientôt, dès qu'un slot se libère.
+        state.powerupTimer = 0.5;
+      }
     }
   }
 

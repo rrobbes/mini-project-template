@@ -32,6 +32,7 @@ function plantPowerup(state: GameState, type: Powerup['type'], pos = { x: 100, y
 describe('apparition des powerups', () => {
   it('aucun powerup avant délai de grâce + intervalle, puis au moins un', () => {
     const state = createInitialState(1);
+    state.invulnerable = 1e9; // évite le game over avant le premier spawn
     const firstSpawnAt = gracePeriod(state.level) + P.spawnInterval;
     // Juste avant : rien.
     run(state, Math.floor((firstSpawnAt - 0.2) / DT));
@@ -51,11 +52,24 @@ describe('apparition des powerups', () => {
 
   it('mode circulaire : le powerup apparaît sur l\'anneau de la raquette (récoltable)', () => {
     const state = createInitialState(1); // mode circulaire
+    state.invulnerable = 1e9; // évite le game over avant le premier spawn
     run(state, Math.ceil((gracePeriod(state.level) + P.spawnInterval + 0.5) / DT));
     expect(state.powerups.length).toBeGreaterThan(0);
     const pu = state.powerups[0];
     const d = Math.hypot(pu.pos.x - state.core.pos.x, pu.pos.y - state.core.pos.y);
     expect(d).toBeCloseTo(state.paddle.distance, 5);
+  });
+
+  it('au plus maxActive powerups posés en même temps, même avec des spawns forcés', () => {
+    const state = createInitialState(1);
+    state.invulnerable = 1e9; // évite le game over pendant le test
+    state.elapsed = gracePeriod(state.level) + 0.01; // saute le délai de grâce
+    for (let i = 0; i < Math.ceil((P.ttl + 2) / DT); i++) {
+      if (state.powerupTimer > 0.5) state.powerupTimer = 0.5; // force le prochain spawn
+      step(state, {}, DT);
+      expect(state.powerups.length).toBeLessThanOrEqual(P.maxActive);
+    }
+    expect(state.powerups.length).toBeGreaterThan(0); // des powerups ont bien spawn puis expiré
   });
 
   it('un powerup non récolté expire après ttl secondes', () => {

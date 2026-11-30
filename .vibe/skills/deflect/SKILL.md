@@ -94,9 +94,11 @@ L'état contient aussi `powerups` (powerups posés dans l'arène :
 horodatages d'effet `shieldUntil` / `novaUntil` / `slowUntil` (valeur de
 `elapsed` jusqu'à laquelle l'effet est actif ; 0 = inactif).
 
-Un powerup apparaît toutes les 9 s (`BALANCE.powerups.spawnInterval`) après
-le délai de grâce, à une position aléatoire à au moins 90 px du noyau et des
-bords (`margin`), et expire sans être récolté après 15 s (`ttl`). Trois types :
+Un powerup apparaît toutes les 15 s (`BALANCE.powerups.spawnInterval`) après
+le délai de grâce, avec au plus 2 powerups posés en même temps (`maxActive`),
+en mode circulaire sur l'anneau de la raquette, en mode libre à au moins
+90 px du noyau et des bords (`margin`), et expire sans être récolté après
+15 s (`ttl`). Trois types :
 
 | Type | Effet (durées dans `BALANCE.powerups`) |
 |---|---|
