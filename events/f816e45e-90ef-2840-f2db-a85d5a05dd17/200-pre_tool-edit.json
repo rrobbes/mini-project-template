@@ -1,0 +1,39 @@
+{
+  "seq": 200,
+  "received_at": "2026-11-30T09:54:56.949714+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "tKRIFfIZ8",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "    for (const img of this.projectiles.values()) img.destroy();",
+        "    this.projectiles.clear();",
+        "    this.prevThreat.clear();",
+        "    this.prevLives = BALANCE.coreLives;"
+      ],
+      "new_string": [
+        "    for (const img of this.projectiles.values()) img.destroy();",
+        "    this.projectiles.clear();",
+        "    for (const img of this.powerupViews.values()) {",
+        "      this.tweens.killTweensOf(img);",
+        "      img.destroy();",
+        "    }",
+        "    this.powerupViews.clear();",
+        "    this.prevPowerups.clear();",
+        "    this.prevShieldUntil = 0;",
+        "    this.prevNovaUntil = 0;",
+        "    this.prevSlowUntil = 0;",
+        "    this.slowOverlay?.setVisible(false);",
+        "    this.prevThreat.clear();",
+        "    this.prevLives = BALANCE.coreLives;"
+      ]
+    }
+  }
+}

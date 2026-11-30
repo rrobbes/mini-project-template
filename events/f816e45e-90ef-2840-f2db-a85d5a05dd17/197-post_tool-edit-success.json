@@ -1,0 +1,48 @@
+{
+  "seq": 197,
+  "received_at": "2026-11-30T09:54:44.612643+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "Dwph4MgGw",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "const DT = 1 / 60;",
+        "const MAX_STEPS_PER_FRAME = 5;",
+        "const BEST_KEY = 'deflect.best';",
+        "",
+        "/** Couleur d'affichage par type de powerup. */",
+        "const POWERUP_COLORS: Record<PowerupType, number> = {",
+        "  shield: PALETTE.powerShield,",
+        "  nova: PALETTE.powerNova,",
+        "  slow: PALETTE.powerSlow,",
+        "};",
+        "",
+        "/** Durée d'effet affichée dans le toast, par type de powerup. */",
+        "function powerupDuration(type: PowerupType): number {",
+        "  const p = BALANCE.powerups;",
+        "  return type === 'shield' ? p.shieldDuration : type === 'nova' ? p.novaDuration : p.slowDuration;",
+        "}"
+      ],
+      "old_string": [
+        "const DT = 1 / 60;",
+        "const MAX_STEPS_PER_FRAME = 5;",
+        "const BEST_KEY = 'deflect.best';"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 16,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 84
+  }
+}

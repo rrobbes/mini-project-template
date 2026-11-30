@@ -1,0 +1,25 @@
+{
+  "seq": 395,
+  "received_at": "2026-11-30T10:00:20.807706+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.stop",
+    "tool_call_id": "typescript:182:NacfP1qOk:0:tool:0",
+    "tool_input": {
+      "processId": "process-482eb86a7c6d-0d82b17412db0e534a43b93e"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "exitCode": null,
+      "processId": "process-482eb86a7c6d-0d82b17412db0e534a43b93e",
+      "status": "stopped"
+    },
+    "tool_error": null,
+    "duration_ms": 233
+  }
+}

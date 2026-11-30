@@ -1,0 +1,25 @@
+{
+  "seq": 151,
+  "received_at": "2026-11-30T09:51:41.815358+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "P5b1GQ2rd",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/collisions.ts",
+      "old_string": [
+        "/** Teste si un projectile touche le noyau. */",
+        "export function hitCore(state: GameState, p: Projectile): boolean {"
+      ],
+      "new_string": [
+        "/** Teste si un corps touche le noyau. */",
+        "export function hitCore(state: GameState, p: Body): boolean {"
+      ]
+    }
+  }
+}

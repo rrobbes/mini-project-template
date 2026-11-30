@@ -1,0 +1,30 @@
+{
+  "seq": 185,
+  "received_at": "2026-11-30T09:54:34.607461+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "RiEfIG0ki",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/i18n.ts",
+      "old_string": [
+        "    'hud.score': 'SCORE',",
+        "    'hud.record': 'RECORD',",
+        "    'over.title': 'GAME OVER',"
+      ],
+      "new_string": [
+        "    'hud.score': 'SCORE',",
+        "    'hud.record': 'RECORD',",
+        "    'powerup.shield': 'BOUCLIER ACTIF · {s} s',",
+        "    'powerup.nova': 'NOVA · AUCUN PROJECTILE · {s} s',",
+        "    'powerup.slow': 'PROJECTILES RALENTIS · {s} s',",
+        "    'over.title': 'GAME OVER',"
+      ]
+    }
+  }
+}

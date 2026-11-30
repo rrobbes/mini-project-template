@@ -34,6 +34,31 @@ export const BALANCE = {
     /** Durée de la rampe de fréquence : de l'intervalle initial au plancher (s). */
     spawnRampTime: 90,
   },
+  /**
+   * Powerups : posés dans l'arène à intervalle régulier, récoltés au contact
+   * de la raquette (mode circulaire) ou du bouclier (mode libre).
+   * - 'shield' : protège le noyau contre les impacts pendant shieldDuration ;
+   * - 'nova'   : élimine tous les projectiles (et bloque les spawns) pendant novaDuration ;
+   * - 'slow'   : multiplie la vitesse d'avancement des projectiles par slowFactor pendant slowDuration.
+   */
+  powerups: {
+    /** Intervalle de spawn d'un powerup (secondes). */
+    spawnInterval: 9,
+    /** Rayon d'un powerup (px) — aussi utilisé pour la collecte. */
+    radius: 14,
+    /** Durée de vie d'un powerup non récolté (secondes). */
+    ttl: 15,
+    /** Marge d'apparition : bords de l'arène et distance minimale au noyau (px). */
+    margin: 90,
+    /** Durée du bouclier de protection du noyau (secondes). */
+    shieldDuration: 8,
+    /** Durée de la nova (secondes). */
+    novaDuration: 5,
+    /** Durée du ralentissement (secondes). */
+    slowDuration: 6,
+    /** Facteur de vitesse des projectiles pendant le ralentissement. */
+    slowFactor: 0.45,
+  },
   /** Niveau choisi au départ par défaut (2 = normal). */
   defaultLevel: 2,
   /**

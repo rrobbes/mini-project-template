@@ -1,6 +1,12 @@
 import { GameState, Projectile, Paddle, Vec2 } from './types';
 import { BALANCE } from './balance';
 
+/** Tout corps rond testé contre raquette/bouclier/noyau (projectile, powerup). */
+export interface Body {
+  pos: Vec2;
+  radius: number;
+}
+
 /** Convertit un angle de raquette en position du centre de l'arc sur le cercle. */
 export function paddleCenter(state: GameState, paddle: Paddle) {
   const c = state.core.pos;
@@ -16,10 +22,10 @@ function paddleHalfChord(paddle: Paddle): number {
 }
 
 /**
- * Teste si un projectile touche la raquette (approximation : distance segment-point).
- * Retourne true si rebond.
+ * Teste si un corps touche la raquette (approximation : distance segment-point).
+ * Retourne true si rebond (projectile) ou collecte (powerup).
  */
-export function hitPaddle(state: GameState, p: Projectile): boolean {
+export function hitPaddle(state: GameState, p: Body): boolean {
   const c = paddleCenter(state, state.paddle);
   const half = paddleHalfChord(state.paddle);
   // Axe tangentiel de l'arc (perpendiculaire au rayon)
@@ -32,8 +38,8 @@ export function hitPaddle(state: GameState, p: Projectile): boolean {
   return Math.abs(along) <= half && Math.abs(perp) <= p.radius + 4;
 }
 
-/** Teste si un projectile touche le noyau. */
-export function hitCore(state: GameState, p: Projectile): boolean {
+/** Teste si un corps touche le noyau. */
+export function hitCore(state: GameState, p: Body): boolean {
   const dx = p.pos.x - state.core.pos.x;
   const dy = p.pos.y - state.core.pos.y;
   return Math.hypot(dx, dy) <= state.core.radius + p.radius;
@@ -61,8 +67,8 @@ export function shieldSegment(state: GameState): { a: Vec2; b: Vec2 } {
   return { a: { x: pos.x - tx * h, y: pos.y - ty * h }, b: { x: pos.x + tx * h, y: pos.y + ty * h } };
 }
 
-/** Teste si un projectile touche le bouclier libre (distance point-segment). */
-export function hitShield(state: GameState, p: Projectile): boolean {
+/** Teste si un corps touche le bouclier libre (distance point-segment). */
+export function hitShield(state: GameState, p: Body): boolean {
   const { a, b } = shieldSegment(state);
   const abx = b.x - a.x;
   const aby = b.y - a.y;

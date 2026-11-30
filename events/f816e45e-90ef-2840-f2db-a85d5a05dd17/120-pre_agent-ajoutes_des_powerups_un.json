@@ -1,0 +1,15 @@
+{
+  "seq": 120,
+  "received_at": "2026-11-30T09:49:21.218601+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-e39e6bfa7a5292e61d7ad4684bef41d5",
+    "prompt": "ajoutes des powerups, un shield qui protege le noyau contre les projectiles, une autre qui elimine tous les projectiles pendant 5 secondes par exemple et une autre qui ralentisse l'avancementdes ces projectiles"
+  }
+}

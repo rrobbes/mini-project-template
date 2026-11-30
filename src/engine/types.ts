@@ -12,6 +12,18 @@ export interface Projectile {
   radius: number;
 }
 
+/** Types de powerups récoltés au contact de la raquette / du bouclier. */
+export type PowerupType = 'shield' | 'nova' | 'slow';
+
+export interface Powerup {
+  id: number;
+  pos: Vec2;
+  radius: number;
+  type: PowerupType;
+  /** Expiration (secondes, temps de partie) : le powerup disparaît ensuite. */
+  expiresAt: number;
+}
+
 export interface Paddle {
   /** Angle sur l'arc autour du noyau, en radians. */
   angle: number;
@@ -39,6 +51,18 @@ export interface GameState {
   /** Bouclier libre (mode 'free') : centre du segment, orienté vers le noyau. */
   shield: { pos: Vec2 };
   projectiles: Projectile[];
+  /** Powerups posés dans l'arène, récoltés au contact raquette/bouclier. */
+  powerups: Powerup[];
+  /** Compte à rebours avant le prochain powerup (secondes). */
+  powerupTimer: number;
+  /** Prochain id de powerup. */
+  nextPowerupId: number;
+  /** Bouclier de protection du noyau actif tant que elapsed < shieldUntil. */
+  shieldUntil: number;
+  /** Nova active tant que elapsed < novaUntil : tous les projectiles éliminés. */
+  novaUntil: number;
+  /** Ralentissement des projectiles actif tant que elapsed < slowUntil. */
+  slowUntil: number;
   score: number;
   /** Vies restantes du noyau (game over à 0). */
   lives: number;

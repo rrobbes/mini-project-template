@@ -1,0 +1,30 @@
+{
+  "seq": 215,
+  "received_at": "2026-11-30T09:56:59.679961+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "XBISyg5ca",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/__tests__/powerups.test.ts",
+      "old_string": "  it('un powerup non récolté expire après ttl secondes', () => {",
+      "new_string": [
+        "  it('mode circulaire : le powerup apparaît sur l\\'anneau de la raquette (récoltable)', () => {",
+        "    const state = createInitialState(1); // mode circulaire",
+        "    run(state, Math.ceil((gracePeriod(state.level) + P.spawnInterval + 0.5) / DT));",
+        "    expect(state.powerups.length).toBeGreaterThan(0);",
+        "    const pu = state.powerups[0];",
+        "    const d = Math.hypot(pu.pos.x - state.core.pos.x, pu.pos.y - state.core.pos.y);",
+        "    expect(d).toBeCloseTo(state.paddle.distance, 5);",
+        "  });",
+        "",
+        "  it('un powerup non récolté expire après ttl secondes', () => {"
+      ]
+    }
+  }
+}

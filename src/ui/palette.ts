@@ -9,6 +9,9 @@ export const PALETTE = {
   text: '#E6F8FF',            // texte principal
   textDim: '#81A6BB',         // texte secondaire
   danger: '#FF436D',          // game over / alertes
+  powerShield: 0x6ea8ff,      // powerup bouclier de protection (bleu)
+  powerNova: 0xff6ef2,        // powerup nova (magenta)
+  powerSlow: 0x8dff6e,        // powerup ralentissement (vert)
   /** Équivalents numériques pour les APIs Phaser (fillStyle, tint...). */
   atmosphereHex: 0x14283e,
   textHex: 0xe6f8ff,

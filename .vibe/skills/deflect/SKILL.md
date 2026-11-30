@@ -87,6 +87,29 @@ invulnérable pendant 1,5 s (`BALANCE.invulnerability` dans
 `src/engine/balance.ts`) — une salve ne peut donc pas vider toutes les vies
 d'un coup. La partie se termine (`gameOver: true`) quand `lives` atteint 0.
 
+## Powerups
+
+L'état contient aussi `powerups` (powerups posés dans l'arène :
+`{id, pos, radius, type, expiresAt}`), `powerupTimer`, `nextPowerupId`, et les
+horodatages d'effet `shieldUntil` / `novaUntil` / `slowUntil` (valeur de
+`elapsed` jusqu'à laquelle l'effet est actif ; 0 = inactif).
+
+Un powerup apparaît toutes les 9 s (`BALANCE.powerups.spawnInterval`) après
+le délai de grâce, à une position aléatoire à au moins 90 px du noyau et des
+bords (`margin`), et expire sans être récolté après 15 s (`ttl`). Trois types :
+
+| Type | Effet (durées dans `BALANCE.powerups`) |
+|---|---|
+| `shield` | 8 s (`shieldDuration`) : le noyau est protégé — un projectile qui le touche est absorbé **sans retirer de vie** |
+| `nova` | 5 s (`novaDuration`) : **tous les projectiles sont éliminés** et aucun nouveau n'apparaît pendant la fenêtre |
+| `slow` | 6 s (`slowDuration`) : les projectiles avancent à 45 % de leur vitesse (`slowFactor`) |
+
+Pour récolter un powerup, amenez la raquette ou le bouclier sur sa position :
+`move <atan2(pu.pos.y - core.y, pu.pos.x - core.x)>` en circulaire, ou
+`shield <pu.pos.x> <pu.pos.y>` en mode libre. L'effet s'active au pas suivant
+(`shieldUntil`/`novaUntil`/`slowUntil` = `elapsed` + durée) et le powerup
+disparaît de `powerups`.
+
 ## Mode circulaire : unité de l'angle de la raquette
 
 L'angle de la raquette (`paddle.angle`) est en **radians**, mesuré autour du

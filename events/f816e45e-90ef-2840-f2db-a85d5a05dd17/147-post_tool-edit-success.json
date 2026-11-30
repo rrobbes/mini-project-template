@@ -1,0 +1,58 @@
+{
+  "seq": 147,
+  "received_at": "2026-11-30T09:51:24.611173+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "XZVjKEJsP",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/balance.ts",
+      "new_string": [
+        "  /**",
+        "   * Powerups : posés dans l'arène à intervalle régulier, récoltés au contact",
+        "   * de la raquette (mode circulaire) ou du bouclier (mode libre).",
+        "   * - 'shield' : protège le noyau contre les impacts pendant shieldDuration ;",
+        "   * - 'nova'   : élimine tous les projectiles (et bloque les spawns) pendant novaDuration ;",
+        "   * - 'slow'   : multiplie la vitesse d'avancement des projectiles par slowFactor pendant slowDuration.",
+        "   */",
+        "  powerups: {",
+        "    /** Intervalle de spawn d'un powerup (secondes). */",
+        "    spawnInterval: 9,",
+        "    /** Rayon d'un powerup (px) — aussi utilisé pour la collecte. */",
+        "    radius: 14,",
+        "    /** Durée de vie d'un powerup non récolté (secondes). */",
+        "    ttl: 15,",
+        "    /** Marge d'apparition : bords de l'arène et distance minimale au noyau (px). */",
+        "    margin: 90,",
+        "    /** Durée du bouclier de protection du noyau (secondes). */",
+        "    shieldDuration: 8,",
+        "    /** Durée de la nova (secondes). */",
+        "    novaDuration: 5,",
+        "    /** Durée du ralentissement (secondes). */",
+        "    slowDuration: 6,",
+        "    /** Facteur de vitesse des projectiles pendant le ralentissement. */",
+        "    slowFactor: 0.45,",
+        "  },",
+        "  /** Niveau choisi au départ par défaut (2 = normal). */",
+        "  defaultLevel: 2,"
+      ],
+      "old_string": [
+        "  /** Niveau choisi au départ par défaut (2 = normal). */",
+        "  defaultLevel: 2,"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/balance.ts",
+      "lines_changed": 27,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 102
+  }
+}

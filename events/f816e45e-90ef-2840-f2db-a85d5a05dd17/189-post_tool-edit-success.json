@@ -1,0 +1,65 @@
+{
+  "seq": 189,
+  "received_at": "2026-11-30T09:54:34.886166+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "gPz5CctIi",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/textures.ts",
+      "new_string": [
+        "  // Onde de choc : anneau fin blanc (teinté au runtime).",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  g.lineStyle(6, 0xffffff, 1);",
+        "  g.strokeCircle(48, 48, 44);",
+        "  g.generateTexture('shock', 96, 96);",
+        "  g.destroy();",
+        "",
+        "  // Icônes de powerups (blanches, teintées au runtime selon le type) :",
+        "  // shield = anneau + cœur, nova = étoile à 4 branches, slow = sablier.",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  g.lineStyle(5, 0xffffff, 1);",
+        "  g.strokeCircle(24, 24, 15);",
+        "  g.fillStyle(0xffffff, 1);",
+        "  g.fillCircle(24, 24, 5);",
+        "  g.generateTexture('pu-shield', 48, 48);",
+        "  g.destroy();",
+        "",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  g.fillStyle(0xffffff, 1);",
+        "  g.fillTriangle(24, 4, 44, 24, 4, 24);",
+        "  g.fillTriangle(24, 44, 4, 24, 44, 24);",
+        "  g.generateTexture('pu-nova', 48, 48);",
+        "  g.destroy();",
+        "",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  g.fillStyle(0xffffff, 1);",
+        "  g.fillTriangle(10, 8, 38, 8, 24, 24);",
+        "  g.fillTriangle(10, 40, 38, 40, 24, 24);",
+        "  g.generateTexture('pu-slow', 48, 48);",
+        "  g.destroy();"
+      ],
+      "old_string": [
+        "  // Onde de choc : anneau fin blanc (teinté au runtime).",
+        "  g = scene.make.graphics({ x: 0, y: 0 }, false);",
+        "  g.lineStyle(6, 0xffffff, 1);",
+        "  g.strokeCircle(48, 48, 44);",
+        "  g.generateTexture('shock', 96, 96);",
+        "  g.destroy();"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/textures.ts",
+      "lines_changed": 30,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 138
+  }
+}

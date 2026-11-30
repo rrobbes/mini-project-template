@@ -53,6 +53,13 @@ export function loadSession(seed: number = 1): CliSession {
         // Sessions créées avant l'introduction de spawnTimer / du mode libre /
         // du niveau : reprise propre avec les valeurs par défaut.
         if (typeof state.spawnTimer !== 'number') state.spawnTimer = 0;
+        // Sessions créées avant l'introduction des powerups.
+        if (!Array.isArray(state.powerups)) state.powerups = [];
+        if (typeof state.powerupTimer !== 'number') state.powerupTimer = BALANCE.powerups.spawnInterval;
+        if (typeof state.nextPowerupId !== 'number') state.nextPowerupId = 1;
+        if (typeof state.shieldUntil !== 'number') state.shieldUntil = 0;
+        if (typeof state.novaUntil !== 'number') state.novaUntil = 0;
+        if (typeof state.slowUntil !== 'number') state.slowUntil = 0;
         if (state.mode !== 'free') state.mode = 'circular';
         if (typeof state.level !== 'number') state.level = BALANCE.defaultLevel;
         if (typeof state.world !== 'object' || state.world === null || typeof state.world.width !== 'number') {

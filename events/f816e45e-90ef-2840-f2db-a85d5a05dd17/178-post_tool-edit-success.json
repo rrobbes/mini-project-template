@@ -1,0 +1,38 @@
+{
+  "seq": 178,
+  "received_at": "2026-11-30T09:53:15.915113+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "QdCDqXh5G",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/__tests__/powerups.test.ts",
+      "new_string": [
+        "    plantPowerup(state, 'shield', { x: state.core.pos.x + state.paddle.distance, y: state.core.pos.y });",
+        "    const e0 = state.elapsed;",
+        "    step(state, {}, DT);",
+        "    expect(state.powerups).toHaveLength(0);",
+        "    expect(state.shieldUntil).toBeCloseTo(e0 + P.shieldDuration, 10);"
+      ],
+      "old_string": [
+        "    plantPowerup(state, 'shield', { x: state.core.pos.x + state.paddle.distance, y: state.core.pos.y });",
+        "    step(state, {}, DT);",
+        "    expect(state.powerups).toHaveLength(0);",
+        "    expect(state.shieldUntil).toBeCloseTo(state.elapsed + P.shieldDuration, 5);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/__tests__/powerups.test.ts",
+      "lines_changed": 5,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 1451
+  }
+}

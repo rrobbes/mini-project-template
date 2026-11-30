@@ -1,6 +1,9 @@
-import { GameState, Projectile, PROJECTILE_RADIUS } from './types';
+import { GameState, Projectile, Powerup, PowerupType, PROJECTILE_RADIUS, PADDLE_DISTANCE } from './types';
 import { makeRng } from './rng';
 import { BALANCE, clampLevel, DEFAULT_LEVEL } from './balance';
+
+/** Types de powerups possibles (tirage au sort à l'apparition). */
+export const POWERUP_TYPES: PowerupType[] = ['shield', 'nova', 'slow'];
 
 /**
  * Difficulté progressive, pilotée par BALANCE.difficulty, modulée par le
@@ -47,5 +50,43 @@ export function spawnProjectile(state: GameState, rng: () => number): Projectile
     pos: { x, y },
     vel: { x: (dx / len) * speed, y: (dy / len) * speed },
     radius: PROJECTILE_RADIUS,
+  };
+}
+
+/**
+ * Fait apparaître un powerup dans l'arène, type tiré au sort, expiration =
+ * ttl secondes plus tard. En mode circulaire, le powerup apparaît sur
+ * l'anneau de la raquette (sinon il serait hors de portée de la raquette) ;
+ * en mode libre, n'importe où à au moins `margin` px du noyau et des bords.
+ */
+export function spawnPowerup(state: GameState, rng: () => number): Powerup {
+  const { world, core } = state;
+  const m = BALANCE.powerups.margin;
+  let x: number;
+  let y: number;
+  if (state.mode === 'circular') {
+    // Sur l'anneau de la raquette : récoltable en tournant la raquette.
+    const a = rng() * Math.PI * 2;
+    x = core.pos.x + Math.cos(a) * PADDLE_DISTANCE;
+    y = core.pos.y + Math.sin(a) * PADDLE_DISTANCE;
+  } else {
+    x = world.width / 2;
+    y = world.height / 2;
+    for (let tries = 0; tries < 8; tries++) {
+      x = m + rng() * Math.max(1, world.width - 2 * m);
+      y = m + rng() * Math.max(1, world.height - 2 * m);
+      if (Math.hypot(x - core.pos.x, y - core.pos.y) >= m) break;
+    }
+  }
+  // Reste dans l'arène même sur un monde très petit.
+  x = Math.max(m, Math.min(world.width - m, x));
+  y = Math.max(m, Math.min(world.height - m, y));
+  const type = POWERUP_TYPES[Math.floor(rng() * POWERUP_TYPES.length)];
+  return {
+    id: state.nextPowerupId,
+    pos: { x, y },
+    radius: BALANCE.powerups.radius,
+    type,
+    expiresAt: state.elapsed + BALANCE.powerups.ttl,
   };
 }

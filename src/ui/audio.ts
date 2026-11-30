@@ -102,6 +102,23 @@ export function playExplosion(): void {
   noise.start(t);
 }
 
+/** Powerup récolté : blip ascendant à trois paliers. */
+export function playPowerup(): void {
+  if (!ctx || !isSoundEnabled()) return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(660, t);
+  osc.frequency.setValueAtTime(990, t + 0.07);
+  osc.frequency.exponentialRampToValueAtTime(1320, t + 0.16);
+  gain.gain.setValueAtTime(0.14, t);
+  gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + 0.22);
+}
+
 /** Petit clic d'interface (boutons). */
 export function playUiClick(): void {
   if (!ctx || !isSoundEnabled()) return;

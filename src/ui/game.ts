@@ -11,6 +11,7 @@ import {
   GameState,
   Command,
   GameMode,
+  PowerupType,
   BALANCE,
   WORLD_SIZE,
   CORE_RADIUS,
@@ -21,12 +22,25 @@ import { mouseCommand, freeMouseCommand } from '../controls/mouse';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
-import { initAudio, isSoundEnabled, setSoundEnabled, playBounce, playExplosion, playHit, playUiClick } from './audio';
+import { initAudio, isSoundEnabled, setSoundEnabled, playBounce, playExplosion, playHit, playUiClick, playPowerup } from './audio';
 import { t, getLang, setLang, Lang } from './i18n';
 
 const DT = 1 / 60;
 const MAX_STEPS_PER_FRAME = 5;
 const BEST_KEY = 'deflect.best';
+
+/** Couleur d'affichage par type de powerup. */
+const POWERUP_COLORS: Record<PowerupType, number> = {
+  shield: PALETTE.powerShield,
+  nova: PALETTE.powerNova,
+  slow: PALETTE.powerSlow,
+};
+
+/** Durée d'effet affichée dans le toast, par type de powerup. */
+function powerupDuration(type: PowerupType): number {
+  const p = BALANCE.powerups;
+  return type === 'shield' ? p.shieldDuration : type === 'nova' ? p.novaDuration : p.slowDuration;
+}
 
 type Phase = 'start' | 'settings' | 'playing' | 'paused' | 'gameover';
 type ControlMode = 'mouse' | 'webcam';
@@ -79,6 +93,15 @@ export class DeflectScene extends Phaser.Scene {
   private paddleGfx!: Phaser.GameObjects.Graphics;
   private trailGfx!: Phaser.GameObjects.Graphics;
   private projectiles = new Map<number, Phaser.GameObjects.Image>();
+  /** Vues des powerups posés dans l'arène (id moteur → image). */
+  private powerupViews = new Map<number, Phaser.GameObjects.Image>();
+  /** Dernières positions connues des powerups (pour l'effet de récolte). */
+  private prevPowerups = new Map<number, { x: number; y: number; type: PowerupType }>();
+  private prevShieldUntil = 0;
+  private prevNovaUntil = 0;
+  private prevSlowUntil = 0;
+  /** Voile affiché pendant le ralentissement (powerup 'slow'). */
+  private slowOverlay?: Phaser.GameObjects.Rectangle;
   private trailHistory: number[] = [];
   private paddleFlash = 0;
   private lastAngle = 0;
@@ -881,6 +904,16 @@ export class DeflectScene extends Phaser.Scene {
     this.pauseScreen = undefined;
     for (const img of this.projectiles.values()) img.destroy();
     this.projectiles.clear();
+    for (const img of this.powerupViews.values()) {
+      this.tweens.killTweensOf(img);
+      img.destroy();
+    }
+    this.powerupViews.clear();
+    this.prevPowerups.clear();
+    this.prevShieldUntil = 0;
+    this.prevNovaUntil = 0;
+    this.prevSlowUntil = 0;
+    this.slowOverlay?.setVisible(false);
     this.prevThreat.clear();
     this.prevLives = BALANCE.coreLives;
     this.trailHistory = [];
@@ -962,7 +995,55 @@ export class DeflectScene extends Phaser.Scene {
     }
     if (this.state.lives < this.prevLives) this.onDamage();
     this.prevLives = this.state.lives;
+    // Powerups : une disparition + une activation d'effet = récolte ; sinon
+    // le powerup a simplement expiré.
+    const alivePowerups = new Set(this.state.powerups.map((p) => p.id));
+    let collectedAt: { x: number; y: number; type: PowerupType } | null = null;
+    for (const [id, info] of this.prevPowerups) {
+      if (!alivePowerups.has(id)) collectedAt = info;
+    }
+    if (this.state.shieldUntil > this.prevShieldUntil) this.onPowerupActivated('shield', collectedAt);
+    if (this.state.novaUntil > this.prevNovaUntil) this.onPowerupActivated('nova', collectedAt);
+    if (this.state.slowUntil > this.prevSlowUntil) this.onPowerupActivated('slow', collectedAt);
+    this.prevShieldUntil = this.state.shieldUntil;
+    this.prevNovaUntil = this.state.novaUntil;
+    this.prevSlowUntil = this.state.slowUntil;
+    this.prevPowerups.clear();
+    for (const p of this.state.powerups) this.prevPowerups.set(p.id, { x: p.pos.x, y: p.pos.y, type: p.type });
     if (this.state.gameOver && this.phase === 'playing') this.onGameOver();
+  }
+
+  /** Un powerup vient d'être récolté : toast, son, éclat à sa position. */
+  private onPowerupActivated(type: PowerupType, at: { x: number; y: number } | null): void {
+    const color = POWERUP_COLORS[type];
+    playPowerup();
+    this.showToast(
+      t(`powerup.${type}`, { s: powerupDuration(type) }),
+      1800,
+      `#${color.toString(16).padStart(6, '0')}`,
+    );
+    const pos = at ?? this.state.core.pos;
+    const shock = this.add.image(pos.x, pos.y, 'shock').setTint(color).setBlendMode(Phaser.BlendModes.ADD);
+    this.tweens.add({
+      targets: shock,
+      scale: { from: 0.2, to: 1.8 },
+      alpha: { from: 0.9, to: 0 },
+      duration: 400,
+      ease: 'Cubic.easeOut',
+      onComplete: () => shock.destroy(),
+    });
+    const burst = this.add.particles(pos.x, pos.y, 'particle', {
+      speed: { min: 60, max: 240 },
+      lifespan: 500,
+      scale: { start: 1.2, end: 0 },
+      quantity: 18,
+      tint: color,
+      blendMode: Phaser.BlendModes.ADD,
+      emitting: false,
+    });
+    burst.explode(18, pos.x, pos.y);
+    this.time.delayedCall(800, () => burst.destroy());
+    if (type === 'nova') this.cameras.main.flash(180, 255, 110, 242);
   }
 
   /** Le noyau vient de perdre une vie : flash, secousse, particules, « -1 ». */
@@ -1147,6 +1228,35 @@ export class DeflectScene extends Phaser.Scene {
       }
     }
 
+    // Anneau de protection du noyau (powerup 'shield') : cercle pulsant
+    // autour du noyau tant que l'effet est actif.
+    if (this.phase !== 'gameover' && this.state.elapsed < this.state.shieldUntil) {
+      const pulse = 0.6 + 0.4 * Math.sin(this.time.now / 120);
+      this.paddleGfx.lineStyle(10, PALETTE.powerShield, 0.18 * pulse);
+      this.paddleGfx.beginPath();
+      this.paddleGfx.arc(this.CX, this.CY, CORE_RADIUS + 10, 0, Math.PI * 2, false);
+      this.paddleGfx.strokePath();
+      this.paddleGfx.lineStyle(3, PALETTE.powerShield, 0.85 * pulse);
+      this.paddleGfx.beginPath();
+      this.paddleGfx.arc(this.CX, this.CY, CORE_RADIUS + 10, 0, Math.PI * 2, false);
+      this.paddleGfx.strokePath();
+    }
+
+    // Voile vert très léger pendant le ralentissement (powerup 'slow').
+    const slowActive = this.phase !== 'gameover' && this.state.elapsed < this.state.slowUntil;
+    if (slowActive) {
+      if (!this.slowOverlay) {
+        this.slowOverlay = this.add.rectangle(this.CX, this.CY, this.W, this.H, PALETTE.powerSlow, 0).setDepth(-6);
+      }
+      this.slowOverlay
+        .setPosition(this.CX, this.CY)
+        .setSize(this.W, this.H)
+        .setVisible(true)
+        .setAlpha(0.05 + 0.02 * Math.sin(this.time.now / 200));
+    } else if (this.slowOverlay) {
+      this.slowOverlay.setVisible(false);
+    }
+
     // Projectiles énergétiques : orbes interpolés, teinte menace/renvoyé,
     // traînées orientées selon la vitesse.
     const alive = new Set<number>();
@@ -1179,6 +1289,40 @@ export class DeflectScene extends Phaser.Scene {
       if (!alive.has(id)) {
         img.destroy();
         this.projectiles.delete(id);
+      }
+    }
+
+    // Powerups posés dans l'arène : icône teintée par type, rotation lente,
+    // pulsation, et clignotement pendant les 3 dernières secondes de vie.
+    const alivePowerups = new Set<number>();
+    for (const pu of this.state.powerups) {
+      alivePowerups.add(pu.id);
+      let img = this.powerupViews.get(pu.id);
+      if (!img) {
+        img = this.add
+          .image(pu.pos.x, pu.pos.y, `pu-${pu.type}`)
+          .setTint(POWERUP_COLORS[pu.type])
+          .setBlendMode(Phaser.BlendModes.ADD);
+        this.tweens.add({
+          targets: img,
+          scale: { from: 0.85, to: 1.15 },
+          duration: 700,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.easeInOut',
+        });
+        this.powerupViews.set(pu.id, img);
+      }
+      img.setPosition(pu.pos.x, pu.pos.y);
+      img.angle += dt * 50;
+      const remaining = pu.expiresAt - this.state.elapsed;
+      img.setAlpha(remaining < 3 ? 0.35 + 0.65 * Math.abs(Math.sin(this.time.now / 90)) : 1);
+    }
+    for (const [id, img] of this.powerupViews) {
+      if (!alivePowerups.has(id)) {
+        this.tweens.killTweensOf(img);
+        img.destroy();
+        this.powerupViews.delete(id);
       }
     }
   }

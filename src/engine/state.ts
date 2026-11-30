@@ -21,6 +21,12 @@ export function createInitialState(
     // Bouclier libre : départ à droite du noyau, hors de la zone interdite.
     shield: { pos: { x: core.pos.x + PADDLE_DISTANCE, y: core.pos.y } },
     projectiles: [],
+    powerups: [],
+    powerupTimer: BALANCE.powerups.spawnInterval,
+    nextPowerupId: 1,
+    shieldUntil: 0,
+    novaUntil: 0,
+    slowUntil: 0,
     score: 0,
     lives: BALANCE.coreLives,
     invulnerable: 0,

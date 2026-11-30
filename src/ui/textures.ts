@@ -58,6 +58,30 @@ export function buildTextures(scene: Phaser.Scene, w: number = WORLD_SIZE, h: nu
   g.generateTexture('shock', 96, 96);
   g.destroy();
 
+  // Icônes de powerups (blanches, teintées au runtime selon le type) :
+  // shield = anneau + cœur, nova = étoile à 4 branches, slow = sablier.
+  g = scene.make.graphics({ x: 0, y: 0 }, false);
+  g.lineStyle(5, 0xffffff, 1);
+  g.strokeCircle(24, 24, 15);
+  g.fillStyle(0xffffff, 1);
+  g.fillCircle(24, 24, 5);
+  g.generateTexture('pu-shield', 48, 48);
+  g.destroy();
+
+  g = scene.make.graphics({ x: 0, y: 0 }, false);
+  g.fillStyle(0xffffff, 1);
+  g.fillTriangle(24, 4, 44, 24, 4, 24);
+  g.fillTriangle(24, 44, 4, 24, 44, 24);
+  g.generateTexture('pu-nova', 48, 48);
+  g.destroy();
+
+  g = scene.make.graphics({ x: 0, y: 0 }, false);
+  g.fillStyle(0xffffff, 1);
+  g.fillTriangle(10, 8, 38, 8, 24, 24);
+  g.fillTriangle(10, 40, 38, 40, 24, 24);
+  g.generateTexture('pu-slow', 48, 48);
+  g.destroy();
+
   // Champ d'étoiles subtil (statique, généré aléatoirement une fois).
   g = scene.make.graphics({ x: 0, y: 0 }, false);
   for (let i = 0; i < 160; i++) {

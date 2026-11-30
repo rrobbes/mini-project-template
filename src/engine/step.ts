@@ -1,6 +1,6 @@
 import { GameState, Command, Vec2 } from './types';
 import { makeRng } from './rng';
-import { spawnProjectile, difficulty, gracePeriod } from './spawner';
+import { spawnProjectile, spawnPowerup, difficulty, gracePeriod } from './spawner';
 import { hitPaddle, hitCore, reflect, movingTowardCore, hitShield } from './collisions';
 import { BALANCE } from './balance';
 
@@ -91,25 +91,43 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     state.paddle.angle += diff;
   }
 
-  // 2. Spawn de projectiles selon l'intervalle de difficulté.
-  //    Délai de grâce : rien n'arrive pendant les premières secondes, le
-  //    temps de comprendre le jeu et le contrôle. Le compte à rebours
-  //    (plutôt qu'un modulo sur elapsed) garde un rythme régulier même
-  //    quand l'intervalle diminue au fil du temps.
+  // 2. Spawns : projectiles selon l'intervalle de difficulté, powerups à
+  //    intervalle fixe. Délai de grâce : rien n'arrive pendant les premières
+  //    secondes, le temps de comprendre le jeu et le contrôle. Le compte à
+  //    rebours (plutôt qu'un modulo sur elapsed) garde un rythme régulier
+  //    même quand l'intervalle diminue au fil du temps.
+  //    Pendant une nova, aucun projectile n'apparaît (et les existants sont
+  //    éliminés à la section 3).
+  const novaActive = state.elapsed < state.novaUntil;
   if (state.elapsed >= gracePeriod(state.level)) {
-    state.spawnTimer -= dt;
-    if (state.spawnTimer <= 0) {
-      const p = spawnProjectile(state, rng);
-      state.projectiles.push(p);
-      state.nextId++;
-      state.spawnTimer += difficulty(state.elapsed, state.level).spawnInterval;
+    if (!novaActive) {
+      state.spawnTimer -= dt;
+      if (state.spawnTimer <= 0) {
+        const p = spawnProjectile(state, rng);
+        state.projectiles.push(p);
+        state.nextId++;
+        state.spawnTimer += difficulty(state.elapsed, state.level).spawnInterval;
+      }
+    }
+    state.powerupTimer -= dt;
+    if (state.powerupTimer <= 0) {
+      const pu = spawnPowerup(state, rng);
+      state.powerups.push(pu);
+      state.nextPowerupId++;
+      state.powerupTimer += BALANCE.powerups.spawnInterval;
     }
   }
 
-  // 3. Déplacer les projectiles
-  for (const p of state.projectiles) {
-    p.pos.x += p.vel.x * dt;
-    p.pos.y += p.vel.y * dt;
+  // 3. Déplacer les projectiles — ralentis pendant un powerup 'slow'.
+  //    Pendant une nova, tous les projectiles sont éliminés.
+  if (novaActive) {
+    state.projectiles = [];
+  } else {
+    const moveDt = state.elapsed < state.slowUntil ? dt * BALANCE.powerups.slowFactor : dt;
+    for (const p of state.projectiles) {
+      p.pos.x += p.vel.x * moveDt;
+      p.pos.y += p.vel.y * moveDt;
+    }
   }
 
   // 4. Invulnérabilité : décompte du bouclier du noyau après un dégât.
@@ -121,8 +139,10 @@ export function step(state: GameState, cmd: Command, dt: number): void {
   const survivors: typeof state.projectiles = [];
   for (const p of state.projectiles) {
     if (hitCore(state, p)) {
-      // Le projectile atteint le noyau : absorbé, il disparaît.
-      if (state.invulnerable <= 0) {
+      // Le projectile atteint le noyau : absorbé, il disparaît. Le powerup
+      // 'shield' bloque la perte de vie (le projectile est quand même absorbé).
+      const protectedByShield = state.elapsed < state.shieldUntil;
+      if (state.invulnerable <= 0 && !protectedByShield) {
         // Un dégât = exactement une vie perdue, puis courte invulnérabilité
         // pour éviter qu'une salve ne vide toutes les vies d'un coup.
         state.lives -= 1;
@@ -148,6 +168,23 @@ export function step(state: GameState, cmd: Command, dt: number): void {
     survivors.push(p);
   }
   state.projectiles = survivors;
+
+  // 5b. Powerups : expiration, puis récolte au contact de la raquette
+  //     (mode circulaire) ou du bouclier libre (mode 'free'). La récolte
+  //     active l'effet jusqu'à elapsed + durée (cumulatif si ramassé à nouveau).
+  const kept: typeof state.powerups = [];
+  for (const pu of state.powerups) {
+    if (state.elapsed >= pu.expiresAt) continue; // expiré, il disparaît
+    const collected = state.mode === 'free' ? hitShield(state, pu) : hitPaddle(state, pu);
+    if (collected) {
+      if (pu.type === 'shield') state.shieldUntil = state.elapsed + BALANCE.powerups.shieldDuration;
+      else if (pu.type === 'nova') state.novaUntil = state.elapsed + BALANCE.powerups.novaDuration;
+      else state.slowUntil = state.elapsed + BALANCE.powerups.slowDuration;
+      continue;
+    }
+    kept.push(pu);
+  }
+  state.powerups = kept;
 
   // 6. Temps
   state.elapsed += dt;
