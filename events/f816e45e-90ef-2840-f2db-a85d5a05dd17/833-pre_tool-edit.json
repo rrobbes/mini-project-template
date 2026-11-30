@@ -1,0 +1,19 @@
+{
+  "seq": 833,
+  "received_at": "2026-11-30T10:46:01.962576+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "PlOD6ewd1",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "old_string": "import { GameState, Projectile, Powerup, PowerupType, PROJECTILE_RADIUS, PADDLE_DISTANCE } from './types';",
+      "new_string": "import { GameState, Projectile, Powerup, PowerupType, PROJECTILE_RADIUS, RING_RADII } from './types';"
+    }
+  }
+}

@@ -96,9 +96,10 @@ horodatages d'effet `shieldUntil` / `novaUntil` / `slowUntil` (valeur de
 
 Un powerup apparaît toutes les 15 s (`BALANCE.powerups.spawnInterval`) après
 le délai de grâce, avec au plus 2 powerups posés en même temps (`maxActive`),
-en mode circulaire sur l'anneau de la raquette, en mode libre à au moins
-90 px du noyau et des bords (`margin`), et expire sans être récolté après
-15 s (`ttl`). Trois types :
+en mode circulaire sur **l'un des anneaux visibles** (`RING_RADII` =
+120/200/280/352 px, angle aléatoire), en mode libre à au moins 90 px du
+noyau et des bords (`margin`), et expire sans être récolté après 15 s (`ttl`).
+Trois types :
 
 | Type | Effet (durées dans `BALANCE.powerups`) |
 |---|---|

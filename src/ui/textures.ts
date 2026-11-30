@@ -2,7 +2,7 @@
 // de monde (mise en cache), puis réutilisées — aucun rendu coûteux par frame.
 // Rendu par couches concentriques pour simuler des dégradés radiaux.
 import Phaser from 'phaser';
-import { PADDLE_DISTANCE, WORLD_SIZE } from '../engine';
+import { RING_RADII, WORLD_SIZE } from '../engine';
 import { PALETTE } from './palette';
 
 /** Dégradé radial par empilement de disques : alpha accumulé vers le centre. */
@@ -106,10 +106,10 @@ export function buildTextures(scene: Phaser.Scene, w: number = WORLD_SIZE, h: nu
   g.generateTexture(key('grid'), w, h);
   g.destroy();
 
-  // Anneaux concentriques autour du noyau (repères de distance).
+  // Anneaux concentriques autour du noyau (repères de distance = RING_RADII).
   g = scene.make.graphics({ x: 0, y: 0 }, false);
-  for (const radius of [PADDLE_DISTANCE, 200, 280, 352]) {
-    g.lineStyle(1, PALETTE.core, radius === PADDLE_DISTANCE ? 0.16 : 0.09);
+  for (const radius of RING_RADII) {
+    g.lineStyle(1, PALETTE.core, radius === RING_RADII[0] ? 0.16 : 0.09);
     g.strokeCircle(cx, cy, radius);
   }
   g.generateTexture(key('rings'), w, h);

@@ -1,0 +1,34 @@
+{
+  "seq": 853,
+  "received_at": "2026-11-30T10:46:56.643052+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "HjG5sbBfq",
+    "tool_input": {
+      "timeout": 240,
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx tsc --noEmit && npm test 2>&1 | grep -E \"Tests|Files\" && npm run build 2>&1 | grep -E \"built in|error\" | tail -1"
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "cd /home/amine/3A/Projet_Agentic/mini-project-template && npx tsc --noEmit && npm test 2>&1 | grep -E \"Tests|Files\" && npm run build 2>&1 | grep -E \"built in|error\" | tail -1",
+      "returncode": 0,
+      "stderr": "",
+      "stdout": [
+        "\u001b[2m Test Files \u001b[22m \u001b[1m\u001b[32m11 passed\u001b[39m\u001b[22m\u001b[90m (11)\u001b[39m",
+        "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m111 passed\u001b[39m\u001b[22m\u001b[90m (111)\u001b[39m",
+        "\u001b[32m✓ built in 4.44s\u001b[39m",
+        ""
+      ],
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 10882
+  }
+}

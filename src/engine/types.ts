@@ -101,3 +101,8 @@ export const CORE_RADIUS = 30;
 export const PADDLE_DISTANCE = 120;
 export const PADDLE_ARC = Math.PI / 3; // 60 degrés
 export const PROJECTILE_RADIUS = 8;
+/**
+ * Anneaux visibles dessinés autour du noyau (src/ui/textures.ts) : la raquette
+ * peut s'y déplacer (touches d'anneau) et les powerups y apparaissent.
+ */
+export const RING_RADII = [PADDLE_DISTANCE, 200, 280, 352];

@@ -1,4 +1,4 @@
-import { GameState, Projectile, Powerup, PowerupType, PROJECTILE_RADIUS, PADDLE_DISTANCE } from './types';
+import { GameState, Projectile, Powerup, PowerupType, PROJECTILE_RADIUS, RING_RADII } from './types';
 import { makeRng } from './rng';
 import { BALANCE, clampLevel, DEFAULT_LEVEL } from './balance';
 
@@ -55,9 +55,10 @@ export function spawnProjectile(state: GameState, rng: () => number): Projectile
 
 /**
  * Fait apparaître un powerup dans l'arène, type tiré au sort, expiration =
- * ttl secondes plus tard. En mode circulaire, le powerup apparaît sur
- * l'anneau de la raquette (sinon il serait hors de portée de la raquette) ;
- * en mode libre, n'importe où à au moins `margin` px du noyau et des bords.
+ * ttl secondes plus tard. En mode circulaire, le powerup apparaît sur l'un
+ * des anneaux visibles autour du noyau (pas seulement le premier) à un angle
+ * aléatoire — récoltable en amenant la raquette sur cet anneau ; en mode
+ * libre, n'importe où à au moins `margin` px du noyau et des bords.
  */
 export function spawnPowerup(state: GameState, rng: () => number): Powerup {
   const { world, core } = state;
@@ -65,10 +66,12 @@ export function spawnPowerup(state: GameState, rng: () => number): Powerup {
   let x: number;
   let y: number;
   if (state.mode === 'circular') {
-    // Sur l'anneau de la raquette : récoltable en tournant la raquette.
+    // Sur un anneau visible tiré au sort (borné par les limites de la raquette).
+    const rs = RING_RADII.filter((r) => r >= BALANCE.paddle.minDistance && r <= BALANCE.paddle.maxDistance);
+    const ring = rs[Math.floor(rng() * rs.length)];
     const a = rng() * Math.PI * 2;
-    x = core.pos.x + Math.cos(a) * PADDLE_DISTANCE;
-    y = core.pos.y + Math.sin(a) * PADDLE_DISTANCE;
+    x = core.pos.x + Math.cos(a) * ring;
+    y = core.pos.y + Math.sin(a) * ring;
   } else {
     x = world.width / 2;
     y = world.height / 2;

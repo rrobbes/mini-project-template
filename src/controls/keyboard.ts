@@ -5,13 +5,13 @@
 // clavier dédié.
 // Module pur (aucune dépendance Phaser) : il reçoit des codes de touches
 // (KeyboardEvent.code). L'appelant filtre les repeats (e.repeat).
-import { BALANCE } from '../engine';
+import { BALANCE, RING_RADII } from '../engine';
 
 /** Dispositions de touches choisables dans les paramètres. */
 export type KeyLayout = 'arrows' | 'zqsd';
 
-/** Anneaux visibles dessinés autour du noyau (src/ui/textures.ts). */
-export const RING_RADII = [120, 200, 280, 352];
+/** Anneaux visibles autour du noyau — définis par le moteur, redessinés dans textures.ts. */
+export { RING_RADII };
 
 // NB : on compare sur `KeyboardEvent.key` (et non `code`) — `code` est physique
 // (sur AZERTY, la touche libellée « Z » a code 'KeyW') tandis que `key` suit la

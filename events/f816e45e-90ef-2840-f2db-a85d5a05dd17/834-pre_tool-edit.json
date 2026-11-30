@@ -1,0 +1,58 @@
+{
+  "seq": 834,
+  "received_at": "2026-11-30T10:46:01.990513+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "XvNrAaRmw",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/engine/spawner.ts",
+      "old_string": [
+        "/**",
+        " * Fait apparaître un powerup dans l'arène, type tiré au sort, expiration =",
+        " * ttl secondes plus tard. En mode circulaire, le powerup apparaît sur",
+        " * l'anneau de la raquette (sinon il serait hors de portée de la raquette) ;",
+        " * en mode libre, n'importe où à au moins `margin` px du noyau et des bords.",
+        " */",
+        "export function spawnPowerup(state: GameState, rng: () => number): Powerup {",
+        "  const { world, core } = state;",
+        "  const m = BALANCE.powerups.margin;",
+        "  let x: number;",
+        "  let y: number;",
+        "  if (state.mode === 'circular') {",
+        "    // Sur l'anneau de la raquette : récoltable en tournant la raquette.",
+        "    const a = rng() * Math.PI * 2;",
+        "    x = core.pos.x + Math.cos(a) * PADDLE_DISTANCE;",
+        "    y = core.pos.y + Math.sin(a) * PADDLE_DISTANCE;",
+        "  } else {"
+      ],
+      "new_string": [
+        "/**",
+        " * Fait apparaître un powerup dans l'arène, type tiré au sort, expiration =",
+        " * ttl secondes plus tard. En mode circulaire, le powerup apparaît sur l'un",
+        " * des anneaux visibles autour du noyau (pas seulement le premier) à un angle",
+        " * aléatoire — récoltable en amenant la raquette sur cet anneau ; en mode",
+        " * libre, n'importe où à au moins `margin` px du noyau et des bords.",
+        " */",
+        "export function spawnPowerup(state: GameState, rng: () => number): Powerup {",
+        "  const { world, core } = state;",
+        "  const m = BALANCE.powerups.margin;",
+        "  let x: number;",
+        "  let y: number;",
+        "  if (state.mode === 'circular') {",
+        "    // Sur un anneau visible tiré au sort (borné par les limites de la raquette).",
+        "    const rs = RING_RADII.filter((r) => r >= BALANCE.paddle.minDistance && r <= BALANCE.paddle.maxDistance);",
+        "    const ring = rs[Math.floor(rng() * rs.length)];",
+        "    const a = rng() * Math.PI * 2;",
+        "    x = core.pos.x + Math.cos(a) * ring;",
+        "    y = core.pos.y + Math.sin(a) * ring;",
+        "  } else {"
+      ]
+    }
+  }
+}

@@ -2,8 +2,8 @@
 // effets (shield protège le noyau, nova élimine les projectiles, slow les
 // ralentit), expiration, déterminisme.
 import { describe, it, expect } from 'vitest';
-import { createInitialState, step, BALANCE, PROJECTILE_RADIUS, gracePeriod } from '../index';
-import { GameState, Powerup } from '../types';
+import { createInitialState, step, BALANCE, PROJECTILE_RADIUS, gracePeriod, spawnPowerup } from '../index';
+import { GameState, Powerup, RING_RADII } from '../types';
 
 const DT = 1 / 60;
 const P = BALANCE.powerups;
@@ -50,14 +50,30 @@ describe('apparition des powerups', () => {
     expect(pu.pos.x).toBeLessThanOrEqual(state.world.width - P.margin + 1e-6);
   });
 
-  it('mode circulaire : le powerup apparaît sur l\'anneau de la raquette (récoltable)', () => {
+  it('mode circulaire : le powerup apparaît sur un des anneaux visibles (récoltable)', () => {
     const state = createInitialState(1); // mode circulaire
     state.invulnerable = 1e9; // évite le game over avant le premier spawn
     run(state, Math.ceil((gracePeriod(state.level) + P.spawnInterval + 0.5) / DT));
     expect(state.powerups.length).toBeGreaterThan(0);
     const pu = state.powerups[0];
-    const d = Math.hypot(pu.pos.x - state.core.pos.x, pu.pos.y - state.core.pos.y);
-    expect(d).toBeCloseTo(state.paddle.distance, 5);
+    const d = Math.round(Math.hypot(pu.pos.x - state.core.pos.x, pu.pos.y - state.core.pos.y));
+    expect(RING_RADII).toContain(d);
+  });
+
+  it('spawnPowerup couvre tous les anneaux visibles en mode circulaire (pas que le petit)', () => {
+    const state = createInitialState(1); // circulaire
+    // RNG déterministe simple.
+    let seed = 123;
+    const rng = () => {
+      seed = (seed * 1103515245 + 12345) % 2147483648;
+      return seed / 2147483648;
+    };
+    const seen = new Set<number>();
+    for (let i = 0; i < 200; i++) {
+      const pu = spawnPowerup(state, rng);
+      seen.add(Math.round(Math.hypot(pu.pos.x - state.core.pos.x, pu.pos.y - state.core.pos.y)));
+    }
+    for (const r of RING_RADII) expect(seen.has(r)).toBe(true);
   });
 
   it('au plus maxActive powerups posés en même temps, même avec des spawns forcés', () => {
