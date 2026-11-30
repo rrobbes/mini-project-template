@@ -1,0 +1,26 @@
+{
+  "seq": 541,
+  "received_at": "2026-11-30T10:27:40.086883+00:00",
+  "hook_event_name": "post_agent",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_agent",
+    "agent_name": "default",
+    "turn_id": "turn-631293d7c8a3e55136066179dad8dbe3",
+    "response_text": [
+      "Commit **`9b34435`** sur la nouvelle branche **`feat/keyboard-control`** (créée au-dessus de `feat/ui-core-lives`).",
+      "",
+      "**Nouveau mode de contrôle clavier** (bouton « JOUER · CLAVIER » au démarrage, ou `?control=keyboard`) :",
+      "- **Mode circulaire** — la raquette se déplace sur les **anneaux visibles** autour du noyau (120/200/280/352 px) : `←`/`→` la font tourner en continu tant que la touche est maintenue, `↑`/`↓` la font **sauter d'anneau en anneau** (appui discret, les repeats sont ignorés).",
+      "- **Mode libre** — les mêmes touches déplacent la cible du bouclier en 2D.",
+      "- **Choix en params** : écran PARAMÈTRES → nouvelle rangée « CLAVIER : FLÈCHES / ZQSD », persistée (`localStorage deflect.keys`) ; en ZQSD, `Z`/`S` = haut/bas et `Q`/`D` = gauche/droite.",
+      "",
+      "**Moteur :** nouvelle commande `paddleDistance` (clampée entre `BALANCE.paddle.minDistance`=60 et `maxDistance`=360), appliquée instantanément en mode circulaire — les collisions suivent `paddle.distance` automatiquement, et le rendu (bouclier + traînée) aussi.",
+      "",
+      "**Vérifications :** `tsc` OK, **110/110 tests** (3 nouveaux tests moteur sur la distance + 6 tests du contrôleur clavier), `vite build` OK, et runtime Playwright : bouton clavier présent, `→` maintenue fait tourner (angle 0 → 1,97 rad), `↑`/`↓` changent bien d'anneau (120→200→280→200), bascule ZQSD persistée et fonctionnelle (appui `Z` → anneau 200) — aucune erreur page. SKILL.md note la commande `paddleDistance`."
+    ]
+  }
+}

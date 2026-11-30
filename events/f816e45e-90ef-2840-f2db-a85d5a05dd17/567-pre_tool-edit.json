@@ -1,0 +1,19 @@
+{
+  "seq": 567,
+  "received_at": "2026-11-30T10:32:36.391142+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "WIcpPcAYA",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": "    // Disposition du contrôle clavier : flèches ou ZQSD (Z/S = haut/bas).",
+      "new_string": "    // Disposition des touches d'anneau : flèches ↑/↓ ou Z/S (ZQSD)."
+    }
+  }
+}

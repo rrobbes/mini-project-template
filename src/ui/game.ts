@@ -20,7 +20,7 @@ import {
   gracePeriod,
 } from '../engine';
 import { mouseCommand, freeMouseCommand } from '../controls/mouse';
-import { KeyboardController, getKeyLayout, setKeyLayout, KeyLayout } from '../controls/keyboard';
+import { RingKeysController, getKeyLayout, setKeyLayout, KeyLayout } from '../controls/keyboard';
 import { WebcamController } from '../controls/webcam';
 import { buildTextures } from './textures';
 import { PALETTE, FONTS } from './palette';
@@ -45,7 +45,7 @@ function powerupDuration(type: PowerupType): number {
 }
 
 type Phase = 'start' | 'settings' | 'playing' | 'paused' | 'gameover';
-type ControlMode = 'mouse' | 'webcam' | 'keyboard';
+type ControlMode = 'mouse' | 'webcam';
 
 /** Un projectile menace-t-il le noyau (s'en rapproche) ? Purement visuel. */
 function isThreat(state: GameState, id: number): boolean {
@@ -143,8 +143,11 @@ export class DeflectScene extends Phaser.Scene {
   private controlMode: ControlMode = 'mouse';
   private defaultControl: ControlMode = 'mouse';
   private webcam: WebcamController | null = null;
-  /** Contrôle clavier (flèches ou ZQSD selon le paramètre) : anneaux + rotation. */
-  private keyboard = new KeyboardController();
+  /**
+   * Touches d'anneau (↑/↓ ou Z/S selon le paramètre) : changent la distance
+   * de la raquette aux anneaux visibles. La visée reste à la souris/webcam.
+   */
+  private ringKeys = new RingKeysController();
   private keysButtons: Phaser.GameObjects.Container[] = [];
   private starting = false;
   private toast?: Phaser.GameObjects.Text;
@@ -165,10 +168,9 @@ export class DeflectScene extends Phaser.Scene {
   }
 
   create(): void {
-    // ?control=webcam|keyboard présélectionne le contrôle par défaut.
-    const controlParam = new URLSearchParams(window.location.search).get('control');
-    if (controlParam === 'webcam' || controlParam === 'keyboard') {
-      this.defaultControl = controlParam;
+    // ?control=webcam présélectionne la webcam comme contrôle par défaut.
+    if (new URLSearchParams(window.location.search).get('control') === 'webcam') {
+      this.defaultControl = 'webcam';
     }
     // ?mode=free présélectionne le mode « Bouclier libre ».
     if (new URLSearchParams(window.location.search).get('mode') === 'free') {
@@ -197,13 +199,13 @@ export class DeflectScene extends Phaser.Scene {
     });
     this.input.keyboard?.on('keydown-ESC', () => this.togglePause());
     this.input.keyboard?.on('keydown-P', () => this.togglePause());
-    // Contrôle clavier : on suit toutes les touches (le contrôleur filtre selon
-    // le mode actif et la disposition choisie dans les paramètres).
+    // Touches d'anneau (↑/↓ ou Z/S selon les paramètres) : elles ne changent
+    // que la distance de la raquette, la visée reste à la souris/webcam.
     this.input.keyboard?.on('keydown', (e: KeyboardEvent) => {
       if (e.repeat) return; // un appui maintenu ne re-change pas d'anneau
-      this.keyboard.keyDown(e.code);
+      this.ringKeys.keyDown(e.code);
     });
-    this.input.keyboard?.on('keyup', (e: KeyboardEvent) => this.keyboard.keyUp(e.code));
+    this.input.keyboard?.on('keyup', (e: KeyboardEvent) => this.ringKeys.keyUp(e.code));
     // Souris suivie sur toute la fenêtre : jouable partout, pas seulement sur
     // une zone carrée.
     window.addEventListener('pointermove', (e) => {
@@ -531,12 +533,12 @@ export class DeflectScene extends Phaser.Scene {
     // la taille de la fenêtre (plein écran rectangulaire).
     const H = this.H;
     const ys = this.stackY(
-      [78, 24, 22, 20, 18, 44, 54, 54, 54, 20, 54, 54], // title, sub, lives, hint, label, niveaux, playMouse, playWebcam, playKeyboard, modeInfo, mode, settings
+      [78, 24, 22, 20, 18, 44, 54, 54, 20, 54, 54], // title, sub, lives, hint, label, niveaux, playMouse, playWebcam, modeInfo, mode, settings
       H * 0.05,
       H * 0.95,
       Math.max(8, H * 0.02),
     );
-    const [yTitle, ySub, yLives, yHint, yLevelLabel, yLevels, yMouse, yWebcam, yKeyboard, yModeInfo, yMode, ySettings] = ys;
+    const [yTitle, ySub, yLives, yHint, yLevelLabel, yLevels, yMouse, yWebcam, yModeInfo, yMode, ySettings] = ys;
     const dim = this.add.graphics().fillStyle(0x050811, 0.45).fillRect(0, 0, this.W, this.H);
     const title = this.add
       .text(this.CX, yTitle, 'D E F L E C T', { fontFamily: FONTS.title, fontSize: '64px', color: PALETTE.text })
@@ -555,18 +557,17 @@ export class DeflectScene extends Phaser.Scene {
         color: PALETTE.danger,
       })
       .setOrigin(0.5);
-    const hintText =
-      this.defaultControl === 'webcam'
-        ? t('start.hintWebcam')
-        : this.defaultControl === 'keyboard'
-          ? t('start.hintKeyboard')
-          : t('start.hintMouse');
     const hint = this.add
-      .text(this.CX, yHint, hintText, {
-        fontFamily: FONTS.hud,
-        fontSize: '14px',
-        color: PALETTE.textDim,
-      })
+      .text(
+        this.CX,
+        yHint,
+        this.defaultControl === 'webcam' ? t('start.hintWebcam') : t('start.hintMouse'),
+        {
+          fontFamily: FONTS.hud,
+          fontSize: '14px',
+          color: PALETTE.textDim,
+        },
+      )
       .setOrigin(0.5);
 
     // Choix du niveau de difficulté (1..N) — appliqué par le moteur.
@@ -590,7 +591,6 @@ export class DeflectScene extends Phaser.Scene {
 
     const btnMouse = this.makeButton(t('start.playMouse'), yMouse, () => void this.startWithControl('mouse'));
     const btnWebcam = this.makeButton(t('start.playWebcam'), yWebcam, () => void this.startWithControl('webcam'));
-    const btnKeyboard = this.makeButton(t('start.playKeyboard'), yKeyboard, () => void this.startWithControl('keyboard'));
 
     // Sélecteur de mode (décision D1) : circulaire par défaut, libre au choix.
     const modeInfo = this.add
@@ -622,7 +622,6 @@ export class DeflectScene extends Phaser.Scene {
         ...this.levelButtons,
         btnMouse,
         btnWebcam,
-        btnKeyboard,
         modeInfo,
         btnMode,
         btnSettings,
@@ -716,7 +715,7 @@ export class DeflectScene extends Phaser.Scene {
       this.soundButtons,
       (on) => isSoundEnabled() === on,
     );
-    // Disposition du contrôle clavier : flèches ou ZQSD (Z/S = haut/bas).
+    // Disposition des touches d'anneau : flèches ↑/↓ ou Z/S (ZQSD).
     const keysLabel = this.add
       .text(this.CX, yKeysLabel, t('params.keys'), {
         fontFamily: FONTS.hud,
@@ -772,10 +771,10 @@ export class DeflectScene extends Phaser.Scene {
     );
   }
 
-  /** Choisit la disposition clavier (flèches / ZQSD), persistée. */
+  /** Choisit la disposition des touches d'anneau (flèches / ZQSD), persistée. */
   private selectKeyLayout(l: KeyLayout): void {
     setKeyLayout(l);
-    this.keyboard.setLayout(l);
+    this.ringKeys.setLayout(l);
     const layouts: KeyLayout[] = ['arrows', 'zqsd'];
     this.keysButtons.forEach((btn, i) =>
       this.refreshButton(btn, t(`params.keys.${layouts[i]}`), getKeyLayout() === layouts[i]),
@@ -804,10 +803,6 @@ export class DeflectScene extends Phaser.Scene {
           const why = err instanceof Error ? err.message : 'unknown error';
           this.showToast(t('toast.webcamFallback', { why }), 3500, PALETTE.danger);
         }
-      } else if (mode === 'keyboard') {
-        this.setControlMode('keyboard');
-        this.keyboard.setLayout(getKeyLayout());
-        this.keyboard.releaseAll();
       } else {
         this.setControlMode('mouse');
       }
@@ -991,7 +986,7 @@ export class DeflectScene extends Phaser.Scene {
     // Nouvelle partie dans le monde = taille courante de la fenêtre (plein écran).
     this.state = createInitialState(this.seed++, this.gameMode, this.level, this.currentWorld());
     this.relayoutArena();
-    this.keyboard.releaseAll(); // cibles clavier réinitialisées à chaque partie
+    this.ringKeys.releaseAll(); // cible d'anneau réinitialisée à chaque partie
     this.lastLives = -1; // force le re-sync des points de vie dans le noyau
     // Le noyau reprend son aspect normal après une destruction.
     this.coreGroup.setAlpha(1).setScale(1);
@@ -1033,14 +1028,16 @@ export class DeflectScene extends Phaser.Scene {
       // commande (angle en circulaire, cible 2D en bouclier libre) et suit
       // pointerWorld (fenêtre entière, pas seulement le canvas).
       const pointer = this.pointerWorld;
-      const cmd: Command =
+      // La visée (angle) vient de la souris/webcam ; en mode circulaire, les
+      // touches d'anneau (↑/↓ ou Z/S) ajoutent la distance cible de la raquette.
+      let cmd: Command =
         this.controlMode === 'webcam' && this.webcam
           ? this.webcam.getCommand(this.state)
-          : this.controlMode === 'keyboard'
-            ? this.keyboard.getCommand(this.state, DT)
-            : this.state.mode === 'free'
-              ? freeMouseCommand(this.state, pointer)
-              : mouseCommand(this.state, pointer);
+          : this.state.mode === 'free'
+            ? freeMouseCommand(this.state, pointer)
+            : mouseCommand(this.state, pointer);
+      const ringDistance = this.ringKeys.getDistance();
+      if (ringDistance !== undefined && this.state.mode !== 'free') cmd.paddleDistance = ringDistance;
       step(this.state, cmd, DT);
     }
   }

@@ -1,0 +1,41 @@
+{
+  "seq": 576,
+  "received_at": "2026-11-30T10:32:37.077820+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "WlFjsiz6t",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/i18n.ts",
+      "new_string": [
+        "    'start.hintMouse': 'Souris : le pointeur vise la raquette · ↑/↓ (ou Z/S, voir PARAMÈTRES) changent d’anneau',",
+        "    'start.hintWebcam': 'Webcam présélectionnée (?control=webcam) — Espace pour démarrer · ↑/↓ (ou Z/S) changent d’anneau',",
+        "    'start.playMouse': 'JOUER · SOURIS',",
+        "    'start.playWebcam': 'JOUER · WEBCAM',",
+        "    'start.settings': 'PARAMÈTRES',"
+      ],
+      "old_string": [
+        "    'start.hintMouse': 'Souris ou webcam : bougez la main devant la caméra pour orienter le bouclier',",
+        "    'start.hintWebcam': 'Webcam présélectionnée (?control=webcam) — Espace pour démarrer',",
+        "    'start.playMouse': 'JOUER · SOURIS',",
+        "    'start.playWebcam': 'JOUER · WEBCAM',",
+        "    'start.playKeyboard': 'JOUER · CLAVIER',",
+        "    'start.hintKeyboard': 'Clavier : ←/→ tournent la raquette, ↑/↓ changent d’anneau (disposition dans PARAMÈTRES)',",
+        "    'start.settings': 'PARAMÈTRES',"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/i18n.ts",
+      "lines_changed": 7,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 309
+  }
+}

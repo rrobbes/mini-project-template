@@ -1,87 +1,64 @@
-// Tests du contrôle clavier : rotation maintenue (gauche/droite), changement
-// d'anneau par paliers (haut/bas), disposition ZQSD, mode bouclier libre.
+// Tests des touches d'anneau : en mode souris/webcam, ↑/↓ (ou Z/S selon la
+// disposition) changent la distance de la raquette d'un anneau visible à
+// l'autre. La visée (angle) reste à la souris — les touches gauche/droite
+// ne font rien ici.
 import { describe, it, expect } from 'vitest';
 import { createInitialState, step, BALANCE } from '../../engine';
-import { KeyboardController, RING_RADII, getKeyLayout, setKeyLayout } from '../keyboard';
+import { RingKeysController, RING_RADII, getKeyLayout, setKeyLayout } from '../keyboard';
 
 const DT = 1 / 60;
 
-describe('KeyboardController — mode circulaire', () => {
-  it('gauche/droite maintenus font tourner la raquette en continu', () => {
-    const kb = new KeyboardController('arrows');
-    const s = createInitialState(1);
-    kb.keyDown('ArrowRight');
-    for (let i = 0; i < 60; i++) step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.angle).toBeGreaterThan(BALANCE.keyboard.angleSpeed * 0.9);
-    kb.keyUp('ArrowRight');
-    const a = s.paddle.angle;
-    for (let i = 0; i < 30; i++) step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.angle).toBeCloseTo(a, 10); // relâché : ne tourne plus
-  });
-
-  it('haut/bas changent d’anneau par paliers (anneaux visibles)', () => {
-    const kb = new KeyboardController('arrows');
-    const s = createInitialState(1); // distance initiale 120 = premier anneau
-    step(s, kb.getCommand(s, DT), DT); // initialise la cible de distance
-    kb.keyDown('ArrowUp');
-    step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.distance).toBe(200);
-    kb.keyUp('ArrowUp');
-    kb.keyDown('ArrowUp');
-    step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.distance).toBe(280);
-    kb.keyUp('ArrowUp');
-    kb.keyDown('ArrowDown');
-    step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.distance).toBe(200);
-    // Borné au plus petit anneau même avec plusieurs appuis vers le bas.
-    for (let i = 0; i < 5; i++) {
-      kb.keyUp('ArrowDown');
-      kb.keyDown('ArrowDown');
-      step(s, kb.getCommand(s, DT), DT);
-    }
-    expect(s.paddle.distance).toBe(RING_RADII[0]);
-  });
-
-  it('un appui répété (repeat) ne change pas d’anneau deux fois', () => {
-    const kb = new KeyboardController('arrows');
-    const s = createInitialState(1);
-    step(s, kb.getCommand(s, DT), DT);
+describe('RingKeysController — anneaux (mode souris/webcam)', () => {
+  it('↑/↓ changent la distance cible par paliers d’anneaux visibles', () => {
+    const kb = new RingKeysController('arrows');
+    const s = createInitialState(1); // distance 120 = premier anneau
+    expect(kb.getDistance()).toBeUndefined(); // aucune touche : rien à envoyer
     expect(kb.keyDown('ArrowUp')).toBe(true);
-    expect(kb.keyDown('ArrowUp')).toBe(false); // repeat ignoré
-    step(s, kb.getCommand(s, DT), DT);
+    expect(kb.getDistance()).toBe(200);
+    kb.keyDown('ArrowUp');
+    expect(kb.getDistance()).toBe(280);
+    kb.keyDown('ArrowDown');
+    expect(kb.getDistance()).toBe(200);
+    // Le moteur applique la distance à la raquette.
+    step(s, { paddleDistance: kb.getDistance() }, DT);
     expect(s.paddle.distance).toBe(200);
   });
 
-  it('disposition zqsd : Z/S = haut/bas, Q/D = gauche/droite', () => {
-    const kb = new KeyboardController('zqsd');
+  it('les touches gauche/droite ne changent pas d’anneau (visée à la souris)', () => {
+    const kb = new RingKeysController('arrows');
+    expect(kb.keyDown('ArrowLeft')).toBe(false);
+    expect(kb.keyDown('ArrowRight')).toBe(false);
+    expect(kb.getDistance()).toBeUndefined();
+  });
+
+  it('borné au plus petit / plus grand anneau', () => {
+    const kb = new RingKeysController('arrows');
+    for (let i = 0; i < 10; i++) kb.keyDown('ArrowDown');
+    expect(kb.getDistance()).toBe(RING_RADII[0]);
+    for (let i = 0; i < 10; i++) kb.keyDown('ArrowUp');
+    expect(kb.getDistance()).toBe(RING_RADII[RING_RADII.length - 1]);
+    // Et la distance reste dans les bornes du moteur.
     const s = createInitialState(1);
-    step(s, kb.getCommand(s, DT), DT);
-    kb.keyDown('KeyZ');
-    step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.distance).toBe(200);
-    kb.keyUp('KeyZ');
-    kb.keyDown('KeyD');
-    for (let i = 0; i < 30; i++) step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.angle).toBeGreaterThan(0);
-    // Les flèches ne font rien dans cette disposition.
-    kb.keyUp('KeyD');
-    const d0 = s.paddle.distance;
-    kb.keyDown('ArrowUp');
-    step(s, kb.getCommand(s, DT), DT);
-    expect(s.paddle.distance).toBe(d0);
+    step(s, { paddleDistance: kb.getDistance() }, DT);
+    expect(s.paddle.distance).toBeLessThanOrEqual(BALANCE.paddle.maxDistance);
   });
-});
 
-describe('KeyboardController — mode bouclier libre', () => {
-  it('les touches déplacent la cible du bouclier en 2D', () => {
-    const kb = new KeyboardController('arrows');
-    const s = createInitialState(1, 'free'); // bouclier parti de (520, 400)
-    kb.keyDown('ArrowRight');
+  it('disposition zqsd : Z/S = haut/bas, les flèches ne font rien', () => {
+    const kb = new RingKeysController('zqsd');
+    expect(kb.keyDown('ArrowUp')).toBe(false);
+    expect(kb.getDistance()).toBeUndefined();
+    expect(kb.keyDown('KeyZ')).toBe(true);
+    expect(kb.getDistance()).toBe(200);
+    kb.keyDown('KeyS');
+    expect(kb.getDistance()).toBe(120);
+  });
+
+  it('releaseAll remet la cible à zéro (nouvelle partie)', () => {
+    const kb = new RingKeysController('arrows');
     kb.keyDown('ArrowUp');
-    for (let i = 0; i < 60; i++) step(s, kb.getCommand(s, DT), DT);
-    expect(s.shield.pos.x).toBeGreaterThan(520);
-    expect(s.shield.pos.y).toBeLessThan(400);
+    expect(kb.getDistance()).toBe(200);
+    kb.releaseAll();
+    expect(kb.getDistance()).toBeUndefined();
   });
 });
 

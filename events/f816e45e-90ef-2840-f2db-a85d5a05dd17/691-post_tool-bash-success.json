@@ -1,0 +1,29 @@
+{
+  "seq": 691,
+  "received_at": "2026-11-30T10:35:57.529331+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.bash",
+    "tool_call_id": "EhHS6crth",
+    "tool_input": {
+      "timeout": 120,
+      "command": "pkill -f \"port 5173\" ; sleep 1; curl -s -m 2 http://localhost:5173 >/dev/null && echo \"serveur encore up\" || echo \"serveur arrêté\""
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "command": "pkill -f \"port 5173\" ; sleep 1; curl -s -m 2 http://localhost:5173 >/dev/null && echo \"serveur encore up\" || echo \"serveur arrêté\"",
+      "returncode": -15,
+      "stderr": "",
+      "stdout": "",
+      "timed_out": false,
+      "was_truncated": false
+    },
+    "tool_error": null,
+    "duration_ms": 48
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "seq": 548,
+  "received_at": "2026-11-30T10:32:16.665925+00:00",
+  "hook_event_name": "pre_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "bsjtLkK7e",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "old_string": [
+        "  private webcam: WebcamController | null = null;",
+        "  /** Contrôle clavier (flèches ou ZQSD selon le paramètre) : anneaux + rotation. */",
+        "  private keyboard = new KeyboardController();",
+        "  private keysButtons: Phaser.GameObjects.Container[] = [];"
+      ],
+      "new_string": [
+        "  private webcam: WebcamController | null = null;",
+        "  /**",
+        "   * Touches d'anneau (↑/↓ ou Z/S selon le paramètre) : changent la distance",
+        "   * de la raquette aux anneaux visibles. La visée reste à la souris/webcam.",
+        "   */",
+        "  private ringKeys = new RingKeysController();",
+        "  private keysButtons: Phaser.GameObjects.Container[] = [];"
+      ]
+    }
+  }
+}

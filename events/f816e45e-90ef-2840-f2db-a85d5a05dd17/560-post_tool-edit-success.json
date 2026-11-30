@@ -1,0 +1,49 @@
+{
+  "seq": 560,
+  "received_at": "2026-11-30T10:32:17.380690+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "file_system.edit",
+    "tool_call_id": "L1WcDtYLz",
+    "tool_input": {
+      "file_path": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "new_string": [
+        "      const pointer = this.pointerWorld;",
+        "      // La visée (angle) vient de la souris/webcam ; en mode circulaire, les",
+        "      // touches d'anneau (↑/↓ ou Z/S) ajoutent la distance cible de la raquette.",
+        "      let cmd: Command =",
+        "        this.controlMode === 'webcam' && this.webcam",
+        "          ? this.webcam.getCommand(this.state)",
+        "          : this.state.mode === 'free'",
+        "            ? freeMouseCommand(this.state, pointer)",
+        "            : mouseCommand(this.state, pointer);",
+        "      const ringDistance = this.ringKeys.getDistance();",
+        "      if (ringDistance !== undefined && this.state.mode !== 'free') cmd.paddleDistance = ringDistance;"
+      ],
+      "old_string": [
+        "      const pointer = this.pointerWorld;",
+        "      const cmd: Command =",
+        "        this.controlMode === 'webcam' && this.webcam",
+        "          ? this.webcam.getCommand(this.state)",
+        "          : this.controlMode === 'keyboard'",
+        "            ? this.keyboard.getCommand(this.state, DT)",
+        "            : this.state.mode === 'free'",
+        "              ? freeMouseCommand(this.state, pointer)",
+        "              : mouseCommand(this.state, pointer);"
+      ]
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "file": "/home/amine/3A/Projet_Agentic/mini-project-template/src/ui/game.ts",
+      "lines_changed": 11,
+      "warnings": []
+    },
+    "tool_error": null,
+    "duration_ms": 305
+  }
+}

@@ -125,9 +125,11 @@ y = core.pos.y + sin(angle) * paddle.distance
 (`src/engine/collisions.ts`). Autrement dit : `angle = 0` → raquette à droite
 du noyau, `angle = π/2` → en dessous (axe y vers le bas), etc. La distance
 `paddle.distance` peut aussi changer via la commande `paddleDistance` (clampée
-entre `BALANCE.paddle.minDistance` = 60 et `maxDistance` = 360) : c'est le
-contrôle clavier sur les anneaux visibles (120/200/280/352 px). La CLI ne fixe
-que l'angle (`move`), donc `paddle.distance` y reste à 120. Pour viser un
+entre `BALANCE.paddle.minDistance` = 60 et `maxDistance` = 360) : dans le jeu
+navigateur, ce sont les touches ↑/↓ (ou Z/S selon le paramètre CLAVIER) qui
+font sauter la raquette d'un anneau visible à l'autre (120/200/280/352 px),
+tandis que la souris/webcam continue de viser l'angle. La CLI ne fixe que
+l'angle (`move`), donc `paddle.distance` y reste à 120. Pour viser un
 projectile, calculez son angle vu du noyau :
 
 ```

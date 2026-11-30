@@ -1,0 +1,15 @@
+{
+  "seq": 543,
+  "received_at": "2026-11-30T10:30:26.442542+00:00",
+  "hook_event_name": "pre_agent",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "pre_agent",
+    "agent_name": "default",
+    "turn_id": "turn-88a5fd588d06acec0b4df54e09524f60",
+    "prompt": "pq y a un mode clavier! c pas ce que j'ai demandé, pour le mode souris, si on touche les fleches ou (z et s) on se deplaces sur les anneaux, et pas tous controler par le clavier"
+  }
+}

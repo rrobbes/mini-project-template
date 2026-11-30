@@ -1,0 +1,46 @@
+{
+  "seq": 679,
+  "received_at": "2026-11-30T10:35:23.636275+00:00",
+  "hook_event_name": "post_tool",
+  "event": {
+    "session_id": "f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "transcript_path": "/home/amine/.vibe/logs/session/unified/f816e45e-90ef-2840-f2db-a85d5a05dd17",
+    "cwd": "/home/amine/3A/Projet_Agentic/mini-project-template",
+    "parent_session_id": null,
+    "hook_event_name": "post_tool",
+    "tool_name": "process.output",
+    "tool_call_id": "typescript:311:bEQ2XROlp:46:tool:46",
+    "tool_input": {
+      "from": "end",
+      "maxBytes": 3000,
+      "processId": "process-482eb86a7c6d-5cb5cfc803659c4bbfa805f9",
+      "waitMs": 0
+    },
+    "tool_status": "success",
+    "tool_output": {
+      "bytesAvailable": 455,
+      "exitCode": 1,
+      "hasMore": false,
+      "nextCursor": 455,
+      "output": [
+        "\r",
+        "> deflect@0.1.0 dev\r",
+        "> vite --port 5173 --strictPort\r",
+        "\r",
+        "\u001b[31merror when starting dev server:\r",
+        "Error: Port 5173 is already in use\r",
+        "    at Server.onError (file:///home/amine/3A/Projet_Agentic/mini-project-template/node_modules/vite/dist/node/chunks/dep-BK3b2jBa.js:45596:18)\r",
+        "    at Server.emit (node:events:514:28)\r",
+        "    at emitErrorNT (node:net:2478:8)\r",
+        "    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)\u001b[39m\r",
+        "⠙\u001b[1G\u001b[0K"
+      ],
+      "outputStartCursor": 0,
+      "processId": "process-482eb86a7c6d-5cb5cfc803659c4bbfa805f9",
+      "status": "completed",
+      "truncatedBefore": false
+    },
+    "tool_error": null,
+    "duration_ms": 33
+  }
+}
